@@ -1,0 +1,21 @@
+{
+  "name": "spw_xgb__per_label_threshold_val",
+  "source": "ShiftAxis (opt_h_shift.json) — kandidat legal terbaik sejauh ini",
+  "model": {
+    "kind": "xgb",
+    "params": {
+      "n_estimators": 300,
+      "max_depth": 4,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8,
+      "tree_method": "hist",
+      "scale_pos_weight": "auto",
+      "eval_metric": "logloss"
+    }
+  },
+  "use_adapt": null,
+  "threshold": {
+    "mode": "per_label_val"
+  }
+}

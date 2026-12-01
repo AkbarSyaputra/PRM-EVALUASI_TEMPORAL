@@ -1,0 +1,242 @@
+{
+  "base": {
+    "VAL(2022)": 0.5508,
+    "remaining_2023": 0.5238,
+    "thresholds": {
+      "Data theft": 0.21,
+      "Data theft & Doxing": 0.32,
+      "Disruption": 0.26,
+      "Hijacking with Misuse": 0.48,
+      "Hijacking without Misuse": 0.05,
+      "Ransomware": 0.6
+    }
+  },
+  "variants": [
+    {
+      "name": "adapt_5pct_full",
+      "frac": 0.05,
+      "recency": null,
+      "window": null,
+      "VAL(2022)": 0.5013,
+      "remaining_2023": 0.5361,
+      "n_fit": 1577
+    },
+    {
+      "name": "adapt_5pct_recency3",
+      "frac": 0.05,
+      "recency": 3.0,
+      "window": null,
+      "VAL(2022)": 0.5098,
+      "remaining_2023": 0.5346,
+      "n_fit": 1577
+    },
+    {
+      "name": "adapt_5pct_recency5",
+      "frac": 0.05,
+      "recency": 5.0,
+      "window": null,
+      "VAL(2022)": 0.5107,
+      "remaining_2023": 0.533,
+      "n_fit": 1577
+    },
+    {
+      "name": "adapt_5pct_recency10",
+      "frac": 0.05,
+      "recency": 10.0,
+      "window": null,
+      "VAL(2022)": 0.5004,
+      "remaining_2023": 0.5344,
+      "n_fit": 1577
+    },
+    {
+      "name": "adapt_10pct_full",
+      "frac": 0.1,
+      "recency": null,
+      "window": null,
+      "VAL(2022)": 0.5079,
+      "remaining_2023": 0.5571,
+      "n_fit": 1609
+    },
+    {
+      "name": "adapt_10pct_recency3",
+      "frac": 0.1,
+      "recency": 3.0,
+      "window": null,
+      "VAL(2022)": 0.5208,
+      "remaining_2023": 0.5571,
+      "n_fit": 1609
+    },
+    {
+      "name": "adapt_10pct_recency5",
+      "frac": 0.1,
+      "recency": 5.0,
+      "window": null,
+      "VAL(2022)": 0.5117,
+      "remaining_2023": 0.5614,
+      "n_fit": 1609
+    },
+    {
+      "name": "adapt_10pct_recency10",
+      "frac": 0.1,
+      "recency": 10.0,
+      "window": null,
+      "VAL(2022)": 0.5304,
+      "remaining_2023": 0.5566,
+      "n_fit": 1609
+    },
+    {
+      "name": "adapt_20pct_full",
+      "frac": 0.2,
+      "recency": null,
+      "window": null,
+      "VAL(2022)": 0.5072,
+      "remaining_2023": 0.564,
+      "n_fit": 1674
+    },
+    {
+      "name": "adapt_20pct_recency3",
+      "frac": 0.2,
+      "recency": 3.0,
+      "window": null,
+      "VAL(2022)": 0.503,
+      "remaining_2023": 0.5677,
+      "n_fit": 1674
+    },
+    {
+      "name": "adapt_20pct_recency5",
+      "frac": 0.2,
+      "recency": 5.0,
+      "window": null,
+      "VAL(2022)": 0.5065,
+      "remaining_2023": 0.5632,
+      "n_fit": 1674
+    },
+    {
+      "name": "adapt_20pct_recency10",
+      "frac": 0.2,
+      "recency": 10.0,
+      "window": null,
+      "VAL(2022)": 0.5079,
+      "remaining_2023": 0.5649,
+      "n_fit": 1674
+    },
+    {
+      "name": "adapt_30pct_full",
+      "frac": 0.3,
+      "recency": null,
+      "window": null,
+      "VAL(2022)": 0.5143,
+      "remaining_2023": 0.5656,
+      "n_fit": 1738
+    },
+    {
+      "name": "adapt_30pct_recency3",
+      "frac": 0.3,
+      "recency": 3.0,
+      "window": null,
+      "VAL(2022)": 0.5042,
+      "remaining_2023": 0.5609,
+      "n_fit": 1738
+    },
+    {
+      "name": "adapt_30pct_recency5",
+      "frac": 0.3,
+      "recency": 5.0,
+      "window": null,
+      "VAL(2022)": 0.5036,
+      "remaining_2023": 0.5621,
+      "n_fit": 1738
+    },
+    {
+      "name": "adapt_30pct_recency10",
+      "frac": 0.3,
+      "recency": 10.0,
+      "window": null,
+      "VAL(2022)": 0.5044,
+      "remaining_2023": 0.5512,
+      "n_fit": 1738
+    },
+    {
+      "name": "window_2y",
+      "frac": null,
+      "recency": null,
+      "window": 2,
+      "VAL(2022)": 0.4715,
+      "remaining_2023": 0.4907,
+      "n_fit": 231
+    },
+    {
+      "name": "window_2y_adapt20_recency5",
+      "frac": 0.2,
+      "recency": 5.0,
+      "window": 2,
+      "VAL(2022)": 0.4854,
+      "remaining_2023": 0.5574,
+      "n_fit": 360
+    },
+    {
+      "name": "window_3y",
+      "frac": null,
+      "recency": null,
+      "window": 3,
+      "VAL(2022)": 0.4998,
+      "remaining_2023": 0.5166,
+      "n_fit": 322
+    },
+    {
+      "name": "window_3y_adapt20_recency5",
+      "frac": 0.2,
+      "recency": 5.0,
+      "window": 3,
+      "VAL(2022)": 0.4778,
+      "remaining_2023": 0.5619,
+      "n_fit": 451
+    },
+    {
+      "name": "window_5y",
+      "frac": null,
+      "recency": null,
+      "window": 5,
+      "VAL(2022)": 0.4777,
+      "remaining_2023": 0.5172,
+      "n_fit": 577
+    },
+    {
+      "name": "window_5y_adapt20_recency5",
+      "frac": 0.2,
+      "recency": 5.0,
+      "window": 5,
+      "VAL(2022)": 0.477,
+      "remaining_2023": 0.5548,
+      "n_fit": 706
+    }
+  ],
+  "stability": [
+    {
+      "direction": "first->second",
+      "adapt": 0.5603,
+      "no_adapt": 0.5074,
+      "delta": 0.0529
+    },
+    {
+      "direction": "second->first",
+      "adapt": 0.5947,
+      "no_adapt": 0.5445,
+      "delta": 0.0502
+    }
+  ],
+  "best_by_remaining_2023": {
+    "name": "adapt_20pct_recency3",
+    "frac": 0.2,
+    "recency": 3.0,
+    "window": null,
+    "VAL(2022)": 0.503,
+    "remaining_2023": 0.5677,
+    "n_fit": 1674
+  },
+  "verdict": {
+    "adaptation_helps": true,
+    "val_not_degraded": false,
+    "stable_direction": true
+  }
+}

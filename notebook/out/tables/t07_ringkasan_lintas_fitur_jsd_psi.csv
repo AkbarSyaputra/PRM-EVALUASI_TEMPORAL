@@ -1,0 +1,11 @@
+pair,metric,rata2,median,maksimum,fitur_teratas
+TEST(2023) vs FINAL(2024),JS_divergence,0.005661499516605041,0.0009173217886742709,0.08900017341370599,zero_days_p=0.0484; incident_type=0.0299; source_disclosure=0.0228; mitre_initial_access=0.0168; initiator_category=0.0139
+TEST(2023) vs FINAL(2024),PSI,0.03463404242105189,0.005092858971710899,0.6133476179999782,zero_days_p=0.3301; incident_type=0.1762; source_disclosure=0.1301; mitre_initial_access=0.1006; cyber_conflict_issue=0.0811
+TRAIN(<=2021) vs FINAL(2024),JS_divergence,0.03918640324536906,0.010529851529207076,0.476853367910576,incident_type=0.3351; initiator_category=0.2277; source_disclosure=0.1754; offline_conflict_level=0.1087; offline_conflict_issue=0.0601
+TRAIN(<=2021) vs FINAL(2024),PSI,0.26212850661943854,0.07521879513562446,3.495747851772209,incident_type=2.4724; initiator_category=1.4026; source_disclosure=1.0601; offline_conflict_level=0.7443; offline_conflict_issue=0.4142
+TRAIN(<=2021) vs TEST(2023),JS_divergence,0.033335467227979275,0.010105701868961044,0.391790992427488,incident_type=0.3321; initiator_category=0.1601; offline_conflict_level=0.1304; source_disclosure=0.0918; offline_conflict_issue=0.0513
+TRAIN(<=2021) vs TEST(2023),PSI,0.22462936047070822,0.05833293409946392,2.9298278800196447,incident_type=2.9298; initiator_category=0.9640; offline_conflict_level=0.9487; source_disclosure=0.5311; offline_conflict_issue=0.3461
+TRAIN(<=2021) vs VAL(2022),JS_divergence,0.023563941709389833,0.005523572623522459,0.14219940584729823,incident_type=0.1422; offline_conflict_level=0.1362; mitre_initial_access=0.1227; offline_conflict_issue=0.0465; cyber_conflict_issue=0.0274
+TRAIN(<=2021) vs VAL(2022),PSI,0.1445028869613184,0.03746670745751751,0.891915555596629,incident_type=0.8919; offline_conflict_level=0.8624; mitre_initial_access=0.8170; offline_conflict_issue=0.2800; cyber_conflict_issue=0.1698
+VAL(2022) vs TEST(2023),JS_divergence,0.0190509939533398,0.004641159364040145,0.1380902393900476,incident_type=0.1381; offline_conflict_level=0.0929; initiator_category=0.0713; source_disclosure=0.0654; offline_conflict_issue=0.0320
+VAL(2022) vs TEST(2023),PSI,0.1156836798850845,0.026265367128983717,1.2065892937720508,incident_type=1.2066; offline_conflict_level=0.5580; initiator_category=0.4084; source_disclosure=0.3745; offline_conflict_issue=0.1832

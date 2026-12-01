@@ -21,13 +21,51 @@ baseline terkuat, bukan terhadap 0,076 (prevalensi-top1).
 
 ## Isi repo
 
-| path | isi |
-|---|---|
-| `notebook/EuRepoC_Temporal_Robustness_Research_SPRINT.ipynb` | **notebook utama**: 51 sel kode, seluruh angka di Discussion/Limitations dihasilkan di sini |
-| `notebook/SPRINT_REVISI_PENELITIAN.md` | dokumen sprint: daftar perbaikan pra-pemrosesan S1–S6 dan status penerapannya |
-| `notebook/dataset/` | `eurepoc_global_dataset_1_3.csv` (satu-satunya input, tanpa state eksternal) |
-| `notebook/out/` | artefak keluaran: `missingness_by_period.csv`, `category_vocab.json`, `top_k_regions.json`, `feature_eligibility.json` |
-| `archived/` | notebook versi lama (`REVISED`, `SPRINT_OPTIMIZED`) disimpan untuk perbandingan, tidak diubah |
+```
+├─ notebook/          analisis: dataset, notebook, keluaran
+│  ├─ EuRepoC_Temporal_Robustness_Research_8model_v2.ipynb   ← notebook utama
+│  ├─ EuRepoC_Temporal_Robustness_Research_8model.ipynb      versi sebelumnya
+│  ├─ EuRepoC_Temporal_Robustness_Research_6model.ipynb      versi sebelumnya
+│  ├─ archive/        notebook lama (REVISED, SPRINT_OPTIMIZED) + dokumen sprint
+│  ├─ dataset/        eurepoc_global_dataset_1_3.csv (satu-satunya input)
+│  └─ out/            artifacts: tables/ (30 CSV), figures/, hasil_untuk_laporan.md
+├─ docs/              laporan & dokumen pendukung
+│  ├─ laporan_kemajuan_revisi3.txt   sumber angka deck
+│  ├─ data_presentasi.md             ringkasan per halaman
+│  ├─ bagan_alur_metode.md           alur 11 tahap, 2 versi
+│  ├─ RESUMEN_8MODEL_V2.md           ringkasan eksekusi notebook v2
+│  ├─ REVIEW_NOTEBOOK.md             review kode notebook
+│  ├─ RKS_MAPPING.md                 pemetaan RKS → notebook
+│  └─ aset/                          bagan1_v6.png, bagan2_v8.png
+├─ scripts/           eksekusi & ekstraksi (Python)
+│  ├─ exec_v2.py      jalankan notebook v2 penuh
+│  ├─ extract_v2.py   tarik angka dari output sel → hasil_untuk_laporan.md
+│  ├─ diff_v2.py      bandingkan angka v1 vs v2
+│  ├─ fill_docx.py    isi placeholder laporan → revisi4.docx
+│  └─ render/         mermaid.min.js + render1/2.html (render bagan)
+├─ deck/              slide deck web (React + Vite), 10 halaman — proyek terpisah
+│  ├─ src/            App, pages/, components/, data/, styles.css
+│  ├─ index.html · vite.config.ts · package.json · tsconfig*.json
+│  └─ dist/           hasil build (git-ignored)
+└─ README.md
+```
+
+## Deck web
+
+`deck/` adalah proyek independen: dependensi, konfigurasi, dan build-nya terpisah
+dari analisis di `notebook/`. Tidak ada yang saling mengimpor — deck hanya membaca
+angka yang sudah ditulis di `src/data/*.ts`, yang bersumber dari `docs/` dan
+`notebook/out/tables/`.
+
+```console
+cd deck
+npm install
+npm run dev      # http://127.0.0.1:5173
+npm run build    # keluaran ke deck/dist
+```
+
+Navigasi deck: `←`/`→`, `Home`/`End`, tombol nomor di kaki, klik tahap di halaman 3.
+Setiap halaman dirancang pas satu layar tanpa gulir pada 1280×720 sampai 1920×1080.
 
 ## Menjalankan notebook
 
@@ -35,7 +73,7 @@ baseline terkuat, bukan terhadap 0,076 (prevalensi-top1).
 pip install -r notebook/requirements.txt
 cd notebook
 jupyter nbconvert --to notebook --execute --inplace \
-    EuRepoC_Temporal_Robustness_Research_SPRINT.ipynb
+    EuRepoC_Temporal_Robustness_Research_8model_v2.ipynb
 ```
 
 nbconvert mengeksekusi semua sel kode berurutan dalam satu kernel; gagal = sel itu
@@ -48,7 +86,7 @@ lain bila ingin artefak tidak menimpa hasil sebelumnya:
 
 ```console
 EUREPOC_WORK_DIR=/tmp/eurepoc-run jupyter nbconvert --to notebook --execute --inplace \
-    notebook/EuRepoC_Temporal_Robustness_Research_SPRINT.ipynb
+    notebook/EuRepoC_Temporal_Robustness_Research_8model_v2.ipynb
 ```
 
 ## Desain evaluasi

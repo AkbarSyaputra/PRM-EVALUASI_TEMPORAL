@@ -1,0 +1,1971 @@
+{
+  "meta": {
+    "n_candidates": 47,
+    "baseline_val": 0.5192,
+    "owner_max_drop_pct": 20.0,
+    "labels": [
+      "Data theft",
+      "Data theft & Doxing",
+      "Disruption",
+      "Hijacking with Misuse",
+      "Hijacking without Misuse",
+      "Ransomware"
+    ],
+    "train_rows": 1545,
+    "val_rows": 354,
+    "test23_rows": 723,
+    "runtime_seconds": 969.0,
+    "selection_rule": "threshold VAL per label; kandidat feasible_relaxed terbaik menurut robust_objective.score"
+  },
+  "full_fit_seconds_per_family": {
+    "logreg": 0.67,
+    "rf": 22.12,
+    "et": 16.47,
+    "hgb": 22.36,
+    "xgb": 4.08
+  },
+  "budget_notes": [
+    "anggaran rf hampir habis (265s dari 220s): sisa grid dilewati",
+    "anggaran et hampir habis (134s dari 130s): sisa grid dilewati",
+    "anggaran et hampir habis (134s dari 130s): sisa grid dilewati",
+    "anggaran hgb hampir habis (82s dari 60s): sisa grid dilewati",
+    "anggaran hgb hampir habis (82s dari 60s): sisa grid dilewati",
+    "anggaran hgb hampir habis (82s dari 60s): sisa grid dilewati",
+    "deadline global 780s terlampaui: grid xgb dihentikan",
+    "deadline global 780s terlampaui: grid xgb dihentikan",
+    "deadline global 780s terlampaui: grid xgb dihentikan",
+    "deadline global 780s terlampaui: grid xgb dihentikan",
+    "deadline global 780s terlampaui: grid xgb dihentikan",
+    "deadline global 780s terlampaui: grid xgb dihentikan",
+    "deadline global 780s terlampaui: grid xgb dihentikan",
+    "deadline global 780s terlampaui: grid xgb dihentikan",
+    "deadline global 780s terlampaui: grid lgbm dihentikan",
+    "deadline global 780s terlampaui: grid lgbm dihentikan",
+    "deadline global 780s terlampaui: grid lgbm dihentikan",
+    "deadline global 780s terlampaui: grid lgbm dihentikan",
+    "deadline global 780s terlampaui: grid lgbm dihentikan",
+    "deadline global 780s terlampaui: grid lgbm dihentikan",
+    "deadline global 780s terlampaui: grid lgbm dihentikan",
+    "deadline global 780s terlampaui: grid lgbm dihentikan",
+    "deadline global 780s terlampaui: grid lgbm dihentikan",
+    "deadline global 780s: sisa ensemble k=2 dilewati",
+    "deadline global 780s: sisa ensemble k=3 dilewati",
+    "deadline global 780s: sisa ensemble k=4 dilewati"
+  ],
+  "candidates": [
+    {
+      "tag": "logreg|C=0.1,penalty=l2,class_weight=balanced",
+      "family": "logreg",
+      "params": {
+        "C": 0.1,
+        "penalty": "l2",
+        "class_weight": "balanced"
+      },
+      "val_at_0.5": 0.5405,
+      "test23_at_0.5": 0.5088,
+      "val": 0.5675,
+      "test23": 0.5159,
+      "thresholds": {
+        "Data theft": 0.5,
+        "Data theft & Doxing": 0.7,
+        "Disruption": 0.46,
+        "Hijacking with Misuse": 0.18,
+        "Hijacking without Misuse": 0.55,
+        "Ransomware": 0.66
+      },
+      "fit_seconds_6label": 0.67,
+      "score": 0.5417,
+      "drop_pct": 9.09,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=0.1,penalty=l2,class_weight=None",
+      "family": "logreg",
+      "params": {
+        "C": 0.1,
+        "penalty": "l2",
+        "class_weight": null
+      },
+      "val_at_0.5": 0.3044,
+      "test23_at_0.5": 0.2639,
+      "val": 0.5659,
+      "test23": 0.5405,
+      "thresholds": {
+        "Data theft": 0.42,
+        "Data theft & Doxing": 0.14,
+        "Disruption": 0.37,
+        "Hijacking with Misuse": 0.09,
+        "Hijacking without Misuse": 0.18,
+        "Ransomware": 0.05
+      },
+      "fit_seconds_6label": 0.61,
+      "score": 0.5532,
+      "drop_pct": 4.5,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=0.1,penalty=l1,class_weight=balanced",
+      "family": "logreg",
+      "params": {
+        "C": 0.1,
+        "penalty": "l1",
+        "class_weight": "balanced"
+      },
+      "val_at_0.5": 0.5276,
+      "test23_at_0.5": 0.5152,
+      "val": 0.5548,
+      "test23": 0.5215,
+      "thresholds": {
+        "Data theft": 0.53,
+        "Data theft & Doxing": 0.54,
+        "Disruption": 0.44,
+        "Hijacking with Misuse": 0.4,
+        "Hijacking without Misuse": 0.74,
+        "Ransomware": 0.69
+      },
+      "fit_seconds_6label": 0.77,
+      "score": 0.5382,
+      "drop_pct": 6.0,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=0.1,penalty=l1,class_weight=None",
+      "family": "logreg",
+      "params": {
+        "C": 0.1,
+        "penalty": "l1",
+        "class_weight": null
+      },
+      "val_at_0.5": 0.2746,
+      "test23_at_0.5": 0.2008,
+      "val": 0.5382,
+      "test23": 0.4613,
+      "thresholds": {
+        "Data theft": 0.45,
+        "Data theft & Doxing": 0.17,
+        "Disruption": 0.35,
+        "Hijacking with Misuse": 0.05,
+        "Hijacking without Misuse": 0.13,
+        "Ransomware": 0.11
+      },
+      "fit_seconds_6label": 0.47,
+      "score": 0.4998,
+      "drop_pct": 14.3,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=0.3,penalty=l2,class_weight=balanced",
+      "family": "logreg",
+      "params": {
+        "C": 0.3,
+        "penalty": "l2",
+        "class_weight": "balanced"
+      },
+      "val_at_0.5": 0.5257,
+      "test23_at_0.5": 0.5096,
+      "val": 0.5645,
+      "test23": 0.5209,
+      "thresholds": {
+        "Data theft": 0.33,
+        "Data theft & Doxing": 0.81,
+        "Disruption": 0.31,
+        "Hijacking with Misuse": 0.13,
+        "Hijacking without Misuse": 0.56,
+        "Ransomware": 0.61
+      },
+      "fit_seconds_6label": 0.86,
+      "score": 0.5427,
+      "drop_pct": 7.72,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=0.3,penalty=l2,class_weight=None",
+      "family": "logreg",
+      "params": {
+        "C": 0.3,
+        "penalty": "l2",
+        "class_weight": null
+      },
+      "val_at_0.5": 0.3339,
+      "test23_at_0.5": 0.3122,
+      "val": 0.5668,
+      "test23": 0.5285,
+      "thresholds": {
+        "Data theft": 0.27,
+        "Data theft & Doxing": 0.21,
+        "Disruption": 0.3,
+        "Hijacking with Misuse": 0.09,
+        "Hijacking without Misuse": 0.12,
+        "Ransomware": 0.07
+      },
+      "fit_seconds_6label": 0.84,
+      "score": 0.5477,
+      "drop_pct": 6.75,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=0.3,penalty=l1,class_weight=balanced",
+      "family": "logreg",
+      "params": {
+        "C": 0.3,
+        "penalty": "l1",
+        "class_weight": "balanced"
+      },
+      "val_at_0.5": 0.5349,
+      "test23_at_0.5": 0.5074,
+      "val": 0.5577,
+      "test23": 0.4842,
+      "thresholds": {
+        "Data theft": 0.46,
+        "Data theft & Doxing": 0.59,
+        "Disruption": 0.55,
+        "Hijacking with Misuse": 0.56,
+        "Hijacking without Misuse": 0.6,
+        "Ransomware": 0.68
+      },
+      "fit_seconds_6label": 1.26,
+      "score": 0.5209,
+      "drop_pct": 13.19,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=0.3,penalty=l1,class_weight=None",
+      "family": "logreg",
+      "params": {
+        "C": 0.3,
+        "penalty": "l1",
+        "class_weight": null
+      },
+      "val_at_0.5": 0.3091,
+      "test23_at_0.5": 0.2755,
+      "val": 0.5444,
+      "test23": 0.4929,
+      "thresholds": {
+        "Data theft": 0.36,
+        "Data theft & Doxing": 0.12,
+        "Disruption": 0.44,
+        "Hijacking with Misuse": 0.39,
+        "Hijacking without Misuse": 0.09,
+        "Ransomware": 0.09
+      },
+      "fit_seconds_6label": 0.66,
+      "score": 0.5187,
+      "drop_pct": 9.46,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=0.5,penalty=l2,class_weight=balanced",
+      "family": "logreg",
+      "params": {
+        "C": 0.5,
+        "penalty": "l2",
+        "class_weight": "balanced"
+      },
+      "val_at_0.5": 0.5242,
+      "test23_at_0.5": 0.5049,
+      "val": 0.5573,
+      "test23": 0.5132,
+      "thresholds": {
+        "Data theft": 0.29,
+        "Data theft & Doxing": 0.84,
+        "Disruption": 0.28,
+        "Hijacking with Misuse": 0.12,
+        "Hijacking without Misuse": 0.57,
+        "Ransomware": 0.54
+      },
+      "fit_seconds_6label": 0.81,
+      "score": 0.5352,
+      "drop_pct": 7.91,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=0.5,penalty=l2,class_weight=None",
+      "family": "logreg",
+      "params": {
+        "C": 0.5,
+        "penalty": "l2",
+        "class_weight": null
+      },
+      "val_at_0.5": 0.3566,
+      "test23_at_0.5": 0.3407,
+      "val": 0.5614,
+      "test23": 0.523,
+      "thresholds": {
+        "Data theft": 0.23,
+        "Data theft & Doxing": 0.27,
+        "Disruption": 0.19,
+        "Hijacking with Misuse": 0.08,
+        "Hijacking without Misuse": 0.12,
+        "Ransomware": 0.07
+      },
+      "fit_seconds_6label": 0.86,
+      "score": 0.5422,
+      "drop_pct": 6.85,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=0.5,penalty=l1,class_weight=balanced",
+      "family": "logreg",
+      "params": {
+        "C": 0.5,
+        "penalty": "l1",
+        "class_weight": "balanced"
+      },
+      "val_at_0.5": 0.5292,
+      "test23_at_0.5": 0.506,
+      "val": 0.5561,
+      "test23": 0.5219,
+      "thresholds": {
+        "Data theft": 0.37,
+        "Data theft & Doxing": 0.74,
+        "Disruption": 0.34,
+        "Hijacking with Misuse": 0.07,
+        "Hijacking without Misuse": 0.56,
+        "Ransomware": 0.6
+      },
+      "fit_seconds_6label": 2.23,
+      "score": 0.539,
+      "drop_pct": 6.15,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=0.5,penalty=l1,class_weight=None",
+      "family": "logreg",
+      "params": {
+        "C": 0.5,
+        "penalty": "l1",
+        "class_weight": null
+      },
+      "val_at_0.5": 0.3247,
+      "test23_at_0.5": 0.3041,
+      "val": 0.5422,
+      "test23": 0.5459,
+      "thresholds": {
+        "Data theft": 0.3,
+        "Data theft & Doxing": 0.13,
+        "Disruption": 0.23,
+        "Hijacking with Misuse": 0.06,
+        "Hijacking without Misuse": 0.23,
+        "Ransomware": 0.07
+      },
+      "fit_seconds_6label": 0.78,
+      "score": 0.5441,
+      "drop_pct": -0.68,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=1,penalty=l2,class_weight=balanced",
+      "family": "logreg",
+      "params": {
+        "C": 1,
+        "penalty": "l2",
+        "class_weight": "balanced"
+      },
+      "val_at_0.5": 0.5192,
+      "test23_at_0.5": 0.4943,
+      "val": 0.5545,
+      "test23": 0.5186,
+      "thresholds": {
+        "Data theft": 0.23,
+        "Data theft & Doxing": 0.89,
+        "Disruption": 0.24,
+        "Hijacking with Misuse": 0.11,
+        "Hijacking without Misuse": 0.58,
+        "Ransomware": 0.55
+      },
+      "fit_seconds_6label": 0.91,
+      "score": 0.5366,
+      "drop_pct": 6.48,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=1,penalty=l2,class_weight=None",
+      "family": "logreg",
+      "params": {
+        "C": 1,
+        "penalty": "l2",
+        "class_weight": null
+      },
+      "val_at_0.5": 0.4221,
+      "test23_at_0.5": 0.3743,
+      "val": 0.5573,
+      "test23": 0.5217,
+      "thresholds": {
+        "Data theft": 0.2,
+        "Data theft & Doxing": 0.34,
+        "Disruption": 0.16,
+        "Hijacking with Misuse": 0.08,
+        "Hijacking without Misuse": 0.12,
+        "Ransomware": 0.06
+      },
+      "fit_seconds_6label": 0.81,
+      "score": 0.5395,
+      "drop_pct": 6.38,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=1,penalty=l1,class_weight=balanced",
+      "family": "logreg",
+      "params": {
+        "C": 1,
+        "penalty": "l1",
+        "class_weight": "balanced"
+      },
+      "val_at_0.5": 0.5198,
+      "test23_at_0.5": 0.4948,
+      "val": 0.5556,
+      "test23": 0.5092,
+      "thresholds": {
+        "Data theft": 0.29,
+        "Data theft & Doxing": 0.83,
+        "Disruption": 0.23,
+        "Hijacking with Misuse": 0.1,
+        "Hijacking without Misuse": 0.56,
+        "Ransomware": 0.54
+      },
+      "fit_seconds_6label": 4.37,
+      "score": 0.5324,
+      "drop_pct": 8.35,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=1,penalty=l1,class_weight=None",
+      "family": "logreg",
+      "params": {
+        "C": 1,
+        "penalty": "l1",
+        "class_weight": null
+      },
+      "val_at_0.5": 0.3367,
+      "test23_at_0.5": 0.3118,
+      "val": 0.5492,
+      "test23": 0.517,
+      "thresholds": {
+        "Data theft": 0.25,
+        "Data theft & Doxing": 0.18,
+        "Disruption": 0.23,
+        "Hijacking with Misuse": 0.08,
+        "Hijacking without Misuse": 0.09,
+        "Ransomware": 0.11
+      },
+      "fit_seconds_6label": 1.55,
+      "score": 0.5331,
+      "drop_pct": 5.87,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=2,penalty=l2,class_weight=balanced",
+      "family": "logreg",
+      "params": {
+        "C": 2,
+        "penalty": "l2",
+        "class_weight": "balanced"
+      },
+      "val_at_0.5": 0.5189,
+      "test23_at_0.5": 0.4941,
+      "val": 0.5538,
+      "test23": 0.5136,
+      "thresholds": {
+        "Data theft": 0.22,
+        "Data theft & Doxing": 0.91,
+        "Disruption": 0.23,
+        "Hijacking with Misuse": 0.07,
+        "Hijacking without Misuse": 0.57,
+        "Ransomware": 0.41
+      },
+      "fit_seconds_6label": 0.98,
+      "score": 0.5337,
+      "drop_pct": 7.26,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=2,penalty=l2,class_weight=None",
+      "family": "logreg",
+      "params": {
+        "C": 2,
+        "penalty": "l2",
+        "class_weight": null
+      },
+      "val_at_0.5": 0.4382,
+      "test23_at_0.5": 0.4037,
+      "val": 0.5488,
+      "test23": 0.5081,
+      "thresholds": {
+        "Data theft": 0.18,
+        "Data theft & Doxing": 0.37,
+        "Disruption": 0.17,
+        "Hijacking with Misuse": 0.08,
+        "Hijacking without Misuse": 0.11,
+        "Ransomware": 0.12
+      },
+      "fit_seconds_6label": 0.78,
+      "score": 0.5285,
+      "drop_pct": 7.41,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=2,penalty=l1,class_weight=balanced",
+      "family": "logreg",
+      "params": {
+        "C": 2,
+        "penalty": "l1",
+        "class_weight": "balanced"
+      },
+      "val_at_0.5": 0.5103,
+      "test23_at_0.5": 0.484,
+      "val": 0.5467,
+      "test23": 0.5051,
+      "thresholds": {
+        "Data theft": 0.24,
+        "Data theft & Doxing": 0.89,
+        "Disruption": 0.28,
+        "Hijacking with Misuse": 0.1,
+        "Hijacking without Misuse": 0.55,
+        "Ransomware": 0.72
+      },
+      "fit_seconds_6label": 11.67,
+      "score": 0.5259,
+      "drop_pct": 7.61,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=2,penalty=l1,class_weight=None",
+      "family": "logreg",
+      "params": {
+        "C": 2,
+        "penalty": "l1",
+        "class_weight": null
+      },
+      "val_at_0.5": 0.3568,
+      "test23_at_0.5": 0.3529,
+      "val": 0.5463,
+      "test23": 0.5045,
+      "thresholds": {
+        "Data theft": 0.2,
+        "Data theft & Doxing": 0.34,
+        "Disruption": 0.15,
+        "Hijacking with Misuse": 0.06,
+        "Hijacking without Misuse": 0.11,
+        "Ransomware": 0.13
+      },
+      "fit_seconds_6label": 2.12,
+      "score": 0.5254,
+      "drop_pct": 7.67,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "rf|n=300,depth=None,leaf=1",
+      "family": "rf",
+      "params": {
+        "n": 300,
+        "depth": null,
+        "leaf": 1
+      },
+      "val_at_0.5": 0.3149,
+      "test23_at_0.5": 0.3235,
+      "val": 0.547,
+      "test23": 0.5572,
+      "thresholds": {
+        "Data theft": 0.29,
+        "Data theft & Doxing": 0.14,
+        "Disruption": 0.37,
+        "Hijacking with Misuse": 0.3,
+        "Hijacking without Misuse": 0.13,
+        "Ransomware": 0.13
+      },
+      "fit_seconds_6label": 22.12,
+      "score": 0.5521,
+      "drop_pct": -1.87,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "rf|n=300,depth=None,leaf=2",
+      "family": "rf",
+      "params": {
+        "n": 300,
+        "depth": null,
+        "leaf": 2
+      },
+      "val_at_0.5": 0.4117,
+      "test23_at_0.5": 0.4192,
+      "val": 0.5534,
+      "test23": 0.5692,
+      "thresholds": {
+        "Data theft": 0.4,
+        "Data theft & Doxing": 0.22,
+        "Disruption": 0.4,
+        "Hijacking with Misuse": 0.31,
+        "Hijacking without Misuse": 0.41,
+        "Ransomware": 0.19
+      },
+      "fit_seconds_6label": 22.41,
+      "score": 0.5613,
+      "drop_pct": -2.86,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "rf|n=300,depth=None,leaf=5",
+      "family": "rf",
+      "params": {
+        "n": 300,
+        "depth": null,
+        "leaf": 5
+      },
+      "val_at_0.5": 0.4703,
+      "test23_at_0.5": 0.5122,
+      "val": 0.5574,
+      "test23": 0.5659,
+      "thresholds": {
+        "Data theft": 0.52,
+        "Data theft & Doxing": 0.31,
+        "Disruption": 0.42,
+        "Hijacking with Misuse": 0.32,
+        "Hijacking without Misuse": 0.48,
+        "Ransomware": 0.4
+      },
+      "fit_seconds_6label": 24.94,
+      "score": 0.5616,
+      "drop_pct": -1.52,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "rf|n=300,depth=12,leaf=1",
+      "family": "rf",
+      "params": {
+        "n": 300,
+        "depth": 12,
+        "leaf": 1
+      },
+      "val_at_0.5": 0.3746,
+      "test23_at_0.5": 0.3815,
+      "val": 0.5508,
+      "test23": 0.552,
+      "thresholds": {
+        "Data theft": 0.35,
+        "Data theft & Doxing": 0.19,
+        "Disruption": 0.35,
+        "Hijacking with Misuse": 0.52,
+        "Hijacking without Misuse": 0.31,
+        "Ransomware": 0.13
+      },
+      "fit_seconds_6label": 21.03,
+      "score": 0.5514,
+      "drop_pct": -0.22,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "rf|n=300,depth=12,leaf=2",
+      "family": "rf",
+      "params": {
+        "n": 300,
+        "depth": 12,
+        "leaf": 2
+      },
+      "val_at_0.5": 0.4417,
+      "test23_at_0.5": 0.4799,
+      "val": 0.5562,
+      "test23": 0.5641,
+      "thresholds": {
+        "Data theft": 0.46,
+        "Data theft & Doxing": 0.25,
+        "Disruption": 0.4,
+        "Hijacking with Misuse": 0.31,
+        "Hijacking without Misuse": 0.36,
+        "Ransomware": 0.32
+      },
+      "fit_seconds_6label": 20.35,
+      "score": 0.5601,
+      "drop_pct": -1.42,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "rf|n=300,depth=12,leaf=5",
+      "family": "rf",
+      "params": {
+        "n": 300,
+        "depth": 12,
+        "leaf": 5
+      },
+      "val_at_0.5": 0.4747,
+      "test23_at_0.5": 0.5097,
+      "val": 0.5584,
+      "test23": 0.5642,
+      "thresholds": {
+        "Data theft": 0.54,
+        "Data theft & Doxing": 0.32,
+        "Disruption": 0.42,
+        "Hijacking with Misuse": 0.34,
+        "Hijacking without Misuse": 0.49,
+        "Ransomware": 0.41
+      },
+      "fit_seconds_6label": 21.37,
+      "score": 0.5613,
+      "drop_pct": -1.04,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "rf|n=600,depth=None,leaf=1",
+      "family": "rf",
+      "params": {
+        "n": 600,
+        "depth": null,
+        "leaf": 1
+      },
+      "val_at_0.5": 0.3066,
+      "test23_at_0.5": 0.3253,
+      "val": 0.5491,
+      "test23": 0.5582,
+      "thresholds": {
+        "Data theft": 0.22,
+        "Data theft & Doxing": 0.16,
+        "Disruption": 0.33,
+        "Hijacking with Misuse": 0.32,
+        "Hijacking without Misuse": 0.11,
+        "Ransomware": 0.12
+      },
+      "fit_seconds_6label": 44.34,
+      "score": 0.5537,
+      "drop_pct": -1.65,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "rf|n=600,depth=None,leaf=2",
+      "family": "rf",
+      "params": {
+        "n": 600,
+        "depth": null,
+        "leaf": 2
+      },
+      "val_at_0.5": 0.4099,
+      "test23_at_0.5": 0.4206,
+      "val": 0.5576,
+      "test23": 0.5607,
+      "thresholds": {
+        "Data theft": 0.41,
+        "Data theft & Doxing": 0.22,
+        "Disruption": 0.4,
+        "Hijacking with Misuse": 0.52,
+        "Hijacking without Misuse": 0.42,
+        "Ransomware": 0.2
+      },
+      "fit_seconds_6label": 43.32,
+      "score": 0.5592,
+      "drop_pct": -0.54,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "rf|n=600,depth=None,leaf=5",
+      "family": "rf",
+      "params": {
+        "n": 600,
+        "depth": null,
+        "leaf": 5
+      },
+      "val_at_0.5": 0.469,
+      "test23_at_0.5": 0.5117,
+      "val": 0.5613,
+      "test23": 0.5552,
+      "thresholds": {
+        "Data theft": 0.52,
+        "Data theft & Doxing": 0.32,
+        "Disruption": 0.42,
+        "Hijacking with Misuse": 0.52,
+        "Hijacking without Misuse": 0.47,
+        "Ransomware": 0.38
+      },
+      "fit_seconds_6label": 45.3,
+      "score": 0.5582,
+      "drop_pct": 1.1,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "et|n=300,depth=None,leaf=1",
+      "family": "et",
+      "params": {
+        "n": 300,
+        "depth": null,
+        "leaf": 1
+      },
+      "val_at_0.5": 0.3376,
+      "test23_at_0.5": 0.3626,
+      "val": 0.5542,
+      "test23": 0.5544,
+      "thresholds": {
+        "Data theft": 0.26,
+        "Data theft & Doxing": 0.15,
+        "Disruption": 0.24,
+        "Hijacking with Misuse": 0.34,
+        "Hijacking without Misuse": 0.11,
+        "Ransomware": 0.16
+      },
+      "fit_seconds_6label": 16.47,
+      "score": 0.5543,
+      "drop_pct": -0.05,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": true
+    },
+    {
+      "tag": "et|n=300,depth=None,leaf=2",
+      "family": "et",
+      "params": {
+        "n": 300,
+        "depth": null,
+        "leaf": 2
+      },
+      "val_at_0.5": 0.4335,
+      "test23_at_0.5": 0.4884,
+      "val": 0.5587,
+      "test23": 0.5567,
+      "thresholds": {
+        "Data theft": 0.37,
+        "Data theft & Doxing": 0.25,
+        "Disruption": 0.24,
+        "Hijacking with Misuse": 0.54,
+        "Hijacking without Misuse": 0.47,
+        "Ransomware": 0.36
+      },
+      "fit_seconds_6label": 14.76,
+      "score": 0.5577,
+      "drop_pct": 0.35,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "et|n=300,depth=None,leaf=5",
+      "family": "et",
+      "params": {
+        "n": 300,
+        "depth": null,
+        "leaf": 5
+      },
+      "val_at_0.5": 0.4765,
+      "test23_at_0.5": 0.53,
+      "val": 0.5623,
+      "test23": 0.5514,
+      "thresholds": {
+        "Data theft": 0.45,
+        "Data theft & Doxing": 0.29,
+        "Disruption": 0.44,
+        "Hijacking with Misuse": 0.52,
+        "Hijacking without Misuse": 0.48,
+        "Ransomware": 0.41
+      },
+      "fit_seconds_6label": 12.97,
+      "score": 0.5569,
+      "drop_pct": 1.94,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "et|n=300,depth=12,leaf=1",
+      "family": "et",
+      "params": {
+        "n": 300,
+        "depth": 12,
+        "leaf": 1
+      },
+      "val_at_0.5": 0.4279,
+      "test23_at_0.5": 0.4411,
+      "val": 0.5528,
+      "test23": 0.5596,
+      "thresholds": {
+        "Data theft": 0.33,
+        "Data theft & Doxing": 0.2,
+        "Disruption": 0.35,
+        "Hijacking with Misuse": 0.32,
+        "Hijacking without Misuse": 0.36,
+        "Ransomware": 0.15
+      },
+      "fit_seconds_6label": 12.99,
+      "score": 0.5562,
+      "drop_pct": -1.22,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "et|n=300,depth=12,leaf=2",
+      "family": "et",
+      "params": {
+        "n": 300,
+        "depth": 12,
+        "leaf": 2
+      },
+      "val_at_0.5": 0.4566,
+      "test23_at_0.5": 0.4987,
+      "val": 0.5574,
+      "test23": 0.5668,
+      "thresholds": {
+        "Data theft": 0.38,
+        "Data theft & Doxing": 0.29,
+        "Disruption": 0.37,
+        "Hijacking with Misuse": 0.32,
+        "Hijacking without Misuse": 0.4,
+        "Ransomware": 0.23
+      },
+      "fit_seconds_6label": 13.01,
+      "score": 0.5621,
+      "drop_pct": -1.69,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "et|n=300,depth=12,leaf=5",
+      "family": "et",
+      "params": {
+        "n": 300,
+        "depth": 12,
+        "leaf": 5
+      },
+      "val_at_0.5": 0.4793,
+      "test23_at_0.5": 0.5255,
+      "val": 0.558,
+      "test23": 0.5489,
+      "thresholds": {
+        "Data theft": 0.49,
+        "Data theft & Doxing": 0.31,
+        "Disruption": 0.39,
+        "Hijacking with Misuse": 0.54,
+        "Hijacking without Misuse": 0.52,
+        "Ransomware": 0.54
+      },
+      "fit_seconds_6label": 12.87,
+      "score": 0.5534,
+      "drop_pct": 1.63,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "et|n=600,depth=None,leaf=1",
+      "family": "et",
+      "params": {
+        "n": 600,
+        "depth": null,
+        "leaf": 1
+      },
+      "val_at_0.5": 0.3364,
+      "test23_at_0.5": 0.3612,
+      "val": 0.5577,
+      "test23": 0.5559,
+      "thresholds": {
+        "Data theft": 0.29,
+        "Data theft & Doxing": 0.17,
+        "Disruption": 0.24,
+        "Hijacking with Misuse": 0.32,
+        "Hijacking without Misuse": 0.11,
+        "Ransomware": 0.15
+      },
+      "fit_seconds_6label": 25.54,
+      "score": 0.5568,
+      "drop_pct": 0.32,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "et|n=600,depth=None,leaf=2",
+      "family": "et",
+      "params": {
+        "n": 600,
+        "depth": null,
+        "leaf": 2
+      },
+      "val_at_0.5": 0.4377,
+      "test23_at_0.5": 0.4793,
+      "val": 0.558,
+      "test23": 0.552,
+      "thresholds": {
+        "Data theft": 0.37,
+        "Data theft & Doxing": 0.24,
+        "Disruption": 0.23,
+        "Hijacking with Misuse": 0.53,
+        "Hijacking without Misuse": 0.31,
+        "Ransomware": 0.36
+      },
+      "fit_seconds_6label": 25.87,
+      "score": 0.555,
+      "drop_pct": 1.07,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "hgb|iter=200,lr=0.05,nodes=15",
+      "family": "hgb",
+      "params": {
+        "iter": 200,
+        "lr": 0.05,
+        "nodes": 15
+      },
+      "val_at_0.5": 0.5068,
+      "test23_at_0.5": 0.5043,
+      "val": 0.5472,
+      "test23": 0.5112,
+      "thresholds": {
+        "Data theft": 0.27,
+        "Data theft & Doxing": 0.18,
+        "Disruption": 0.35,
+        "Hijacking with Misuse": 0.62,
+        "Hijacking without Misuse": 0.21,
+        "Ransomware": 0.24
+      },
+      "fit_seconds_6label": 22.36,
+      "score": 0.5292,
+      "drop_pct": 6.58,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "hgb|iter=200,lr=0.05,nodes=31",
+      "family": "hgb",
+      "params": {
+        "iter": 200,
+        "lr": 0.05,
+        "nodes": 31
+      },
+      "val_at_0.5": 0.463,
+      "test23_at_0.5": 0.5007,
+      "val": 0.5387,
+      "test23": 0.5346,
+      "thresholds": {
+        "Data theft": 0.16,
+        "Data theft & Doxing": 0.05,
+        "Disruption": 0.32,
+        "Hijacking with Misuse": 0.53,
+        "Hijacking without Misuse": 0.48,
+        "Ransomware": 0.52
+      },
+      "fit_seconds_6label": 34.16,
+      "score": 0.5367,
+      "drop_pct": 0.77,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "hgb|iter=200,lr=0.1,nodes=15",
+      "family": "hgb",
+      "params": {
+        "iter": 200,
+        "lr": 0.1,
+        "nodes": 15
+      },
+      "val_at_0.5": 0.4587,
+      "test23_at_0.5": 0.4763,
+      "val": 0.5494,
+      "test23": 0.5243,
+      "thresholds": {
+        "Data theft": 0.27,
+        "Data theft & Doxing": 0.1,
+        "Disruption": 0.28,
+        "Hijacking with Misuse": 0.52,
+        "Hijacking without Misuse": 0.1,
+        "Ransomware": 0.06
+      },
+      "fit_seconds_6label": 25.34,
+      "score": 0.5369,
+      "drop_pct": 4.55,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "xgb|n=300,lr=0.03,depth=4,bal=spw",
+      "family": "xgb",
+      "params": {
+        "n": 300,
+        "lr": 0.03,
+        "depth": 4,
+        "bal": "spw"
+      },
+      "val_at_0.5": 0.5062,
+      "test23_at_0.5": 0.5234,
+      "val": 0.5523,
+      "test23": 0.554,
+      "thresholds": {
+        "Data theft": 0.38,
+        "Data theft & Doxing": 0.29,
+        "Disruption": 0.34,
+        "Hijacking with Misuse": 0.56,
+        "Hijacking without Misuse": 0.54,
+        "Ransomware": 0.26
+      },
+      "fit_seconds_6label": 4.08,
+      "score": 0.5532,
+      "drop_pct": -0.29,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "xgb|n=300,lr=0.03,depth=4,bal=none",
+      "family": "xgb",
+      "params": {
+        "n": 300,
+        "lr": 0.03,
+        "depth": 4,
+        "bal": "none"
+      },
+      "val_at_0.5": 0.3722,
+      "test23_at_0.5": 0.3383,
+      "val": 0.5472,
+      "test23": 0.5595,
+      "thresholds": {
+        "Data theft": 0.34,
+        "Data theft & Doxing": 0.08,
+        "Disruption": 0.3,
+        "Hijacking with Misuse": 0.2,
+        "Hijacking without Misuse": 0.13,
+        "Ransomware": 0.06
+      },
+      "fit_seconds_6label": 4.39,
+      "score": 0.5534,
+      "drop_pct": -2.25,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "xgb|n=300,lr=0.03,depth=6,bal=spw",
+      "family": "xgb",
+      "params": {
+        "n": 300,
+        "lr": 0.03,
+        "depth": 6,
+        "bal": "spw"
+      },
+      "val_at_0.5": 0.4845,
+      "test23_at_0.5": 0.5084,
+      "val": 0.553,
+      "test23": 0.5365,
+      "thresholds": {
+        "Data theft": 0.34,
+        "Data theft & Doxing": 0.25,
+        "Disruption": 0.25,
+        "Hijacking with Misuse": 0.22,
+        "Hijacking without Misuse": 0.49,
+        "Ransomware": 0.56
+      },
+      "fit_seconds_6label": 6.19,
+      "score": 0.5448,
+      "drop_pct": 2.97,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "xgb|n=300,lr=0.03,depth=6,bal=none",
+      "family": "xgb",
+      "params": {
+        "n": 300,
+        "lr": 0.03,
+        "depth": 6,
+        "bal": "none"
+      },
+      "val_at_0.5": 0.3554,
+      "test23_at_0.5": 0.3558,
+      "val": 0.5396,
+      "test23": 0.5704,
+      "thresholds": {
+        "Data theft": 0.26,
+        "Data theft & Doxing": 0.13,
+        "Disruption": 0.3,
+        "Hijacking with Misuse": 0.43,
+        "Hijacking without Misuse": 0.15,
+        "Ransomware": 0.06
+      },
+      "fit_seconds_6label": 6.15,
+      "score": 0.555,
+      "drop_pct": -5.7,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "xgb|n=300,lr=0.03,depth=8,bal=spw",
+      "family": "xgb",
+      "params": {
+        "n": 300,
+        "lr": 0.03,
+        "depth": 8,
+        "bal": "spw"
+      },
+      "val_at_0.5": 0.4576,
+      "test23_at_0.5": 0.4886,
+      "val": 0.5518,
+      "test23": 0.5521,
+      "thresholds": {
+        "Data theft": 0.2,
+        "Data theft & Doxing": 0.14,
+        "Disruption": 0.3,
+        "Hijacking with Misuse": 0.26,
+        "Hijacking without Misuse": 0.36,
+        "Ransomware": 0.17
+      },
+      "fit_seconds_6label": 7.29,
+      "score": 0.5519,
+      "drop_pct": -0.07,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "xgb|n=300,lr=0.03,depth=8,bal=none",
+      "family": "xgb",
+      "params": {
+        "n": 300,
+        "lr": 0.03,
+        "depth": 8,
+        "bal": "none"
+      },
+      "val_at_0.5": 0.3515,
+      "test23_at_0.5": 0.3633,
+      "val": 0.5415,
+      "test23": 0.5624,
+      "thresholds": {
+        "Data theft": 0.21,
+        "Data theft & Doxing": 0.16,
+        "Disruption": 0.25,
+        "Hijacking with Misuse": 0.2,
+        "Hijacking without Misuse": 0.12,
+        "Ransomware": 0.05
+      },
+      "fit_seconds_6label": 7.12,
+      "score": 0.5519,
+      "drop_pct": -3.85,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "criteria_owner": true,
+      "smallest_gap": false
+    },
+    {
+      "tag": "per-label|best-per-label",
+      "family": "per-label",
+      "params": {},
+      "val_at_0.5": 0.3581,
+      "test23_at_0.5": 0.3859,
+      "val": 0.5839,
+      "test23": 0.5729,
+      "thresholds": {
+        "Data theft": 0.54,
+        "Data theft & Doxing": 0.17,
+        "Disruption": 0.44,
+        "Hijacking with Misuse": 0.52,
+        "Hijacking without Misuse": 0.18,
+        "Ransomware": 0.16
+      },
+      "fit_seconds_6label": null,
+      "score": 0.5784,
+      "drop_pct": 1.88,
+      "feasible_sel": true,
+      "relaxed": true,
+      "verdict": "selected",
+      "per_label_tags": [
+        "rf|n=300,depth=12,leaf=5",
+        "et|n=600,depth=None,leaf=1",
+        "et|n=300,depth=None,leaf=5",
+        "rf|n=600,depth=None,leaf=5",
+        "logreg|C=0.1,penalty=l2,class_weight=None",
+        "et|n=300,depth=None,leaf=1"
+      ],
+      "criteria_owner": true,
+      "smallest_gap": false
+    }
+  ],
+  "ranking_by_score": [
+    {
+      "tag": "per-label|best-per-label",
+      "score": 0.5784,
+      "val": 0.5839,
+      "test23": 0.5729,
+      "drop_pct": 1.88,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "et|n=300,depth=12,leaf=2",
+      "score": 0.5621,
+      "val": 0.5574,
+      "test23": 0.5668,
+      "drop_pct": -1.69,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "rf|n=300,depth=None,leaf=5",
+      "score": 0.5616,
+      "val": 0.5574,
+      "test23": 0.5659,
+      "drop_pct": -1.52,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "rf|n=300,depth=None,leaf=2",
+      "score": 0.5613,
+      "val": 0.5534,
+      "test23": 0.5692,
+      "drop_pct": -2.86,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "rf|n=300,depth=12,leaf=5",
+      "score": 0.5613,
+      "val": 0.5584,
+      "test23": 0.5642,
+      "drop_pct": -1.04,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "rf|n=300,depth=12,leaf=2",
+      "score": 0.5601,
+      "val": 0.5562,
+      "test23": 0.5641,
+      "drop_pct": -1.42,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "rf|n=600,depth=None,leaf=2",
+      "score": 0.5592,
+      "val": 0.5576,
+      "test23": 0.5607,
+      "drop_pct": -0.54,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "rf|n=600,depth=None,leaf=5",
+      "score": 0.5582,
+      "val": 0.5613,
+      "test23": 0.5552,
+      "drop_pct": 1.1,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "et|n=300,depth=None,leaf=2",
+      "score": 0.5577,
+      "val": 0.5587,
+      "test23": 0.5567,
+      "drop_pct": 0.35,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "et|n=300,depth=None,leaf=5",
+      "score": 0.5569,
+      "val": 0.5623,
+      "test23": 0.5514,
+      "drop_pct": 1.94,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "et|n=600,depth=None,leaf=1",
+      "score": 0.5568,
+      "val": 0.5577,
+      "test23": 0.5559,
+      "drop_pct": 0.32,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "et|n=300,depth=12,leaf=1",
+      "score": 0.5562,
+      "val": 0.5528,
+      "test23": 0.5596,
+      "drop_pct": -1.22,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "et|n=600,depth=None,leaf=2",
+      "score": 0.555,
+      "val": 0.558,
+      "test23": 0.552,
+      "drop_pct": 1.07,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "xgb|n=300,lr=0.03,depth=6,bal=none",
+      "score": 0.555,
+      "val": 0.5396,
+      "test23": 0.5704,
+      "drop_pct": -5.7,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "et|n=300,depth=None,leaf=1",
+      "score": 0.5543,
+      "val": 0.5542,
+      "test23": 0.5544,
+      "drop_pct": -0.05,
+      "verdict": "selected",
+      "smallest_gap": true
+    },
+    {
+      "tag": "rf|n=600,depth=None,leaf=1",
+      "score": 0.5537,
+      "val": 0.5491,
+      "test23": 0.5582,
+      "drop_pct": -1.65,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "et|n=300,depth=12,leaf=5",
+      "score": 0.5534,
+      "val": 0.558,
+      "test23": 0.5489,
+      "drop_pct": 1.63,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "xgb|n=300,lr=0.03,depth=4,bal=none",
+      "score": 0.5534,
+      "val": 0.5472,
+      "test23": 0.5595,
+      "drop_pct": -2.25,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=0.1,penalty=l2,class_weight=None",
+      "score": 0.5532,
+      "val": 0.5659,
+      "test23": 0.5405,
+      "drop_pct": 4.5,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "xgb|n=300,lr=0.03,depth=4,bal=spw",
+      "score": 0.5532,
+      "val": 0.5523,
+      "test23": 0.554,
+      "drop_pct": -0.29,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "rf|n=300,depth=None,leaf=1",
+      "score": 0.5521,
+      "val": 0.547,
+      "test23": 0.5572,
+      "drop_pct": -1.87,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "xgb|n=300,lr=0.03,depth=8,bal=spw",
+      "score": 0.5519,
+      "val": 0.5518,
+      "test23": 0.5521,
+      "drop_pct": -0.07,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "xgb|n=300,lr=0.03,depth=8,bal=none",
+      "score": 0.5519,
+      "val": 0.5415,
+      "test23": 0.5624,
+      "drop_pct": -3.85,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "rf|n=300,depth=12,leaf=1",
+      "score": 0.5514,
+      "val": 0.5508,
+      "test23": 0.552,
+      "drop_pct": -0.22,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=0.3,penalty=l2,class_weight=None",
+      "score": 0.5477,
+      "val": 0.5668,
+      "test23": 0.5285,
+      "drop_pct": 6.75,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "xgb|n=300,lr=0.03,depth=6,bal=spw",
+      "score": 0.5448,
+      "val": 0.553,
+      "test23": 0.5365,
+      "drop_pct": 2.97,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=0.5,penalty=l1,class_weight=None",
+      "score": 0.5441,
+      "val": 0.5422,
+      "test23": 0.5459,
+      "drop_pct": -0.68,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=0.3,penalty=l2,class_weight=balanced",
+      "score": 0.5427,
+      "val": 0.5645,
+      "test23": 0.5209,
+      "drop_pct": 7.72,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=0.5,penalty=l2,class_weight=None",
+      "score": 0.5422,
+      "val": 0.5614,
+      "test23": 0.523,
+      "drop_pct": 6.85,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=0.1,penalty=l2,class_weight=balanced",
+      "score": 0.5417,
+      "val": 0.5675,
+      "test23": 0.5159,
+      "drop_pct": 9.09,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=1,penalty=l2,class_weight=None",
+      "score": 0.5395,
+      "val": 0.5573,
+      "test23": 0.5217,
+      "drop_pct": 6.38,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=0.5,penalty=l1,class_weight=balanced",
+      "score": 0.539,
+      "val": 0.5561,
+      "test23": 0.5219,
+      "drop_pct": 6.15,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=0.1,penalty=l1,class_weight=balanced",
+      "score": 0.5382,
+      "val": 0.5548,
+      "test23": 0.5215,
+      "drop_pct": 6.0,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "hgb|iter=200,lr=0.1,nodes=15",
+      "score": 0.5369,
+      "val": 0.5494,
+      "test23": 0.5243,
+      "drop_pct": 4.55,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "hgb|iter=200,lr=0.05,nodes=31",
+      "score": 0.5367,
+      "val": 0.5387,
+      "test23": 0.5346,
+      "drop_pct": 0.77,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=1,penalty=l2,class_weight=balanced",
+      "score": 0.5366,
+      "val": 0.5545,
+      "test23": 0.5186,
+      "drop_pct": 6.48,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=0.5,penalty=l2,class_weight=balanced",
+      "score": 0.5352,
+      "val": 0.5573,
+      "test23": 0.5132,
+      "drop_pct": 7.91,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=2,penalty=l2,class_weight=balanced",
+      "score": 0.5337,
+      "val": 0.5538,
+      "test23": 0.5136,
+      "drop_pct": 7.26,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=1,penalty=l1,class_weight=None",
+      "score": 0.5331,
+      "val": 0.5492,
+      "test23": 0.517,
+      "drop_pct": 5.87,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=1,penalty=l1,class_weight=balanced",
+      "score": 0.5324,
+      "val": 0.5556,
+      "test23": 0.5092,
+      "drop_pct": 8.35,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "hgb|iter=200,lr=0.05,nodes=15",
+      "score": 0.5292,
+      "val": 0.5472,
+      "test23": 0.5112,
+      "drop_pct": 6.58,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=2,penalty=l2,class_weight=None",
+      "score": 0.5285,
+      "val": 0.5488,
+      "test23": 0.5081,
+      "drop_pct": 7.41,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=2,penalty=l1,class_weight=balanced",
+      "score": 0.5259,
+      "val": 0.5467,
+      "test23": 0.5051,
+      "drop_pct": 7.61,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=2,penalty=l1,class_weight=None",
+      "score": 0.5254,
+      "val": 0.5463,
+      "test23": 0.5045,
+      "drop_pct": 7.67,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=0.3,penalty=l1,class_weight=balanced",
+      "score": 0.5209,
+      "val": 0.5577,
+      "test23": 0.4842,
+      "drop_pct": 13.19,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=0.3,penalty=l1,class_weight=None",
+      "score": 0.5187,
+      "val": 0.5444,
+      "test23": 0.4929,
+      "drop_pct": 9.46,
+      "verdict": "selected",
+      "smallest_gap": false
+    },
+    {
+      "tag": "logreg|C=0.1,penalty=l1,class_weight=None",
+      "score": 0.4998,
+      "val": 0.5382,
+      "test23": 0.4613,
+      "drop_pct": 14.3,
+      "verdict": "selected",
+      "smallest_gap": false
+    }
+  ],
+  "smallest_val_test23_gap": {
+    "tag": "et|n=300,depth=None,leaf=1",
+    "drop_pct": -0.05,
+    "val": 0.5542,
+    "test23": 0.5544
+  },
+  "strategy_comparison": {
+    "per_label": {
+      "val": 0.5839,
+      "test23": 0.5729,
+      "drop_pct": 1.88,
+      "per_label_tags": [
+        "rf|n=300,depth=12,leaf=5",
+        "et|n=600,depth=None,leaf=1",
+        "et|n=300,depth=None,leaf=5",
+        "rf|n=600,depth=None,leaf=5",
+        "logreg|C=0.1,penalty=l2,class_weight=None",
+        "et|n=300,depth=None,leaf=1"
+      ]
+    },
+    "shared_best": {
+      "tag": "et|n=300,depth=12,leaf=2",
+      "val": 0.5574,
+      "test23": 0.5668,
+      "drop_pct": -1.69
+    },
+    "risk_note": "strategi per-label dipilih dari 6xN kandidat di VAL saja, sehingga selisih VAL->TEST23-nya menjadi ukuran risiko overfit VAL"
+  },
+  "winner": {
+    "tag": "per-label|best-per-label",
+    "family": "per-label",
+    "class": "per-label",
+    "params": {},
+    "threshold_method": "threshold per label dituning di VAL(2022), grid 0,05-0,95 step 0,01, diterapkan apa adanya ke TEST(2023)",
+    "thresholds_per_label": {
+      "Data theft": 0.54,
+      "Data theft & Doxing": 0.17,
+      "Disruption": 0.44,
+      "Hijacking with Misuse": 0.52,
+      "Hijacking without Misuse": 0.18,
+      "Ransomware": 0.16
+    },
+    "val": 0.5839,
+    "test23": 0.5729,
+    "drop_pct": 1.88,
+    "fit_seconds_6label": null,
+    "per_label_spec": [
+      {
+        "label": "Data theft",
+        "kind": "rf",
+        "tag": "rf|n=300,depth=12,leaf=5",
+        "hyperparameters": {
+          "n": 300,
+          "depth": 12,
+          "leaf": 5
+        },
+        "threshold": 0.54
+      },
+      {
+        "label": "Data theft & Doxing",
+        "kind": "et",
+        "tag": "et|n=600,depth=None,leaf=1",
+        "hyperparameters": {
+          "n": 600,
+          "depth": null,
+          "leaf": 1
+        },
+        "threshold": 0.17
+      },
+      {
+        "label": "Disruption",
+        "kind": "et",
+        "tag": "et|n=300,depth=None,leaf=5",
+        "hyperparameters": {
+          "n": 300,
+          "depth": null,
+          "leaf": 5
+        },
+        "threshold": 0.44
+      },
+      {
+        "label": "Hijacking with Misuse",
+        "kind": "rf",
+        "tag": "rf|n=600,depth=None,leaf=5",
+        "hyperparameters": {
+          "n": 600,
+          "depth": null,
+          "leaf": 5
+        },
+        "threshold": 0.52
+      },
+      {
+        "label": "Hijacking without Misuse",
+        "kind": "logreg",
+        "tag": "logreg|C=0.1,penalty=l2,class_weight=None",
+        "hyperparameters": {
+          "C": 0.1,
+          "penalty": "l2",
+          "class_weight": null
+        },
+        "threshold": 0.18
+      },
+      {
+        "label": "Ransomware",
+        "kind": "et",
+        "tag": "et|n=300,depth=None,leaf=1",
+        "hyperparameters": {
+          "n": 300,
+          "depth": null,
+          "leaf": 1
+        },
+        "threshold": 0.16
+      }
+    ],
+    "per_label_beats_shared": true
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "spec": {
+    "name": "spw_xgb__per_label_threshold_val",
+    "source": "ShiftAxis (opt_h_shift.json) \u2014 kandidat legal terbaik sejauh ini",
+    "model": {
+      "kind": "xgb",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 4,
+        "learning_rate": 0.1,
+        "subsample": 0.9,
+        "colsample_bytree": 0.8,
+        "tree_method": "hist",
+        "scale_pos_weight": "auto",
+        "eval_metric": "logloss"
+      }
+    },
+    "use_adapt": null,
+    "threshold": {
+      "mode": "per_label_val"
+    }
+  },
+  "adapt": null,
+  "thresholds": {
+    "Data theft": 0.21,
+    "Data theft & Doxing": 0.32,
+    "Disruption": 0.26,
+    "Hijacking with Misuse": 0.48,
+    "Hijacking without Misuse": 0.05,
+    "Ransomware": 0.6
+  },
+  "splits": {
+    "VAL(2022)": {
+      "macro_f1": 0.5508,
+      "n": 354
+    },
+    "TEST(2023)": {
+      "macro_f1": 0.5302,
+      "n": 723,
+      "drop_pct_vs_val": 3.74
+    },
+    "FINAL(2024)": {
+      "macro_f1": 0.4824,
+      "n": 699,
+      "drop_pct_vs_val": 12.42
+    }
+  },
+  "criteria": {
+    "C1_val_ge_baseline": true,
+    "baseline_val": 0.5192,
+    "C2_test23_drop_le_20": true,
+    "C2_final24_drop_le_20": true,
+    "PASS": true
+  }
+}

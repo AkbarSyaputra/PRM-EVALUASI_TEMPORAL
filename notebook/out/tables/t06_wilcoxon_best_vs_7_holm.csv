@@ -1,0 +1,8 @@
+varian,model_terbaik,model_pembanding,n_lipatan,selisih_rata2,p_mentah,rank_biserial_r,p_holm,signifikan_holm_005
+sensitivitas (label eligible),LogReg_OVR,LinearSVM,13,0.19808579509625626,0.000244140625,1.0,0.001708984375,True
+sensitivitas (label eligible),LogReg_OVR,HistGB,13,0.10134084611064899,0.00048828125,0.978021978021978,0.0029296875,True
+sensitivitas (label eligible),LogReg_OVR,LightGBM,13,0.07064156186003738,0.000732421875,0.9560439560439561,0.003662109375,True
+sensitivitas (label eligible),LogReg_OVR,ExtraTrees,13,0.11608005192876976,0.000732421875,0.9560439560439561,0.003662109375,True
+sensitivitas (label eligible),LogReg_OVR,CatBoost,13,0.10098988513613111,0.000732421875,0.9560439560439561,0.003662109375,True
+sensitivitas (label eligible),LogReg_OVR,XGBoost,13,0.08871706587814035,0.001220703125,0.9340659340659341,0.003662109375,True
+sensitivitas (label eligible),LogReg_OVR,RandomForest,13,0.04688009650911218,0.010498046875,0.7802197802197802,0.010498046875,True

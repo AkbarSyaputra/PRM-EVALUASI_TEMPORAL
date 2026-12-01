@@ -1,0 +1,346 @@
+feature,pair,JS_divergence,PSI,fitur_mentah
+incident_type (label combo),TRAIN(<=2021) vs VAL(2022),0.14219940584729823,0.891915555596629,incident_type
+incident_type (label combo),VAL(2022) vs TEST(2023),0.1380902393900476,1.2065892937720508,incident_type
+incident_type (label combo),TEST(2023) vs FINAL(2024),0.029936751674156287,0.17615964482139743,incident_type
+incident_type (label combo),TRAIN(<=2021) vs TEST(2023),0.33211327239171323,2.9298278800196447,incident_type
+incident_type (label combo),TRAIN(<=2021) vs FINAL(2024),0.3351381359071818,2.4724285231277823,incident_type
+source_disclosure_p,TRAIN(<=2021) vs VAL(2022),0.026797445762734615,0.15277468055706653,source_disclosure
+source_disclosure_p,VAL(2022) vs TEST(2023),0.06536335156813997,0.37448784429862203,source_disclosure
+source_disclosure_p,TEST(2023) vs FINAL(2024),0.022771670437729638,0.1300794206681805,source_disclosure
+source_disclosure_p,TRAIN(<=2021) vs TEST(2023),0.09179514769876833,0.5310795306505087,source_disclosure
+source_disclosure_p,TRAIN(<=2021) vs FINAL(2024),0.1753808339112367,1.0600642860596539,source_disclosure
+zero_days_p,TRAIN(<=2021) vs VAL(2022),0.006113751564309684,0.037110804511164754,zero_days_p
+zero_days_p,VAL(2022) vs TEST(2023),0.004548102454730899,0.02575326763914547,zero_days_p
+zero_days_p,TEST(2023) vs FINAL(2024),0.04842058463311374,0.3301314587941337,zero_days_p
+zero_days_p,TRAIN(<=2021) vs TEST(2023),0.005680496787365123,0.04186396475518192,zero_days_p
+zero_days_p,TRAIN(<=2021) vs FINAL(2024),0.05670317560517678,0.4066047893465149,zero_days_p
+initiator_category_p,TRAIN(<=2021) vs VAL(2022),0.02722662207123429,0.15575751991429976,initiator_category
+initiator_category_p,VAL(2022) vs TEST(2023),0.07131874014292088,0.408396067630601,initiator_category
+initiator_category_p,TEST(2023) vs FINAL(2024),0.013852987704594217,0.0770416189687476,initiator_category
+initiator_category_p,TRAIN(<=2021) vs TEST(2023),0.16008014048542307,0.96401601643298,initiator_category
+initiator_category_p,TRAIN(<=2021) vs FINAL(2024),0.2277173208308983,1.4025754779741701,initiator_category
+mitre_initial_access_p,TRAIN(<=2021) vs VAL(2022),0.12270588961341222,0.8170039011963433,mitre_initial_access
+mitre_initial_access_p,VAL(2022) vs TEST(2023),0.028598298725179643,0.16288951188772058,mitre_initial_access
+mitre_initial_access_p,TEST(2023) vs FINAL(2024),0.016783346806923095,0.10062001260383646,mitre_initial_access
+mitre_initial_access_p,TRAIN(<=2021) vs TEST(2023),0.048655107730867404,0.31075470090147084,mitre_initial_access
+mitre_initial_access_p,TRAIN(<=2021) vs FINAL(2024),0.026907631309765742,0.18570365733157795,mitre_initial_access
+offline_conflict_level,TRAIN(<=2021) vs VAL(2022),0.13618079472494102,0.8624130546209661,offline_conflict_level
+offline_conflict_level,VAL(2022) vs TEST(2023),0.09294206168758101,0.5579569812417663,offline_conflict_level
+offline_conflict_level,TEST(2023) vs FINAL(2024),0.012455100964457656,0.07024389723497744,offline_conflict_level
+offline_conflict_level,TRAIN(<=2021) vs TEST(2023),0.13037158893703554,0.9486570445825365,offline_conflict_level
+offline_conflict_level,TRAIN(<=2021) vs FINAL(2024),0.10866676203100821,0.744309234066746,offline_conflict_level
+receiver_category__Corporate Targets (corporate targets only coded if the respective company is not part of the critical infrastructure definition),TRAIN(<=2021) vs VAL(2022),0.00021438197590868823,0.001188478554928675,receiver_category
+receiver_category__Corporate Targets (corporate targets only coded if the respective company is not part of the critical infrastructure definition),VAL(2022) vs TEST(2023),0.013500495485220749,0.07601784779487461,receiver_category
+receiver_category__Corporate Targets (corporate targets only coded if the respective company is not part of the critical infrastructure definition),TEST(2023) vs FINAL(2024),0.0007000754658715553,0.003883805619511349,receiver_category
+receiver_category__Corporate Targets (corporate targets only coded if the respective company is not part of the critical infrastructure definition),TRAIN(<=2021) vs TEST(2023),0.01706527694462014,0.09640145573978372,receiver_category
+receiver_category__Corporate Targets (corporate targets only coded if the respective company is not part of the critical infrastructure definition),TRAIN(<=2021) vs FINAL(2024),0.024473183441847304,0.1398478053939579,receiver_category
+receiver_category__Critical infrastructure,TRAIN(<=2021) vs VAL(2022),0.03923230553219301,0.2205267046325825,receiver_category
+receiver_category__Critical infrastructure,VAL(2022) vs TEST(2023),0.015374979554991276,0.08554790269370818,receiver_category
+receiver_category__Critical infrastructure,TEST(2023) vs FINAL(2024),0.0003756290970540054,0.00208269096110863,receiver_category
+receiver_category__Critical infrastructure,TRAIN(<=2021) vs TEST(2023),0.10189215073742917,0.5813323829771114,receiver_category
+receiver_category__Critical infrastructure,TRAIN(<=2021) vs FINAL(2024),0.09028667213708742,0.513793652826198,receiver_category
+receiver_category__Education,TRAIN(<=2021) vs VAL(2022),0.004511827070918952,0.026157469938462817,receiver_category
+receiver_category__Education,VAL(2022) vs TEST(2023),0.019494520476261604,0.11442411297293564,receiver_category
+receiver_category__Education,TEST(2023) vs FINAL(2024),0.00030954924924650294,0.0017159893274476938,receiver_category
+receiver_category__Education,TRAIN(<=2021) vs TEST(2023),0.04003675791672234,0.2685535149201432,receiver_category
+receiver_category__Education,TRAIN(<=2021) vs FINAL(2024),0.033853037133002487,0.22356207311749746,receiver_category
+receiver_category__End user(s) / specially protected groups,TRAIN(<=2021) vs VAL(2022),0.013178424102740756,0.08060171814723503,receiver_category
+receiver_category__End user(s) / specially protected groups,VAL(2022) vs TEST(2023),9.332465413313643e-05,0.0005143023115126176,receiver_category
+receiver_category__End user(s) / specially protected groups,TEST(2023) vs FINAL(2024),0.0012621996378880376,0.007140609541883355,receiver_category
+receiver_category__End user(s) / specially protected groups,TRAIN(<=2021) vs TEST(2023),0.011223336064795517,0.0671595902585199,receiver_category
+receiver_category__End user(s) / specially protected groups,TRAIN(<=2021) vs FINAL(2024),0.01889201309781457,0.1260709447788152,receiver_category
+receiver_category__International / supranational organization,TRAIN(<=2021) vs VAL(2022),0.003112013637717994,0.0176464215909993,receiver_category
+receiver_category__International / supranational organization,VAL(2022) vs TEST(2023),0.0007340744223756315,0.004090989325391621,receiver_category
+receiver_category__International / supranational organization,TEST(2023) vs FINAL(2024),5.3692932106469016e-05,0.0002953013256969955,receiver_category
+receiver_category__International / supranational organization,TRAIN(<=2021) vs TEST(2023),0.006698313277241386,0.03973143838850991,receiver_category
+receiver_category__International / supranational organization,TRAIN(<=2021) vs FINAL(2024),0.005615594085375135,0.032794815640662715,receiver_category
+receiver_category__MISSING_UNKNOWN,TRAIN(<=2021) vs VAL(2022),0.005294769918301163,0.0300400046925786,receiver_category
+receiver_category__MISSING_UNKNOWN,VAL(2022) vs TEST(2023),0.0028693589962192874,0.01607219370137392,receiver_category
+receiver_category__MISSING_UNKNOWN,TEST(2023) vs FINAL(2024),0.00018729825097740452,0.001036896620068059,receiver_category
+receiver_category__MISSING_UNKNOWN,TRAIN(<=2021) vs TEST(2023),0.00038000635271580037,0.0021062465389709017,receiver_category
+receiver_category__MISSING_UNKNOWN,TRAIN(<=2021) vs FINAL(2024),3.382643705083868e-05,0.00018701946303078054,receiver_category
+receiver_category__Media,TRAIN(<=2021) vs VAL(2022),0.004821329779041352,0.02700953983726617,receiver_category
+receiver_category__Media,VAL(2022) vs TEST(2023),0.004641159364040145,0.026265367128983717,receiver_category
+receiver_category__Media,TEST(2023) vs FINAL(2024),1.2095418908760927e-06,6.684648363386701e-06,receiver_category
+receiver_category__Media,TRAIN(<=2021) vs TEST(2023),0.018468631676333627,0.10895473837873088,receiver_category
+receiver_category__Media,TRAIN(<=2021) vs FINAL(2024),0.0187504153815804,0.11077301920656928,receiver_category
+receiver_category__Other,TRAIN(<=2021) vs VAL(2022),0.0007857190580049273,0.004372244740483677,receiver_category
+receiver_category__Other,VAL(2022) vs TEST(2023),0.004127111370641641,0.025492604642856284,receiver_category
+receiver_category__Other,TEST(2023) vs FINAL(2024),0.00038079331103852776,0.0021038934574143845,receiver_category
+receiver_category__Other,TRAIN(<=2021) vs TEST(2023),0.008147384167586685,0.05356614312778619,receiver_category
+receiver_category__Other,TRAIN(<=2021) vs FINAL(2024),0.0053324478639303775,0.03209096380009804,receiver_category
+receiver_category__Science,TRAIN(<=2021) vs VAL(2022),0.003571700204616881,0.020131218633051756,receiver_category
+receiver_category__Science,VAL(2022) vs TEST(2023),0.010916423813425108,0.07999711556030438,receiver_category
+receiver_category__Science,TEST(2023) vs FINAL(2024),2.8950360709976624e-07,1.4990160590800515e-06,receiver_category
+receiver_category__Science,TRAIN(<=2021) vs TEST(2023),0.02469928666040653,0.20296142680934734,receiver_category
+receiver_category__Science,TRAIN(<=2021) vs FINAL(2024),0.02459484028624072,0.20105364221334307,receiver_category
+receiver_category__Social groups,TRAIN(<=2021) vs VAL(2022),0.006176873695882779,0.03474031877799748,receiver_category
+receiver_category__Social groups,VAL(2022) vs TEST(2023),0.004731320816006198,0.026866262380471916,receiver_category
+receiver_category__Social groups,TEST(2023) vs FINAL(2024),3.7152490903482096e-05,0.00020531221650249917,receiver_category
+receiver_category__Social groups,TRAIN(<=2021) vs TEST(2023),0.021083595925695617,0.12619543794612972,receiver_category
+receiver_category__Social groups,TRAIN(<=2021) vs FINAL(2024),0.019469603576787734,0.11552173634341285,receiver_category
+receiver_category__State institutions / political system,TRAIN(<=2021) vs VAL(2022),0.015821276276391422,0.08805306202849397,receiver_category
+receiver_category__State institutions / political system,VAL(2022) vs TEST(2023),0.003811758681302144,0.021152135980252403,receiver_category
+receiver_category__State institutions / political system,TEST(2023) vs FINAL(2024),0.00017699787650753826,0.0009813216931134842,receiver_category
+receiver_category__State institutions / political system,TRAIN(<=2021) vs TEST(2023),0.03497586970529017,0.1955190776653289,receiver_category
+receiver_category__State institutions / political system,TRAIN(<=2021) vs FINAL(2024),0.03022888594475436,0.16879674445556087,receiver_category
+receiver_subcategory__Advocacy / activists (e.g. human rights organizations),TRAIN(<=2021) vs VAL(2022),0.0010876124480712485,0.006060361501427723,receiver_subcategory
+receiver_subcategory__Advocacy / activists (e.g. human rights organizations),VAL(2022) vs TEST(2023),0.0007826982306598554,0.004358462347809311,receiver_subcategory
+receiver_subcategory__Advocacy / activists (e.g. human rights organizations),TEST(2023) vs FINAL(2024),0.0008294261825508844,0.004621186762654031,receiver_subcategory
+receiver_subcategory__Advocacy / activists (e.g. human rights organizations),TRAIN(<=2021) vs TEST(2023),0.0036663693774803413,0.020968516018589223,receiver_subcategory
+receiver_subcategory__Advocacy / activists (e.g. human rights organizations),TRAIN(<=2021) vs FINAL(2024),0.0010339890497594066,0.005759052894515327,receiver_subcategory
+receiver_subcategory__Chemicals,TRAIN(<=2021) vs VAL(2022),0.001054282585390609,0.006003633325322354,receiver_subcategory
+receiver_subcategory__Chemicals,VAL(2022) vs TEST(2023),9.159739496590773e-05,0.0004965029757210276,receiver_subcategory
+receiver_subcategory__Chemicals,TEST(2023) vs FINAL(2024),0.0012900621840384182,0.007345337786574147,receiver_subcategory
+receiver_subcategory__Chemicals,TRAIN(<=2021) vs TEST(2023),0.0005359899316922269,0.0029822424986835905,receiver_subcategory
+receiver_subcategory__Chemicals,TRAIN(<=2021) vs FINAL(2024),0.00016914133555799433,0.0009321359091249395,receiver_subcategory
+receiver_subcategory__Civil service / administration,TRAIN(<=2021) vs VAL(2022),0.010835962567304434,0.06120141337116278,receiver_subcategory
+receiver_subcategory__Civil service / administration,VAL(2022) vs TEST(2023),0.014079200191964998,0.07887963024011015,receiver_subcategory
+receiver_subcategory__Civil service / administration,TEST(2023) vs FINAL(2024),0.0010830237841225462,0.006006768544747505,receiver_subcategory
+receiver_subcategory__Civil service / administration,TRAIN(<=2021) vs TEST(2023),0.04841796975266475,0.28386430277436037,receiver_subcategory
+receiver_subcategory__Civil service / administration,TRAIN(<=2021) vs FINAL(2024),0.06329984752363978,0.37482836871040126,receiver_subcategory
+receiver_subcategory__Defence industry,TRAIN(<=2021) vs VAL(2022),0.00012711274316791246,0.0007040535650987895,receiver_subcategory
+receiver_subcategory__Defence industry,VAL(2022) vs TEST(2023),0.011349539610565512,0.06836464832639483,receiver_subcategory
+receiver_subcategory__Defence industry,TEST(2023) vs FINAL(2024),1.5380609937540892e-05,8.46123428972602e-05,receiver_subcategory
+receiver_subcategory__Defence industry,TRAIN(<=2021) vs TEST(2023),0.013744706640700273,0.08375829126306185,receiver_subcategory
+receiver_subcategory__Defence industry,TRAIN(<=2021) vs FINAL(2024),0.014588961099660248,0.089757594991053,receiver_subcategory
+receiver_subcategory__Election infrastructure / related systems,TRAIN(<=2021) vs VAL(2022),0.005150254936149697,0.03094983326540736,receiver_subcategory
+receiver_subcategory__Election infrastructure / related systems,VAL(2022) vs TEST(2023),4.63678032397636e-05,0.0002535159069086532,receiver_subcategory
+receiver_subcategory__Election infrastructure / related systems,TEST(2023) vs FINAL(2024),1.4557212352828346e-06,7.96023111939556e-06,receiver_subcategory
+receiver_subcategory__Election infrastructure / related systems,TRAIN(<=2021) vs TEST(2023),0.004281179593443161,0.025214231259568898,receiver_subcategory
+receiver_subcategory__Election infrastructure / related systems,TRAIN(<=2021) vs FINAL(2024),0.004133904265943272,0.024270556751458523,receiver_subcategory
+receiver_subcategory__Energy,TRAIN(<=2021) vs VAL(2022),0.006850110496154965,0.038649408675059546,receiver_subcategory
+receiver_subcategory__Energy,VAL(2022) vs TEST(2023),0.011325066619506535,0.06495537454903957,receiver_subcategory
+receiver_subcategory__Energy,TEST(2023) vs FINAL(2024),0.00014324872729507915,0.0007930834224539463,receiver_subcategory
+receiver_subcategory__Energy,TRAIN(<=2021) vs TEST(2023),0.0005866415799718292,0.0032550616200028716,receiver_subcategory
+receiver_subcategory__Energy,TRAIN(<=2021) vs FINAL(2024),0.00015043787065818672,0.0008330783786867171,receiver_subcategory
+receiver_subcategory__Ethnic,TRAIN(<=2021) vs VAL(2022),0.005523572623522459,0.05194501096066269,receiver_subcategory
+receiver_subcategory__Ethnic,VAL(2022) vs TEST(2023),0.0006919081621550072,0.0037318408974232682,receiver_subcategory
+receiver_subcategory__Ethnic,TEST(2023) vs FINAL(2024),0.0006919081621550072,0.0037318408974232682,receiver_subcategory
+receiver_subcategory__Ethnic,TRAIN(<=2021) vs TEST(2023),0.0030829234492830977,0.0194592115206293,receiver_subcategory
+receiver_subcategory__Ethnic,TRAIN(<=2021) vs FINAL(2024),0.005523572623522459,0.05194501096066269,receiver_subcategory
+receiver_subcategory__Finance,TRAIN(<=2021) vs VAL(2022),0.0038759440978724147,0.021694559297131384,receiver_subcategory
+receiver_subcategory__Finance,VAL(2022) vs TEST(2023),8.135680733007149e-05,0.00045075633267631664,receiver_subcategory
+receiver_subcategory__Finance,TEST(2023) vs FINAL(2024),0.0024817879454900656,0.013810921881185849,receiver_subcategory
+receiver_subcategory__Finance,TRAIN(<=2021) vs TEST(2023),0.0028408093875403294,0.015860023850300043,receiver_subcategory
+receiver_subcategory__Finance,TRAIN(<=2021) vs FINAL(2024),0.010529851529207076,0.05975344439746184,receiver_subcategory
+receiver_subcategory__Government / ministries,TRAIN(<=2021) vs VAL(2022),0.011643595798816986,0.06485770662315765,receiver_subcategory
+receiver_subcategory__Government / ministries,VAL(2022) vs TEST(2023),0.01853752784625724,0.10448636961302137,receiver_subcategory
+receiver_subcategory__Government / ministries,TEST(2023) vs FINAL(2024),0.0021274875186981534,0.011832279808933354,receiver_subcategory
+receiver_subcategory__Government / ministries,TRAIN(<=2021) vs TEST(2023),0.058494845267748535,0.33682698373655146,receiver_subcategory
+receiver_subcategory__Government / ministries,TRAIN(<=2021) vs FINAL(2024),0.08138971957205333,0.48076727989459206,receiver_subcategory
+receiver_subcategory__Health,TRAIN(<=2021) vs VAL(2022),0.019118114393717845,0.11466409978755436,receiver_subcategory
+receiver_subcategory__Health,VAL(2022) vs TEST(2023),0.008677193270990858,0.04865173949639548,receiver_subcategory
+receiver_subcategory__Health,TEST(2023) vs FINAL(2024),0.003003949335958521,0.01670538654959605,receiver_subcategory
+receiver_subcategory__Health,TRAIN(<=2021) vs TEST(2023),0.05112178926086482,0.32666785466430764,receiver_subcategory
+receiver_subcategory__Health,TRAIN(<=2021) vs FINAL(2024),0.030572069853971512,0.18847994347086305,receiver_subcategory
+receiver_subcategory__Intelligence agencies,TRAIN(<=2021) vs VAL(2022),0.003588524044714922,0.020806191529928318,receiver_subcategory
+receiver_subcategory__Intelligence agencies,VAL(2022) vs TEST(2023),0.0005488560188442825,0.003055239444604398,receiver_subcategory
+receiver_subcategory__Intelligence agencies,TEST(2023) vs FINAL(2024),8.615422355177064e-05,0.0004669021651334564,receiver_subcategory
+receiver_subcategory__Intelligence agencies,TRAIN(<=2021) vs TEST(2023),0.006665224884358114,0.04160269946411377,receiver_subcategory
+receiver_subcategory__Intelligence agencies,TRAIN(<=2021) vs FINAL(2024),0.008033401392437318,0.05257803144837376,receiver_subcategory
+receiver_subcategory__Judiciary,TRAIN(<=2021) vs VAL(2022),0.00013207012022415398,0.0007295437565186208,receiver_subcategory
+receiver_subcategory__Judiciary,VAL(2022) vs TEST(2023),0.00038751613924472374,0.002147244252498227,receiver_subcategory
+receiver_subcategory__Judiciary,TEST(2023) vs FINAL(2024),0.0004184725006972451,0.0023197353082416252,receiver_subcategory
+receiver_subcategory__Judiciary,TRAIN(<=2021) vs TEST(2023),6.74438076472788e-05,0.00037191416115354216,receiver_subcategory
+receiver_subcategory__Judiciary,TRAIN(<=2021) vs FINAL(2024),0.00015043844851533167,0.0008312167359804288,receiver_subcategory
+receiver_subcategory__Legislative,TRAIN(<=2021) vs VAL(2022),0.0018110165979203622,0.010169476200088989,receiver_subcategory
+receiver_subcategory__Legislative,VAL(2022) vs TEST(2023),1.1182973139440177e-05,6.167319221243625e-05,receiver_subcategory
+receiver_subcategory__Legislative,TEST(2023) vs FINAL(2024),5.482204901226143e-05,0.0003024498367607616,receiver_subcategory
+receiver_subcategory__Legislative,TRAIN(<=2021) vs TEST(2023),0.0015409520007727193,0.008629018112517008,receiver_subcategory
+receiver_subcategory__Legislative,TRAIN(<=2021) vs FINAL(2024),0.0021671563426534277,0.012216295249643017,receiver_subcategory
+receiver_subcategory__MISSING_NOT_REPORTED,TRAIN(<=2021) vs VAL(2022),0.0032680850889713615,0.018133346435489042,receiver_subcategory
+receiver_subcategory__MISSING_NOT_REPORTED,VAL(2022) vs TEST(2023),0.006640542882885753,0.036895379143415875,receiver_subcategory
+receiver_subcategory__MISSING_NOT_REPORTED,TEST(2023) vs FINAL(2024),0.0010362730581271338,0.005747300075413622,receiver_subcategory
+receiver_subcategory__MISSING_NOT_REPORTED,TRAIN(<=2021) vs TEST(2023),0.019156266889528702,0.10680240150910839,receiver_subcategory
+receiver_subcategory__MISSING_NOT_REPORTED,TRAIN(<=2021) vs FINAL(2024),0.028992721633124215,0.16222079622544652,receiver_subcategory
+receiver_subcategory__Military,TRAIN(<=2021) vs VAL(2022),0.0042254700915586325,0.023642478787193867,receiver_subcategory
+receiver_subcategory__Military,VAL(2022) vs TEST(2023),0.010509544544962598,0.06209607002027082,receiver_subcategory
+receiver_subcategory__Military,TEST(2023) vs FINAL(2024),0.0006014374098335152,0.0033441366480250548,receiver_subcategory
+receiver_subcategory__Military,TRAIN(<=2021) vs TEST(2023),0.027001753848229715,0.16868172920005287,receiver_subcategory
+receiver_subcategory__Military,TRAIN(<=2021) vs FINAL(2024),0.03432727685900242,0.2292049679657528,receiver_subcategory
+"receiver_subcategory__Other (e.g., embassies)",TRAIN(<=2021) vs VAL(2022),0.005101059898192032,0.0294100648088316,receiver_subcategory
+"receiver_subcategory__Other (e.g., embassies)",VAL(2022) vs TEST(2023),0.010458649669037555,0.06513776568667468,receiver_subcategory
+"receiver_subcategory__Other (e.g., embassies)",TEST(2023) vs FINAL(2024),0.0006280914243929047,0.0035135806804195402,receiver_subcategory
+"receiver_subcategory__Other (e.g., embassies)",TRAIN(<=2021) vs TEST(2023),0.0010874603048012924,0.006114496875556356,receiver_subcategory
+"receiver_subcategory__Other (e.g., embassies)",TRAIN(<=2021) vs FINAL(2024),0.00324572784854172,0.019645970863313492,receiver_subcategory
+receiver_subcategory__Other social groups,TRAIN(<=2021) vs VAL(2022),0.005329229067310613,0.033585444099423496,receiver_subcategory
+receiver_subcategory__Other social groups,VAL(2022) vs TEST(2023),0.0014138704715576408,0.009544236884945753,receiver_subcategory
+receiver_subcategory__Other social groups,TEST(2023) vs FINAL(2024),0.0007156769347262873,0.0039051306325094334,receiver_subcategory
+receiver_subcategory__Other social groups,TRAIN(<=2021) vs TEST(2023),0.010105701868961044,0.10688050758509092,receiver_subcategory
+receiver_subcategory__Other social groups,TRAIN(<=2021) vs FINAL(2024),0.007017764817392729,0.04839465157887306,receiver_subcategory
+receiver_subcategory__Police,TRAIN(<=2021) vs VAL(2022),0.0021506281976112506,0.012040753246719028,receiver_subcategory
+receiver_subcategory__Police,VAL(2022) vs TEST(2023),4.117346767022032e-06,2.275490768554825e-05,receiver_subcategory
+receiver_subcategory__Police,TEST(2023) vs FINAL(2024),0.0006160090410493872,0.0034211165508237795,receiver_subcategory
+receiver_subcategory__Police,TRAIN(<=2021) vs TEST(2023),0.0019683162812508277,0.011007365926959436,receiver_subcategory
+receiver_subcategory__Police,TRAIN(<=2021) vs FINAL(2024),0.004731551631377958,0.026998625674887766,receiver_subcategory
+receiver_subcategory__Political opposition / dissidents / expats,TRAIN(<=2021) vs VAL(2022),0.008359469389842868,0.054999140061604654,receiver_subcategory
+receiver_subcategory__Political opposition / dissidents / expats,VAL(2022) vs TEST(2023),0.00018219595837481943,0.0009811553001541854,receiver_subcategory
+receiver_subcategory__Political opposition / dissidents / expats,TEST(2023) vs FINAL(2024),0.0006919081621550072,0.0037318408974232682,receiver_subcategory
+receiver_subcategory__Political opposition / dissidents / expats,TRAIN(<=2021) vs TEST(2023),0.010411422420884168,0.07581310104747423,receiver_subcategory
+receiver_subcategory__Political opposition / dissidents / expats,TRAIN(<=2021) vs FINAL(2024),0.01372734174429893,0.153224172422808,receiver_subcategory
+receiver_subcategory__Political parties,TRAIN(<=2021) vs VAL(2022),0.0099903480248336,0.061142524443359596,receiver_subcategory
+receiver_subcategory__Political parties,VAL(2022) vs TEST(2023),0.0005488560188442825,0.003055239444604398,receiver_subcategory
+receiver_subcategory__Political parties,TEST(2023) vs FINAL(2024),0.0021513925763041782,0.012504341900765515,receiver_subcategory
+receiver_subcategory__Political parties,TRAIN(<=2021) vs TEST(2023),0.014468013505765832,0.09706685819378313,receiver_subcategory
+receiver_subcategory__Political parties,TRAIN(<=2021) vs FINAL(2024),0.006086631380515697,0.03536062004606039,receiver_subcategory
+receiver_subcategory__Religious,TRAIN(<=2021) vs VAL(2022),0.00018335993245267472,0.0010108945759141998,receiver_subcategory
+receiver_subcategory__Religious,VAL(2022) vs TEST(2023),0.00022612179906831905,0.0012451149208800724,receiver_subcategory
+receiver_subcategory__Religious,TEST(2023) vs FINAL(2024),0.0009336413728090048,0.005361168394196699,receiver_subcategory
+receiver_subcategory__Religious,TRAIN(<=2021) vs TEST(2023),0.0008099676221142865,0.004536550590059126,receiver_subcategory
+receiver_subcategory__Religious,TRAIN(<=2021) vs FINAL(2024),0.003302330354702417,0.020935517078633684,receiver_subcategory
+receiver_subcategory__Research,TRAIN(<=2021) vs VAL(2022),4.3943905158785845e-05,0.00024162309635647494,receiver_subcategory
+receiver_subcategory__Research,VAL(2022) vs TEST(2023),0.015610844663150032,0.09658289050166911,receiver_subcategory
+receiver_subcategory__Research,TEST(2023) vs FINAL(2024),0.0001254744284035834,0.000695004620060028,receiver_subcategory
+receiver_subcategory__Research,TRAIN(<=2021) vs TEST(2023),0.01711197009412556,0.10784312377894228,receiver_subcategory
+receiver_subcategory__Research,TRAIN(<=2021) vs FINAL(2024),0.014479330021981058,0.09010023763893282,receiver_subcategory
+receiver_subcategory__Telecommunications,TRAIN(<=2021) vs VAL(2022),0.002197270057084399,0.012242224497718621,receiver_subcategory
+receiver_subcategory__Telecommunications,VAL(2022) vs TEST(2023),4.856396811437037e-05,0.00026903430195205806,receiver_subcategory
+receiver_subcategory__Telecommunications,TEST(2023) vs FINAL(2024),0.0009173217886742709,0.005092858971710899,receiver_subcategory
+receiver_subcategory__Telecommunications,TRAIN(<=2021) vs TEST(2023),0.001594716353544426,0.008871295837261947,receiver_subcategory
+receiver_subcategory__Telecommunications,TRAIN(<=2021) vs FINAL(2024),9.359235602587733e-05,0.0005183532166578809,receiver_subcategory
+receiver_subcategory__Terrorist,TRAIN(<=2021) vs VAL(2022),0.004871450399745656,0.04461761062960984,receiver_subcategory
+receiver_subcategory__Terrorist,VAL(2022) vs TEST(2023),0.0,0.0,receiver_subcategory
+receiver_subcategory__Terrorist,TEST(2023) vs FINAL(2024),0.0,0.0,receiver_subcategory
+receiver_subcategory__Terrorist,TRAIN(<=2021) vs TEST(2023),0.004871450399745656,0.04461761062960984,receiver_subcategory
+receiver_subcategory__Terrorist,TRAIN(<=2021) vs FINAL(2024),0.004871450399745656,0.04461761062960984,receiver_subcategory
+receiver_subcategory__Transportation,TRAIN(<=2021) vs VAL(2022),0.0038402880752774395,0.02155348552254661,receiver_subcategory
+receiver_subcategory__Transportation,VAL(2022) vs TEST(2023),1.0175546678521101e-07,5.635641727114696e-07,receiver_subcategory
+receiver_subcategory__Transportation,TEST(2023) vs FINAL(2024),0.0007279669063763633,0.004039817341805468,receiver_subcategory
+receiver_subcategory__Transportation,TRAIN(<=2021) vs TEST(2023),0.003801236744684291,0.02133174373557872,receiver_subcategory
+receiver_subcategory__Transportation,TRAIN(<=2021) vs FINAL(2024),0.001213458731834925,0.006749770087144713,receiver_subcategory
+cyber_conflict_issue__Autonomy,TRAIN(<=2021) vs VAL(2022),0.001569153939410908,0.008935392865612235,cyber_conflict_issue
+cyber_conflict_issue__Autonomy,VAL(2022) vs TEST(2023),0.00036514636681693436,0.002015660601644731,cyber_conflict_issue
+cyber_conflict_issue__Autonomy,TEST(2023) vs FINAL(2024),0.0013845077408134703,0.009290069319191711,cyber_conflict_issue
+cyber_conflict_issue__Autonomy,TRAIN(<=2021) vs TEST(2023),0.0033246575875453283,0.020197414709906224,cyber_conflict_issue
+cyber_conflict_issue__Autonomy,TRAIN(<=2021) vs FINAL(2024),0.0074836310969839835,0.07480206587602387,cyber_conflict_issue
+cyber_conflict_issue__Cyber-specific,TRAIN(<=2021) vs VAL(2022),0.014199559195412569,0.08727935447743271,cyber_conflict_issue
+cyber_conflict_issue__Cyber-specific,VAL(2022) vs TEST(2023),4.549943396249679e-05,0.0002501814630487842,cyber_conflict_issue
+cyber_conflict_issue__Cyber-specific,TEST(2023) vs FINAL(2024),2.043800922995048e-06,1.1220932052686227e-05,cyber_conflict_issue
+cyber_conflict_issue__Cyber-specific,TRAIN(<=2021) vs TEST(2023),0.015669546519369693,0.09810506636338008,cyber_conflict_issue
+cyber_conflict_issue__Cyber-specific,TRAIN(<=2021) vs FINAL(2024),0.015354587504799736,0.09573805699052743,cyber_conflict_issue
+cyber_conflict_issue__International power,TRAIN(<=2021) vs VAL(2022),0.04123165370340468,0.23151094437950226,cyber_conflict_issue
+cyber_conflict_issue__International power,VAL(2022) vs TEST(2023),0.07345210738290489,0.41850486434095324,cyber_conflict_issue
+cyber_conflict_issue__International power,TEST(2023) vs FINAL(2024),0.012798494086949034,0.07207825108812452,cyber_conflict_issue
+cyber_conflict_issue__International power,TRAIN(<=2021) vs TEST(2023),0.004869323174026921,0.027076528567261404,cyber_conflict_issue
+cyber_conflict_issue__International power,TRAIN(<=2021) vs FINAL(2024),0.033011869606442604,0.1890673293834277,cyber_conflict_issue
+cyber_conflict_issue__MISSING_UNKNOWN,TRAIN(<=2021) vs VAL(2022),0.0033250574120757674,0.018452746770101437,cyber_conflict_issue
+cyber_conflict_issue__MISSING_UNKNOWN,VAL(2022) vs TEST(2023),0.07455167330853348,0.4211568105614124,cyber_conflict_issue
+cyber_conflict_issue__MISSING_UNKNOWN,TEST(2023) vs FINAL(2024),0.010193121587660212,0.05669934806243633,cyber_conflict_issue
+cyber_conflict_issue__MISSING_UNKNOWN,TRAIN(<=2021) vs TEST(2023),0.10817437125902071,0.615950351507434,cyber_conflict_issue
+cyber_conflict_issue__MISSING_UNKNOWN,TRAIN(<=2021) vs FINAL(2024),0.05319578605585782,0.2987677691488818,cyber_conflict_issue
+cyber_conflict_issue__National power,TRAIN(<=2021) vs VAL(2022),0.009518612193891239,0.05504960639198356,cyber_conflict_issue
+cyber_conflict_issue__National power,VAL(2022) vs TEST(2023),0.0016673317710922118,0.009384750054503255,cyber_conflict_issue
+cyber_conflict_issue__National power,TEST(2023) vs FINAL(2024),4.720795970870326e-05,0.00026006032584678684,cyber_conflict_issue
+cyber_conflict_issue__National power,TRAIN(<=2021) vs TEST(2023),0.018415520707601614,0.11445598204296438,cyber_conflict_issue
+cyber_conflict_issue__National power,TRAIN(<=2021) vs FINAL(2024),0.016779434707412923,0.10260932469781062,cyber_conflict_issue
+cyber_conflict_issue__Other,TRAIN(<=2021) vs VAL(2022),0.00924227545183453,0.056273323909335884,cyber_conflict_issue
+cyber_conflict_issue__Other,VAL(2022) vs TEST(2023),0.00022612179906831905,0.0012451149208800724,cyber_conflict_issue
+cyber_conflict_issue__Other,TEST(2023) vs FINAL(2024),1.1629293845723e-06,6.336966819495412e-06,cyber_conflict_issue
+cyber_conflict_issue__Other,TRAIN(<=2021) vs TEST(2023),0.011984947761500253,0.07684553071339949,cyber_conflict_issue
+cyber_conflict_issue__Other,TRAIN(<=2021) vs FINAL(2024),0.011782637503560133,0.07521879513562446,cyber_conflict_issue
+cyber_conflict_issue__Resources,TRAIN(<=2021) vs VAL(2022),0.1203918150601745,0.7703095103658981,cyber_conflict_issue
+cyber_conflict_issue__Resources,VAL(2022) vs TEST(2023),0.03357213360495189,0.1896845558238133,cyber_conflict_issue
+cyber_conflict_issue__Resources,TEST(2023) vs FINAL(2024),0.016145220695479513,0.0920194403937926,cyber_conflict_issue
+cyber_conflict_issue__Resources,TRAIN(<=2021) vs TEST(2023),0.030238668765974006,0.17929535305021413,cyber_conflict_issue
+cyber_conflict_issue__Resources,TRAIN(<=2021) vs FINAL(2024),0.002393079951331132,0.013373003024030723,cyber_conflict_issue
+cyber_conflict_issue__Secession,TRAIN(<=2021) vs VAL(2022),0.013618115079201,0.09454171393986832,cyber_conflict_issue
+cyber_conflict_issue__Secession,VAL(2022) vs TEST(2023),0.006188374623620263,0.03953203244719373,cyber_conflict_issue
+cyber_conflict_issue__Secession,TEST(2023) vs FINAL(2024),0.0022644447535741913,0.012919847392958166,cyber_conflict_issue
+cyber_conflict_issue__Secession,TRAIN(<=2021) vs TEST(2023),0.0017241240532925612,0.009650071562437117,cyber_conflict_issue
+cyber_conflict_issue__Secession,TRAIN(<=2021) vs FINAL(2024),0.007701454334003965,0.046327714919221656,cyber_conflict_issue
+cyber_conflict_issue__Subnational predominance,TRAIN(<=2021) vs VAL(2022),0.004219941469239654,0.03746670745751751,cyber_conflict_issue
+cyber_conflict_issue__Subnational predominance,VAL(2022) vs TEST(2023),0.0006919081621550072,0.0037318408974232682,cyber_conflict_issue
+cyber_conflict_issue__Subnational predominance,TEST(2023) vs FINAL(2024),0.0006919081621550072,0.0037318408974232682,cyber_conflict_issue
+cyber_conflict_issue__Subnational predominance,TRAIN(<=2021) vs TEST(2023),0.002030629764022172,0.012337165374511471,cyber_conflict_issue
+cyber_conflict_issue__Subnational predominance,TRAIN(<=2021) vs FINAL(2024),0.004219941469239654,0.03746670745751751,cyber_conflict_issue
+cyber_conflict_issue__System / ideology,TRAIN(<=2021) vs VAL(2022),0.00748832316479166,0.04159389108868192,cyber_conflict_issue
+cyber_conflict_issue__System / ideology,VAL(2022) vs TEST(2023),0.06164132136109814,0.34941841021412134,cyber_conflict_issue
+cyber_conflict_issue__System / ideology,TEST(2023) vs FINAL(2024),0.007604580464412556,0.04246915177127259,cyber_conflict_issue
+cyber_conflict_issue__System / ideology,TRAIN(<=2021) vs TEST(2023),0.02663577785209473,0.14942383599093967,cyber_conflict_issue
+cyber_conflict_issue__System / ideology,TRAIN(<=2021) vs FINAL(2024),0.06158503188993557,0.3542795868989095,cyber_conflict_issue
+cyber_conflict_issue__Territory,TRAIN(<=2021) vs VAL(2022),0.10379447164717467,0.6328047612150923,cyber_conflict_issue
+cyber_conflict_issue__Territory,VAL(2022) vs TEST(2023),0.046446010306567795,0.2644961162073154,cyber_conflict_issue
+cyber_conflict_issue__Territory,TEST(2023) vs FINAL(2024),0.012492611610917512,0.07087407155126521,cyber_conflict_issue
+cyber_conflict_issue__Territory,TRAIN(<=2021) vs TEST(2023),0.012854385464898189,0.07299042574579352,cyber_conflict_issue
+cyber_conflict_issue__Territory,TRAIN(<=2021) vs FINAL(2024),2.705075957904526e-06,1.4978212838197314e-05,cyber_conflict_issue
+offline_conflict_issue__Autonomy,TRAIN(<=2021) vs VAL(2022),0.0019312927260839972,0.011073979213612674,offline_conflict_issue
+offline_conflict_issue__Autonomy,VAL(2022) vs TEST(2023),0.00036514636681693436,0.002015660601644731,offline_conflict_issue
+offline_conflict_issue__Autonomy,TEST(2023) vs FINAL(2024),0.0013845077408134703,0.009290069319191711,offline_conflict_issue
+offline_conflict_issue__Autonomy,TRAIN(<=2021) vs TEST(2023),0.0038248349385100397,0.02348358796005102,offline_conflict_issue
+offline_conflict_issue__Autonomy,TRAIN(<=2021) vs FINAL(2024),0.00813821855477786,0.08266844531628642,offline_conflict_issue
+offline_conflict_issue__International power,TRAIN(<=2021) vs VAL(2022),0.08043747805221524,0.4614635525260733,offline_conflict_issue
+offline_conflict_issue__International power,VAL(2022) vs TEST(2023),0.0766361170168352,0.4386197406493231,offline_conflict_issue
+offline_conflict_issue__International power,TEST(2023) vs FINAL(2024),0.007440979994304639,0.04164891242000597,offline_conflict_issue
+offline_conflict_issue__International power,TRAIN(<=2021) vs TEST(2023),5.0388018470053794e-05,0.00027927683525967345,offline_conflict_issue
+offline_conflict_issue__International power,TRAIN(<=2021) vs FINAL(2024),0.006275047411523549,0.035075119666751226,offline_conflict_issue
+offline_conflict_issue__MISSING_NOT_REPORTED,TRAIN(<=2021) vs VAL(2022),0.08984252088213322,0.5943020504432874,offline_conflict_issue
+offline_conflict_issue__MISSING_NOT_REPORTED,VAL(2022) vs TEST(2023),0.1309687877649221,0.750889208526325,offline_conflict_issue
+offline_conflict_issue__MISSING_NOT_REPORTED,TEST(2023) vs FINAL(2024),0.0058553849768147575,0.03254222687649231,offline_conflict_issue
+offline_conflict_issue__MISSING_NOT_REPORTED,TRAIN(<=2021) vs TEST(2023),0.391790992427488,2.8459584054667544,offline_conflict_issue
+offline_conflict_issue__MISSING_NOT_REPORTED,TRAIN(<=2021) vs FINAL(2024),0.476853367910576,3.495747851772209,offline_conflict_issue
+offline_conflict_issue__MISSING_UNKNOWN,TRAIN(<=2021) vs VAL(2022),0.12154779245405836,0.6957359989018996,offline_conflict_issue
+offline_conflict_issue__MISSING_UNKNOWN,VAL(2022) vs TEST(2023),0.01758841668985276,0.09903001877545334,offline_conflict_issue
+offline_conflict_issue__MISSING_UNKNOWN,TEST(2023) vs FINAL(2024),0.00044210589823578624,0.0024513445026160203,offline_conflict_issue
+offline_conflict_issue__MISSING_UNKNOWN,TRAIN(<=2021) vs TEST(2023),0.22226165628076883,1.3342792539565984,offline_conflict_issue
+offline_conflict_issue__MISSING_UNKNOWN,TRAIN(<=2021) vs FINAL(2024),0.2399255399279924,1.4580649558301266,offline_conflict_issue
+offline_conflict_issue__National power,TRAIN(<=2021) vs VAL(2022),0.006154596208700844,0.03514604717663014,offline_conflict_issue
+offline_conflict_issue__National power,VAL(2022) vs TEST(2023),0.0016673317710922118,0.009384750054503255,offline_conflict_issue
+offline_conflict_issue__National power,TEST(2023) vs FINAL(2024),1.5380609937540892e-05,8.46123428972602e-05,offline_conflict_issue
+offline_conflict_issue__National power,TRAIN(<=2021) vs TEST(2023),0.013744706640700273,0.08375829126306185,offline_conflict_issue
+offline_conflict_issue__National power,TRAIN(<=2021) vs FINAL(2024),0.014588961099660248,0.089757594991053,offline_conflict_issue
+offline_conflict_issue__Other,TRAIN(<=2021) vs VAL(2022),0.0038944166142097594,0.03396549267565695,offline_conflict_issue
+offline_conflict_issue__Other,VAL(2022) vs TEST(2023),0.0,0.0,offline_conflict_issue
+offline_conflict_issue__Other,TEST(2023) vs FINAL(2024),0.0014320936330803522,0.009702589331135774,offline_conflict_issue
+offline_conflict_issue__Other,TRAIN(<=2021) vs TEST(2023),0.0038944166142097594,0.03396549267565695,offline_conflict_issue
+offline_conflict_issue__Other,TRAIN(<=2021) vs FINAL(2024),0.0008528688160814542,0.004817467128353072,offline_conflict_issue
+offline_conflict_issue__Resources,TRAIN(<=2021) vs VAL(2022),0.08871681872474511,0.5266163322308012,offline_conflict_issue
+offline_conflict_issue__Resources,VAL(2022) vs TEST(2023),0.04026780770547336,0.22798495484752274,offline_conflict_issue
+offline_conflict_issue__Resources,TEST(2023) vs FINAL(2024),0.016741681658214012,0.09543895943506073,offline_conflict_issue
+offline_conflict_issue__Resources,TRAIN(<=2021) vs TEST(2023),0.010365299786081687,0.05833293409946392,offline_conflict_issue
+offline_conflict_issue__Resources,TRAIN(<=2021) vs FINAL(2024),0.0007925200094492891,0.004398335174149913,offline_conflict_issue
+offline_conflict_issue__Secession,TRAIN(<=2021) vs VAL(2022),0.01848861974385037,0.13316812601806194,offline_conflict_issue
+offline_conflict_issue__Secession,VAL(2022) vs TEST(2023),0.006773630991607243,0.04364234523094161,offline_conflict_issue
+offline_conflict_issue__Secession,TEST(2023) vs FINAL(2024),0.0020503750284819365,0.011630328425458455,offline_conflict_issue
+offline_conflict_issue__Secession,TRAIN(<=2021) vs TEST(2023),0.003465965330157503,0.019581432322270546,offline_conflict_issue
+offline_conflict_issue__Secession,TRAIN(<=2021) vs FINAL(2024),0.010476051214356866,0.0636292153448422,offline_conflict_issue
+offline_conflict_issue__Subnational predominance,TRAIN(<=2021) vs VAL(2022),0.005197434774910249,0.04826064743916107,offline_conflict_issue
+offline_conflict_issue__Subnational predominance,VAL(2022) vs TEST(2023),0.0006919081621550072,0.0037318408974232682,offline_conflict_issue
+offline_conflict_issue__Subnational predominance,TEST(2023) vs FINAL(2024),0.0006919081621550072,0.0037318408974232682,offline_conflict_issue
+offline_conflict_issue__Subnational predominance,TRAIN(<=2021) vs TEST(2023),0.002813986033330202,0.01760518255422466,offline_conflict_issue
+offline_conflict_issue__Subnational predominance,TRAIN(<=2021) vs FINAL(2024),0.005197434774910249,0.04826064743916107,offline_conflict_issue
+offline_conflict_issue__System/ideology,TRAIN(<=2021) vs VAL(2022),0.054662729458719944,0.3089708080727688,offline_conflict_issue
+offline_conflict_issue__System/ideology,VAL(2022) vs TEST(2023),0.07347018723575387,0.41937295195703367,offline_conflict_issue
+offline_conflict_issue__System/ideology,TEST(2023) vs FINAL(2024),0.008659154237040084,0.04851734048905403,offline_conflict_issue
+offline_conflict_issue__System/ideology,TRAIN(<=2021) vs TEST(2023),0.001482776689530557,0.008228179668379822,offline_conflict_issue
+offline_conflict_issue__System/ideology,TRAIN(<=2021) vs FINAL(2024),0.017193170363838457,0.09712309705878666,offline_conflict_issue
+offline_conflict_issue__Territory,TRAIN(<=2021) vs VAL(2022),0.0959853522112855,0.5701157990534641,offline_conflict_issue
+offline_conflict_issue__Territory,VAL(2022) vs TEST(2023),0.05515544210458986,0.3148530914943385,offline_conflict_issue
+offline_conflict_issue__Territory,TEST(2023) vs FINAL(2024),0.009167571912584617,0.05158600472760874,offline_conflict_issue
+offline_conflict_issue__Territory,TRAIN(<=2021) vs TEST(2023),0.0062917284541602015,0.03520724412080864,offline_conflict_issue
+offline_conflict_issue__Territory,TRAIN(<=2021) vs FINAL(2024),0.0002762396765024452,0.0015310781727121041,offline_conflict_issue
+offline_conflict_issue__Third-party intervention / third-party affection,TRAIN(<=2021) vs VAL(2022),0.03715431888629758,0.22119771914304726,offline_conflict_issue
+offline_conflict_issue__Third-party intervention / third-party affection,VAL(2022) vs TEST(2023),0.01273308636820571,0.07174600524377976,offline_conflict_issue
+offline_conflict_issue__Third-party intervention / third-party affection,TEST(2023) vs FINAL(2024),0.01137400901020006,0.0655785266968574,offline_conflict_issue
+offline_conflict_issue__Third-party intervention / third-party affection,TRAIN(<=2021) vs TEST(2023),0.00684460735052082,0.0387108993887308,offline_conflict_issue
+offline_conflict_issue__Third-party intervention / third-party affection,TRAIN(<=2021) vs FINAL(2024),0.0006038364008411384,0.0033512132261136847,offline_conflict_issue
+receiver_category__INFREQUENT,TRAIN(<=2021) vs VAL(2022),0.0015688532945198942,0.008950218326241315,receiver_category
+receiver_category__INFREQUENT,VAL(2022) vs TEST(2023),3.8673024837660785e-05,0.00021300322120938362,receiver_category
+receiver_category__INFREQUENT,TEST(2023) vs FINAL(2024),0.0015083255126748852,0.008629732815552411,receiver_category
+receiver_category__INFREQUENT,TRAIN(<=2021) vs TEST(2023),0.0011241241351498145,0.0063494483404953955,receiver_category
+receiver_category__INFREQUENT,TRAIN(<=2021) vs FINAL(2024),3.0093888727860775e-05,0.00016365981075942577,receiver_category
+receiver_subcategory__INFREQUENT,TRAIN(<=2021) vs VAL(2022),0.012793481427202984,0.0754759737730666,receiver_subcategory
+receiver_subcategory__INFREQUENT,VAL(2022) vs TEST(2023),0.004927100338525168,0.027552591667278786,receiver_subcategory
+receiver_subcategory__INFREQUENT,TEST(2023) vs FINAL(2024),0.0021768094398663647,0.012094362302748452,receiver_subcategory
+receiver_subcategory__INFREQUENT,TRAIN(<=2021) vs TEST(2023),0.03237351753133931,0.2012670324111794,receiver_subcategory
+receiver_subcategory__INFREQUENT,TRAIN(<=2021) vs FINAL(2024),0.049925424107445465,0.32025041227370726,receiver_subcategory
+cyber_conflict_issue__INFREQUENT,TRAIN(<=2021) vs VAL(2022),0.0006339877556391237,0.0035409224423350568,cyber_conflict_issue
+cyber_conflict_issue__INFREQUENT,VAL(2022) vs TEST(2023),0.000978577368697128,0.005480408157932575,cyber_conflict_issue
+cyber_conflict_issue__INFREQUENT,TEST(2023) vs FINAL(2024),0.08900017341370599,0.6133476179999782,cyber_conflict_issue
+cyber_conflict_issue__INFREQUENT,TRAIN(<=2021) vs TEST(2023),0.003094800862994213,0.018383759841688455,cyber_conflict_issue
+cyber_conflict_issue__INFREQUENT,TRAIN(<=2021) vs FINAL(2024),0.11334684291139503,0.977260843424906,cyber_conflict_issue
+offline_conflict_issue__INFREQUENT,TRAIN(<=2021) vs VAL(2022),0.0,0.0,offline_conflict_issue
+offline_conflict_issue__INFREQUENT,VAL(2022) vs TEST(2023),0.0,0.0,offline_conflict_issue
+offline_conflict_issue__INFREQUENT,TEST(2023) vs FINAL(2024),0.0,0.0,offline_conflict_issue
+offline_conflict_issue__INFREQUENT,TRAIN(<=2021) vs TEST(2023),0.0,0.0,offline_conflict_issue
+offline_conflict_issue__INFREQUENT,TRAIN(<=2021) vs FINAL(2024),0.0,0.0,offline_conflict_issue

@@ -1,0 +1,8 @@
+varian,model_terbaik,model_pembanding,n_lipatan,selisih_rata2,p_mentah,rank_biserial_r,p_holm,signifikan_holm_005
+aturan utama (>=10 pos/label),LogReg_OVR,RandomForest,2,0.054877528631446654,0.5,1.0,1.0,False
+aturan utama (>=10 pos/label),LogReg_OVR,ExtraTrees,2,0.13777904856181,0.5,1.0,1.0,False
+aturan utama (>=10 pos/label),LogReg_OVR,HistGB,2,0.09011001955659634,0.5,1.0,1.0,False
+aturan utama (>=10 pos/label),LogReg_OVR,XGBoost,2,0.05780229571418058,0.5,1.0,1.0,False
+aturan utama (>=10 pos/label),LogReg_OVR,LightGBM,2,0.04630585760234179,0.5,1.0,1.0,False
+aturan utama (>=10 pos/label),LogReg_OVR,CatBoost,2,0.11625573321095578,0.5,1.0,1.0,False
+aturan utama (>=10 pos/label),LogReg_OVR,LinearSVM,2,0.24741128718062222,0.5,1.0,1.0,False

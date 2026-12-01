@@ -1,0 +1,10 @@
+fakta,nilai
+n_model_roster,8
+n_naik_VAL_lalu_turun_final,6
+model_naik_lalu_turun,"ExtraTrees, HistGB, LightGBM, LinearSVM, RandomForest, XGBoost"
+n_monoton_turun,1
+model_monoton_turun,LogReg_OVR
+xgboost/lightgbm/catboost,True/True/True
+chain_main / tabpfn_main,False/False
+importance_method,permutation importance (Macro F1 drop)
+shap_available,False

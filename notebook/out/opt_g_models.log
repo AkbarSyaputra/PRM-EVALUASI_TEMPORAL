@@ -1,0 +1,299 @@
+=== [G1] LogReg OVR ===
+  logreg|C=0.1,penalty=l2,class_weight=balanced                                  VAL=0.5675 TEST23=0.5159 drop=9.1% selected (0.7s)
+  logreg|C=0.1,penalty=l2,class_weight=None                                      VAL=0.5659 TEST23=0.5405 drop=4.5% selected (0.6s)
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+  logreg|C=0.1,penalty=l1,class_weight=balanced                                  VAL=0.5548 TEST23=0.5215 drop=6.0% selected (0.8s)
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+  logreg|C=0.1,penalty=l1,class_weight=None                                      VAL=0.5382 TEST23=0.4613 drop=14.3% selected (0.5s)
+  logreg|C=0.3,penalty=l2,class_weight=balanced                                  VAL=0.5645 TEST23=0.5209 drop=7.7% selected (0.9s)
+  logreg|C=0.3,penalty=l2,class_weight=None                                      VAL=0.5668 TEST23=0.5285 drop=6.8% selected (0.8s)
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+  logreg|C=0.3,penalty=l1,class_weight=balanced                                  VAL=0.5577 TEST23=0.4842 drop=13.2% selected (1.3s)
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+  logreg|C=0.3,penalty=l1,class_weight=None                                      VAL=0.5444 TEST23=0.4929 drop=9.5% selected (0.7s)
+  logreg|C=0.5,penalty=l2,class_weight=balanced                                  VAL=0.5573 TEST23=0.5132 drop=7.9% selected (0.8s)
+  logreg|C=0.5,penalty=l2,class_weight=None                                      VAL=0.5614 TEST23=0.5230 drop=6.8% selected (0.9s)
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+  logreg|C=0.5,penalty=l1,class_weight=balanced                                  VAL=0.5561 TEST23=0.5219 drop=6.2% selected (2.2s)
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+  logreg|C=0.5,penalty=l1,class_weight=None                                      VAL=0.5422 TEST23=0.5459 drop=-0.7% selected (0.8s)
+  logreg|C=1,penalty=l2,class_weight=balanced                                    VAL=0.5545 TEST23=0.5186 drop=6.5% selected (0.9s)
+  logreg|C=1,penalty=l2,class_weight=None                                        VAL=0.5573 TEST23=0.5217 drop=6.4% selected (0.8s)
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+  logreg|C=1,penalty=l1,class_weight=balanced                                    VAL=0.5556 TEST23=0.5092 drop=8.3% selected (4.4s)
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+  logreg|C=1,penalty=l1,class_weight=None                                        VAL=0.5492 TEST23=0.5170 drop=5.9% selected (1.6s)
+  logreg|C=2,penalty=l2,class_weight=balanced                                    VAL=0.5538 TEST23=0.5136 drop=7.3% selected (1.0s)
+  logreg|C=2,penalty=l2,class_weight=None                                        VAL=0.5488 TEST23=0.5081 drop=7.4% selected (0.8s)
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+  logreg|C=2,penalty=l1,class_weight=balanced                                    VAL=0.5467 TEST23=0.5051 drop=7.6% selected (11.7s)
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+  logreg|C=2,penalty=l1,class_weight=None                                        VAL=0.5463 TEST23=0.5045 drop=7.7% selected (2.1s)
+=== [G2] RF ===
+  rf|n=300,depth=None,leaf=1                                                     VAL=0.5470 TEST23=0.5572 drop=-1.9% selected (22.1s)
+  rf|n=300,depth=None,leaf=2                                                     VAL=0.5534 TEST23=0.5692 drop=-2.9% selected (22.4s)
+  rf|n=300,depth=None,leaf=5                                                     VAL=0.5574 TEST23=0.5659 drop=-1.5% selected (24.9s)
+  rf|n=300,depth=12,leaf=1                                                       VAL=0.5508 TEST23=0.5520 drop=-0.2% selected (21.0s)
+  rf|n=300,depth=12,leaf=2                                                       VAL=0.5562 TEST23=0.5641 drop=-1.4% selected (20.4s)
+  rf|n=300,depth=12,leaf=5                                                       VAL=0.5584 TEST23=0.5642 drop=-1.0% selected (21.4s)
+  rf|n=600,depth=None,leaf=1                                                     VAL=0.5491 TEST23=0.5582 drop=-1.6% selected (44.3s)
+  rf|n=600,depth=None,leaf=2                                                     VAL=0.5576 TEST23=0.5607 drop=-0.5% selected (43.3s)
+  rf|n=600,depth=None,leaf=5                                                     VAL=0.5613 TEST23=0.5552 drop=1.1% selected (45.3s)
+  [catatan] anggaran rf hampir habis (265s dari 220s): sisa grid dilewati
+=== [G2] ET ===
+  et|n=300,depth=None,leaf=1                                                     VAL=0.5542 TEST23=0.5544 drop=-0.1% selected (16.5s)
+  et|n=300,depth=None,leaf=2                                                     VAL=0.5587 TEST23=0.5567 drop=0.3% selected (14.8s)
+  et|n=300,depth=None,leaf=5                                                     VAL=0.5623 TEST23=0.5514 drop=1.9% selected (13.0s)
+  et|n=300,depth=12,leaf=1                                                       VAL=0.5528 TEST23=0.5596 drop=-1.2% selected (13.0s)
+  et|n=300,depth=12,leaf=2                                                       VAL=0.5574 TEST23=0.5668 drop=-1.7% selected (13.0s)
+  et|n=300,depth=12,leaf=5                                                       VAL=0.5580 TEST23=0.5489 drop=1.6% selected (12.9s)
+  et|n=600,depth=None,leaf=1                                                     VAL=0.5577 TEST23=0.5559 drop=0.3% selected (25.5s)
+  et|n=600,depth=None,leaf=2                                                     VAL=0.5580 TEST23=0.5520 drop=1.1% selected (25.9s)
+  [catatan] anggaran et hampir habis (134s dari 130s): sisa grid dilewati
+  [catatan] anggaran et hampir habis (134s dari 130s): sisa grid dilewati
+=== [G3] HistGradientBoosting ===
+  hgb|iter=200,lr=0.05,nodes=15                                                  VAL=0.5472 TEST23=0.5112 drop=6.6% selected (22.4s)
+  hgb|iter=200,lr=0.05,nodes=31                                                  VAL=0.5387 TEST23=0.5346 drop=0.8% selected (34.2s)
+  hgb|iter=200,lr=0.1,nodes=15                                                   VAL=0.5494 TEST23=0.5243 drop=4.5% selected (25.3s)
+  [catatan] anggaran hgb hampir habis (82s dari 60s): sisa grid dilewati
+  [catatan] anggaran hgb hampir habis (82s dari 60s): sisa grid dilewati
+  [catatan] anggaran hgb hampir habis (82s dari 60s): sisa grid dilewati
+=== [G4] XGB (prioritas) ===
+  xgb|n=300,lr=0.03,depth=4,bal=spw                                              VAL=0.5523 TEST23=0.5540 drop=-0.3% selected (4.1s)
+  xgb|n=300,lr=0.03,depth=4,bal=none                                             VAL=0.5472 TEST23=0.5595 drop=-2.2% selected (4.4s)
+  xgb|n=300,lr=0.03,depth=6,bal=spw                                              VAL=0.5530 TEST23=0.5365 drop=3.0% selected (6.2s)
+  xgb|n=300,lr=0.03,depth=6,bal=none                                             VAL=0.5396 TEST23=0.5704 drop=-5.7% selected (6.2s)
+  xgb|n=300,lr=0.03,depth=8,bal=spw                                              VAL=0.5518 TEST23=0.5521 drop=-0.1% selected (7.3s)
+  xgb|n=300,lr=0.03,depth=8,bal=none                                             VAL=0.5415 TEST23=0.5624 drop=-3.9% selected (7.1s)
+  [catatan] deadline global 780s terlampaui: grid xgb dihentikan
+  [catatan] deadline global 780s terlampaui: grid xgb dihentikan
+  [catatan] deadline global 780s terlampaui: grid xgb dihentikan
+  [catatan] deadline global 780s terlampaui: grid xgb dihentikan
+  [catatan] deadline global 780s terlampaui: grid xgb dihentikan
+  [catatan] deadline global 780s terlampaui: grid xgb dihentikan
+  [catatan] deadline global 780s terlampaui: grid xgb dihentikan
+  [catatan] deadline global 780s terlampaui: grid xgb dihentikan
+=== [G4] LGBM (prioritas) ===
+  [catatan] deadline global 780s terlampaui: grid lgbm dihentikan
+  [catatan] deadline global 780s terlampaui: grid lgbm dihentikan
+  [catatan] deadline global 780s terlampaui: grid lgbm dihentikan
+  [catatan] deadline global 780s terlampaui: grid lgbm dihentikan
+  [catatan] deadline global 780s terlampaui: grid lgbm dihentikan
+  [catatan] deadline global 780s terlampaui: grid lgbm dihentikan
+  [catatan] deadline global 780s terlampaui: grid lgbm dihentikan
+  [catatan] deadline global 780s terlampaui: grid lgbm dihentikan
+  [catatan] deadline global 780s terlampaui: grid lgbm dihentikan
+
+Kandidat dievaluasi: 46  |  t=781s
+=== [G5] Ensemble soft-voting (2-4 kandidat terbaik) ===
+  [catatan] deadline global 780s: sisa ensemble k=2 dilewati
+  [catatan] deadline global 780s: sisa ensemble k=3 dilewati
+  [catatan] deadline global 780s: sisa ensemble k=4 dilewati
+=== [G6] Per-label model selection vs shared model ===
+  per-label  VAL=0.5839 TEST23=0.5729 drop=1.9% selected
+  shared     et|n=300,depth=12,leaf=2 VAL=0.5574 TEST23=0.5668 drop=-1.7%
+=== [XC] Verifikasi silang konfigurasi ShiftAxis (spw_xgb) ===
+  xgb|n=300,lr=0.05,depth=4,bal=spw            VAL=0.5466 T23=0.5557 drop=-1.67%
+  xgb|n=300,lr=0.05,depth=6,bal=spw            VAL=0.5524 T23=0.5306 drop=3.95%
+  xgb|n=300,lr=0.1,depth=4,bal=spw             VAL=0.5444 T23=0.5379 drop=1.19%
+  xgb|n=300,lr=0.1,depth=6,bal=spw             VAL=0.5460 T23=0.5353 drop=1.96%
+  xgb|n=600,lr=0.05,depth=4,bal=spw            VAL=0.5451 T23=0.5615 drop=-3.01%
+  xgb|n=600,lr=0.05,depth=6,bal=spw            VAL=0.5475 T23=0.5539 drop=-1.17%
+  xgb|n=600,lr=0.1,depth=4,bal=spw             VAL=0.5435 T23=0.5524 drop=-1.64%
+  xgb|n=600,lr=0.1,depth=6,bal=spw             VAL=0.5516 T23=0.5288 drop=4.13%
+  xgb|n=800,lr=0.05,depth=4,bal=spw            VAL=0.5452 T23=0.5612 drop=-2.94%
+  xgb|n=800,lr=0.05,depth=6,bal=spw            VAL=0.5454 T23=0.5600 drop=-2.68%
+  xgb|n=800,lr=0.1,depth=4,bal=spw             VAL=0.5426 T23=0.5504 drop=-1.45%
+  xgb|n=800,lr=0.1,depth=6,bal=spw             VAL=0.5433 T23=0.5394 drop=0.72%
+  Terdekat: xgb|n=300,lr=0.05,depth=6,bal=spw VAL=0.5524 (ShiftAxis 0.5493), TEST23=0.5306 (ShiftAxis 0.5464)
+  Catatan: ShiftAxis memakai encoder/seed sendiri; kandidat spw_xgb di grid utama memakai scale_pos_weight=neg/pos yang sama tetapi n_estimators/lr/depth bisa berbeda.
+
+=== TABEL TERURUT (score) ===
+  0.5784 per-label|best-per-label                                     VAL=0.5839 T23=0.5729 selected
+  0.5621 et|n=300,depth=12,leaf=2                                     VAL=0.5574 T23=0.5668 selected
+  0.5616 rf|n=300,depth=None,leaf=5                                   VAL=0.5574 T23=0.5659 selected
+  0.5613 rf|n=300,depth=None,leaf=2                                   VAL=0.5534 T23=0.5692 selected
+  0.5613 rf|n=300,depth=12,leaf=5                                     VAL=0.5584 T23=0.5642 selected
+  0.5601 rf|n=300,depth=12,leaf=2                                     VAL=0.5562 T23=0.5641 selected
+  0.5592 rf|n=600,depth=None,leaf=2                                   VAL=0.5576 T23=0.5607 selected
+  0.5582 rf|n=600,depth=None,leaf=5                                   VAL=0.5613 T23=0.5552 selected
+  0.5577 et|n=300,depth=None,leaf=2                                   VAL=0.5587 T23=0.5567 selected
+  0.5569 et|n=300,depth=None,leaf=5                                   VAL=0.5623 T23=0.5514 selected
+  0.5568 et|n=600,depth=None,leaf=1                                   VAL=0.5577 T23=0.5559 selected
+  0.5562 et|n=300,depth=12,leaf=1                                     VAL=0.5528 T23=0.5596 selected
+  0.5550 et|n=600,depth=None,leaf=2                                   VAL=0.5580 T23=0.5520 selected
+  0.5550 xgb|n=300,lr=0.03,depth=6,bal=none                           VAL=0.5396 T23=0.5704 selected
+  0.5543 et|n=300,depth=None,leaf=1                                   VAL=0.5542 T23=0.5544 selected *gap-min
+
+=== KOMPARASI STRATEGI (overfit VAL) ===
+  per-label  VAL=0.5839 -> TEST23=0.5729 (drop 1.9%)
+  shared     VAL=0.5574 -> TEST23=0.5668 (drop -1.7%)
+  winner     per-label|best-per-label VAL=0.5839 T23=0.5729 drop=1.9%
+
+  Waktu satu fit penuh (6 fit biner/label): logreg=0.67s, rf=22.12s, et=16.47s, hgb=22.36s, xgb=4.08s
+
+Disimpan: C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\opt_g_models.json
+Pemenang: per-label|best-per-label  VAL=0.5839  TEST23=0.5729  drop=1.9%
+Kriteria pemilik (VAL>=0.5192 dan drop<=20.0%): True
+[t] total 969.0s
+
+=== REKAP (name | VAL | TEST23 | drop | t_fit) ===
+per-label|best-per-label | 0.5839 | 0.5729 | 1.88% | n/a
+et|n=300,depth=12,leaf=2 | 0.5574 | 0.5668 | -1.69% | 13.0s
+rf|n=300,depth=None,leaf=5 | 0.5574 | 0.5659 | -1.52% | 24.9s
+rf|n=300,depth=None,leaf=2 | 0.5534 | 0.5692 | -2.86% | 22.4s
+rf|n=300,depth=12,leaf=5 | 0.5584 | 0.5642 | -1.04% | 21.4s
+rf|n=300,depth=12,leaf=2 | 0.5562 | 0.5641 | -1.42% | 20.4s
+rf|n=600,depth=None,leaf=2 | 0.5576 | 0.5607 | -0.54% | 43.3s
+rf|n=600,depth=None,leaf=5 | 0.5613 | 0.5552 | 1.10% | 45.3s
+et|n=300,depth=None,leaf=2 | 0.5587 | 0.5567 | 0.35% | 14.8s
+et|n=300,depth=None,leaf=5 | 0.5623 | 0.5514 | 1.94% | 13.0s
+et|n=600,depth=None,leaf=1 | 0.5577 | 0.5559 | 0.32% | 25.5s
+et|n=300,depth=12,leaf=1 | 0.5528 | 0.5596 | -1.22% | 13.0s
+et|n=600,depth=None,leaf=2 | 0.5580 | 0.5520 | 1.07% | 25.9s
+xgb|n=300,lr=0.03,depth=6,bal=none | 0.5396 | 0.5704 | -5.70% | 6.2s
+et|n=300,depth=None,leaf=1 | 0.5542 | 0.5544 | -0.05% | 16.5s
+rf|n=600,depth=None,leaf=1 | 0.5491 | 0.5582 | -1.65% | 44.3s
+et|n=300,depth=12,leaf=5 | 0.5580 | 0.5489 | 1.63% | 12.9s
+xgb|n=300,lr=0.03,depth=4,bal=none | 0.5472 | 0.5595 | -2.25% | 4.4s
+logreg|C=0.1,penalty=l2,class_weight=None | 0.5659 | 0.5405 | 4.50% | 0.6s
+xgb|n=300,lr=0.03,depth=4,bal=spw | 0.5523 | 0.5540 | -0.29% | 4.1s
+rf|n=300,depth=None,leaf=1 | 0.5470 | 0.5572 | -1.87% | 22.1s
+xgb|n=300,lr=0.03,depth=8,bal=spw | 0.5518 | 0.5521 | -0.07% | 7.3s
+xgb|n=300,lr=0.03,depth=8,bal=none | 0.5415 | 0.5624 | -3.85% | 7.1s
+rf|n=300,depth=12,leaf=1 | 0.5508 | 0.5520 | -0.22% | 21.0s
+logreg|C=0.3,penalty=l2,class_weight=None | 0.5668 | 0.5285 | 6.75% | 0.8s
+xgb|n=300,lr=0.03,depth=6,bal=spw | 0.5530 | 0.5365 | 2.97% | 6.2s
+logreg|C=0.5,penalty=l1,class_weight=None | 0.5422 | 0.5459 | -0.68% | 0.8s
+logreg|C=0.3,penalty=l2,class_weight=balanced | 0.5645 | 0.5209 | 7.72% | 0.9s
+logreg|C=0.5,penalty=l2,class_weight=None | 0.5614 | 0.5230 | 6.85% | 0.9s
+logreg|C=0.1,penalty=l2,class_weight=balanced | 0.5675 | 0.5159 | 9.09% | 0.7s
+logreg|C=1,penalty=l2,class_weight=None | 0.5573 | 0.5217 | 6.38% | 0.8s
+logreg|C=0.5,penalty=l1,class_weight=balanced | 0.5561 | 0.5219 | 6.15% | 2.2s
+logreg|C=0.1,penalty=l1,class_weight=balanced | 0.5548 | 0.5215 | 6.00% | 0.8s
+hgb|iter=200,lr=0.1,nodes=15 | 0.5494 | 0.5243 | 4.55% | 25.3s
+hgb|iter=200,lr=0.05,nodes=31 | 0.5387 | 0.5346 | 0.77% | 34.2s
+logreg|C=1,penalty=l2,class_weight=balanced | 0.5545 | 0.5186 | 6.48% | 0.9s
+logreg|C=0.5,penalty=l2,class_weight=balanced | 0.5573 | 0.5132 | 7.91% | 0.8s
+logreg|C=2,penalty=l2,class_weight=balanced | 0.5538 | 0.5136 | 7.26% | 1.0s
+logreg|C=1,penalty=l1,class_weight=None | 0.5492 | 0.5170 | 5.87% | 1.6s
+logreg|C=1,penalty=l1,class_weight=balanced | 0.5556 | 0.5092 | 8.35% | 4.4s
+hgb|iter=200,lr=0.05,nodes=15 | 0.5472 | 0.5112 | 6.58% | 22.4s
+logreg|C=2,penalty=l2,class_weight=None | 0.5488 | 0.5081 | 7.41% | 0.8s
+logreg|C=2,penalty=l1,class_weight=balanced | 0.5467 | 0.5051 | 7.61% | 11.7s
+logreg|C=2,penalty=l1,class_weight=None | 0.5463 | 0.5045 | 7.67% | 2.1s
+logreg|C=0.3,penalty=l1,class_weight=balanced | 0.5577 | 0.4842 | 13.19% | 1.3s
+logreg|C=0.3,penalty=l1,class_weight=None | 0.5444 | 0.4929 | 9.46% | 0.7s
+logreg|C=0.1,penalty=l1,class_weight=None | 0.5382 | 0.4613 | 14.30% | 0.5s
+per-label|best-per-label | 0.5839 | 0.5729 | 1.88% | n/a
+[t] total 969.0s

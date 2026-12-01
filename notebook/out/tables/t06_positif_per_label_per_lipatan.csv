@@ -1,0 +1,145 @@
+test_year,label,n_pos_test,lulus_min_pos
+2000,Data theft,0,False
+2000,Data theft & Doxing,0,False
+2000,Disruption,3,False
+2000,Hijacking with Misuse,0,False
+2000,Hijacking without Misuse,0,False
+2000,Ransomware,0,False
+2001,Data theft,1,False
+2001,Data theft & Doxing,0,False
+2001,Disruption,5,False
+2001,Hijacking with Misuse,1,False
+2001,Hijacking without Misuse,0,False
+2001,Ransomware,0,False
+2002,Data theft,1,False
+2002,Data theft & Doxing,0,False
+2002,Disruption,0,False
+2002,Hijacking with Misuse,0,False
+2002,Hijacking without Misuse,0,False
+2002,Ransomware,0,False
+2003,Data theft,1,False
+2003,Data theft & Doxing,0,False
+2003,Disruption,0,False
+2003,Hijacking with Misuse,0,False
+2003,Hijacking without Misuse,1,False
+2003,Ransomware,0,False
+2004,Data theft,2,False
+2004,Data theft & Doxing,0,False
+2004,Disruption,2,False
+2004,Hijacking with Misuse,1,False
+2004,Hijacking without Misuse,0,False
+2004,Ransomware,0,False
+2005,Data theft,2,False
+2005,Data theft & Doxing,0,False
+2005,Disruption,2,False
+2005,Hijacking with Misuse,1,False
+2005,Hijacking without Misuse,0,False
+2005,Ransomware,0,False
+2006,Data theft,12,True
+2006,Data theft & Doxing,0,False
+2006,Disruption,2,False
+2006,Hijacking with Misuse,1,False
+2006,Hijacking without Misuse,2,False
+2006,Ransomware,0,False
+2007,Data theft,19,True
+2007,Data theft & Doxing,0,False
+2007,Disruption,11,True
+2007,Hijacking with Misuse,3,False
+2007,Hijacking without Misuse,0,False
+2007,Ransomware,0,False
+2008,Data theft,17,True
+2008,Data theft & Doxing,2,False
+2008,Disruption,10,True
+2008,Hijacking with Misuse,1,False
+2008,Hijacking without Misuse,0,False
+2008,Ransomware,0,False
+2009,Data theft,22,True
+2009,Data theft & Doxing,1,False
+2009,Disruption,8,False
+2009,Hijacking with Misuse,4,False
+2009,Hijacking without Misuse,2,False
+2009,Ransomware,0,False
+2010,Data theft,23,True
+2010,Data theft & Doxing,2,False
+2010,Disruption,10,True
+2010,Hijacking with Misuse,5,False
+2010,Hijacking without Misuse,1,False
+2010,Ransomware,0,False
+2011,Data theft,37,True
+2011,Data theft & Doxing,24,True
+2011,Disruption,84,True
+2011,Hijacking with Misuse,12,True
+2011,Hijacking without Misuse,2,False
+2011,Ransomware,0,False
+2012,Data theft,36,True
+2012,Data theft & Doxing,19,True
+2012,Disruption,64,True
+2012,Hijacking with Misuse,21,True
+2012,Hijacking without Misuse,6,False
+2012,Ransomware,0,False
+2013,Data theft,32,True
+2013,Data theft & Doxing,32,True
+2013,Disruption,92,True
+2013,Hijacking with Misuse,19,True
+2013,Hijacking without Misuse,3,False
+2013,Ransomware,0,False
+2014,Data theft,38,True
+2014,Data theft & Doxing,14,True
+2014,Disruption,60,True
+2014,Hijacking with Misuse,29,True
+2014,Hijacking without Misuse,3,False
+2014,Ransomware,0,False
+2015,Data theft,59,True
+2015,Data theft & Doxing,16,True
+2015,Disruption,54,True
+2015,Hijacking with Misuse,43,True
+2015,Hijacking without Misuse,4,False
+2015,Ransomware,0,False
+2016,Data theft,56,True
+2016,Data theft & Doxing,41,True
+2016,Disruption,75,True
+2016,Hijacking with Misuse,50,True
+2016,Hijacking without Misuse,2,False
+2016,Ransomware,0,False
+2017,Data theft,76,True
+2017,Data theft & Doxing,10,True
+2017,Disruption,35,True
+2017,Hijacking with Misuse,72,True
+2017,Hijacking without Misuse,9,False
+2017,Ransomware,6,False
+2018,Data theft,76,True
+2018,Data theft & Doxing,7,False
+2018,Disruption,28,True
+2018,Hijacking with Misuse,68,True
+2018,Hijacking without Misuse,3,False
+2018,Ransomware,2,False
+2019,Data theft,58,True
+2019,Data theft & Doxing,4,False
+2019,Disruption,20,True
+2019,Hijacking with Misuse,60,True
+2019,Hijacking without Misuse,11,True
+2019,Ransomware,3,False
+2020,Data theft,42,True
+2020,Data theft & Doxing,4,False
+2020,Disruption,9,False
+2020,Hijacking with Misuse,49,True
+2020,Hijacking without Misuse,16,True
+2020,Ransomware,4,False
+2021,Data theft,64,True
+2021,Data theft & Doxing,21,True
+2021,Disruption,32,True
+2021,Hijacking with Misuse,83,True
+2021,Hijacking without Misuse,47,True
+2021,Ransomware,9,False
+2022,Data theft,105,True
+2022,Data theft & Doxing,58,True
+2022,Disruption,133,True
+2022,Hijacking with Misuse,172,True
+2022,Hijacking without Misuse,73,True
+2022,Ransomware,34,True
+2023,Data theft,223,True
+2023,Data theft & Doxing,88,True
+2023,Disruption,384,True
+2023,Hijacking with Misuse,522,True
+2023,Hijacking without Misuse,82,True
+2023,Ransomware,214,True

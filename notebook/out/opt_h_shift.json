@@ -1,0 +1,668 @@
+{
+  "script": "opt_h_shift.py",
+  "focus": "koreksi distribusi target tanpa label periode uji (H1 komposisi label)",
+  "data": {
+    "n_features": 168,
+    "n_train": 1545,
+    "n_val": 354,
+    "n_test23": 723
+  },
+  "prevalences": {
+    "train": [
+      0.4362,
+      0.1275,
+      0.3922,
+      0.3385,
+      0.0725,
+      0.0155
+    ],
+    "val_2022": [
+      0.2966,
+      0.1638,
+      0.3757,
+      0.4859,
+      0.2062,
+      0.096
+    ],
+    "test23_true_oracle": [
+      0.3084,
+      0.1217,
+      0.5311,
+      0.722,
+      0.1134,
+      0.296
+    ],
+    "test23_bbse_est": [
+      0.4832,
+      0.0211,
+      0.6853,
+      0.8186,
+      0.129,
+      0.7115
+    ]
+  },
+  "labels": [
+    "Data theft",
+    "Data theft & Doxing",
+    "Disruption",
+    "Hijacking with Misuse",
+    "Hijacking without Misuse",
+    "Ransomware"
+  ],
+  "bbse_weights": [
+    0.6138,
+    7.7801,
+    0.5483,
+    0.5936,
+    1.5985,
+    0.135
+  ],
+  "variants": {
+    "base_thr05": {
+      "method": "base_thr05",
+      "uses_test_period_labels": false,
+      "legality": "legal (TRAIN+VAL only)",
+      "VAL(2022)": 0.5192,
+      "TEST(2023)": 0.4943,
+      "drop_pct": 4.78,
+      "mean_labels_per_row_val": 2.599,
+      "mean_labels_per_row_test23": 3.124,
+      "thresholds": {
+        "Data theft": 0.5,
+        "Data theft & Doxing": 0.5,
+        "Disruption": 0.5,
+        "Hijacking with Misuse": 0.5,
+        "Hijacking without Misuse": 0.5,
+        "Ransomware": 0.5
+      },
+      "note": "LogReg per label C=1.0, threshold 0.5",
+      "robust_objective": {
+        "VAL(2022)": 0.5191559305725246,
+        "TEST(2023)": 0.49434978197934903,
+        "drop_val_test23_pct": 4.78,
+        "feasible_sel": false,
+        "feasible_relaxed": false,
+        "score": 0.5068
+      },
+      "verdict": "REFERENSI baseline (LogReg C=1.0, threshold 0.5) -- titik nol pembanding."
+    },
+    "val_thr_perlabel": {
+      "method": "val_thr_perlabel",
+      "uses_test_period_labels": false,
+      "legality": "legal (TRAIN+VAL only)",
+      "VAL(2022)": 0.5545,
+      "TEST(2023)": 0.5186,
+      "drop_pct": 6.48,
+      "mean_labels_per_row_val": 2.915,
+      "mean_labels_per_row_test23": 3.36,
+      "thresholds": {
+        "Data theft": 0.23,
+        "Data theft & Doxing": 0.89,
+        "Disruption": 0.24,
+        "Hijacking with Misuse": 0.11,
+        "Hijacking without Misuse": 0.58,
+        "Ransomware": 0.55
+      },
+      "note": "threshold per label di-tune di VAL",
+      "robust_objective": {
+        "VAL(2022)": 0.5545202596502002,
+        "TEST(2023)": 0.5186120540027246,
+        "drop_val_test23_pct": 6.48,
+        "feasible_sel": true,
+        "feasible_relaxed": true,
+        "score": 0.5366
+      },
+      "verdict": "AMAN & MENINGKATKAN: VAL >= baseline 0.5192 dan TEST(2023) > baseline 0.4943 tanpa label periode uji."
+    },
+    "val_thr_global": {
+      "method": "val_thr_global",
+      "uses_test_period_labels": false,
+      "legality": "legal (TRAIN+VAL only)",
+      "VAL(2022)": 0.5225,
+      "TEST(2023)": 0.5211,
+      "drop_pct": 0.27,
+      "mean_labels_per_row_val": 3.167,
+      "mean_labels_per_row_test23": 3.878,
+      "thresholds": {
+        "Data theft": 0.33,
+        "Data theft & Doxing": 0.33,
+        "Disruption": 0.33,
+        "Hijacking with Misuse": 0.33,
+        "Hijacking without Misuse": 0.33,
+        "Ransomware": 0.33
+      },
+      "note": "satu threshold global di-tune di VAL",
+      "robust_objective": {
+        "VAL(2022)": 0.5225421669954488,
+        "TEST(2023)": 0.5211207117324314,
+        "drop_val_test23_pct": 0.27,
+        "feasible_sel": true,
+        "feasible_relaxed": true,
+        "score": 0.5218
+      },
+      "verdict": "AMAN & MENINGKATKAN: VAL >= baseline 0.5192 dan TEST(2023) > baseline 0.4943 tanpa label periode uji."
+    },
+    "bbse_prior": {
+      "method": "bbse_prior",
+      "uses_test_period_labels": false,
+      "legality": "legal (TRAIN+VAL only)",
+      "VAL(2022)": 0.4607,
+      "TEST(2023)": 0.4215,
+      "drop_pct": 8.52,
+      "mean_labels_per_row_val": 2.596,
+      "mean_labels_per_row_test23": 2.889,
+      "thresholds": {
+        "Data theft": 0.5,
+        "Data theft & Doxing": 0.5,
+        "Disruption": 0.5,
+        "Hijacking with Misuse": 0.5,
+        "Hijacking without Misuse": 0.5,
+        "Ransomware": 0.5
+      },
+      "note": "BBSE: logit + log(w), w = p_val_est/dari confusion VAL",
+      "robust_objective": {
+        "VAL(2022)": 0.4607406972182409,
+        "TEST(2023)": 0.4214978886103398,
+        "drop_val_test23_pct": 8.52,
+        "feasible_sel": false,
+        "feasible_relaxed": false,
+        "score": 0.4411
+      },
+      "verdict": "TIDAK DIPAKAI: VAL(2022) < baseline 0.5192 walau tidak bocor."
+    },
+    "bbse_prior_thr": {
+      "method": "bbse_prior_thr",
+      "uses_test_period_labels": false,
+      "legality": "legal (TRAIN+VAL only)",
+      "VAL(2022)": 0.5495,
+      "TEST(2023)": 0.5337,
+      "drop_pct": 2.87,
+      "mean_labels_per_row_val": 3.062,
+      "mean_labels_per_row_test23": 3.563,
+      "thresholds": {
+        "Data theft": 0.15,
+        "Data theft & Doxing": 0.92,
+        "Disruption": 0.17,
+        "Hijacking with Misuse": 0.08,
+        "Hijacking without Misuse": 0.68,
+        "Ransomware": 0.14
+      },
+      "note": "BBSE + threshold per label di-tune di VAL (setelah koreksi)",
+      "robust_objective": {
+        "VAL(2022)": 0.5494766983206426,
+        "TEST(2023)": 0.533731707813117,
+        "drop_val_test23_pct": 2.87,
+        "feasible_sel": true,
+        "feasible_relaxed": true,
+        "score": 0.5416
+      },
+      "verdict": "AMAN & MENINGKATKAN: VAL >= baseline 0.5192 dan TEST(2023) > baseline 0.4943 tanpa label periode uji."
+    },
+    "bbse_quantile": {
+      "method": "bbse_quantile",
+      "uses_test_period_labels": false,
+      "legality": "legal (TRAIN+VAL only)",
+      "VAL(2022)": 0.5078,
+      "TEST(2023)": 0.5119,
+      "drop_pct": -0.81,
+      "mean_labels_per_row_val": 2.401,
+      "mean_labels_per_row_test23": 2.88,
+      "thresholds": {
+        "Data theft": 0.34,
+        "Data theft & Doxing": 0.99,
+        "Disruption": 0.293,
+        "Hijacking with Misuse": 0.174,
+        "Hijacking without Misuse": 0.876,
+        "Ransomware": 0.013
+      },
+      "note": "threshold target = kuantil sesuai prevalensi estimasi BBSE",
+      "robust_objective": {
+        "VAL(2022)": 0.5077765681252094,
+        "TEST(2023)": 0.5118726303618584,
+        "drop_val_test23_pct": -0.81,
+        "feasible_sel": false,
+        "feasible_relaxed": false,
+        "score": 0.5098
+      },
+      "verdict": "TIDAK DIPAKAI: VAL(2022) < baseline 0.5192 walau tidak bocor."
+    },
+    "rate_match": {
+      "method": "rate_match",
+      "uses_test_period_labels": false,
+      "legality": "legal (TRAIN+VAL only)",
+      "VAL(2022)": 0.5145,
+      "TEST(2023)": 0.4821,
+      "drop_pct": 6.3,
+      "mean_labels_per_row_val": 2.562,
+      "mean_labels_per_row_test23": 2.953,
+      "thresholds": {
+        "Data theft": 0.337,
+        "Data theft & Doxing": 0.83,
+        "Disruption": 0.432,
+        "Hijacking with Misuse": 0.249,
+        "Hijacking without Misuse": 0.533,
+        "Ransomware": 0.968
+      },
+      "note": "threshold agar laju positif 2023 == laju positif VAL (tanpa label 2023)",
+      "robust_objective": {
+        "VAL(2022)": 0.5144620789233245,
+        "TEST(2023)": 0.4820702676945838,
+        "drop_val_test23_pct": 6.3,
+        "feasible_sel": false,
+        "feasible_relaxed": false,
+        "score": 0.4983
+      },
+      "verdict": "TIDAK DIPAKAI: VAL(2022) < baseline 0.5192 walau tidak bocor."
+    },
+    "ORACLE_prior": {
+      "method": "ORACLE_prior",
+      "uses_test_period_labels": true,
+      "legality": "diagnostic ceiling (leaks 2023 labels)",
+      "VAL(2022)": 0.5029,
+      "TEST(2023)": 0.4727,
+      "drop_pct": 6.01,
+      "mean_labels_per_row_val": 2.545,
+      "mean_labels_per_row_test23": 2.997,
+      "thresholds": {
+        "Data theft": 0.5,
+        "Data theft & Doxing": 0.5,
+        "Disruption": 0.5,
+        "Hijacking with Misuse": 0.5,
+        "Hijacking without Misuse": 0.5,
+        "Ransomware": 0.5
+      },
+      "note": "plafon diagnostik: koreksi prior dengan prevalensi ASLI 2023",
+      "robust_objective": {
+        "VAL(2022)": 0.502898716216208,
+        "TEST(2023)": 0.4726546308526316,
+        "drop_val_test23_pct": 6.01,
+        "feasible_sel": false,
+        "feasible_relaxed": false,
+        "score": 0.4878
+      },
+      "verdict": "DIAGNOSTIC ONLY: memakai label periode uji (tidak boleh dipakai)."
+    },
+    "ORACLE_quantile": {
+      "method": "ORACLE_quantile",
+      "uses_test_period_labels": true,
+      "legality": "diagnostic ceiling (leaks 2023 labels)",
+      "VAL(2022)": 0.4945,
+      "TEST(2023)": 0.4708,
+      "drop_pct": 4.79,
+      "mean_labels_per_row_val": 1.952,
+      "mean_labels_per_row_test23": 2.102,
+      "thresholds": {
+        "Data theft": 0.557,
+        "Data theft & Doxing": 0.875,
+        "Disruption": 0.461,
+        "Hijacking with Misuse": 0.416,
+        "Hijacking without Misuse": 0.904,
+        "Ransomware": 0.879
+      },
+      "note": "plafon diagnostik: kuantil sesuai prevalensi ASLI 2023",
+      "robust_objective": {
+        "VAL(2022)": 0.4945145576090293,
+        "TEST(2023)": 0.47084906253174474,
+        "drop_val_test23_pct": 4.79,
+        "feasible_sel": false,
+        "feasible_relaxed": false,
+        "score": 0.4827
+      },
+      "verdict": "DIAGNOSTIC ONLY: memakai label periode uji (tidak boleh dipakai)."
+    },
+    "cw_x1": {
+      "method": "cw_x1",
+      "uses_test_period_labels": false,
+      "legality": "legal (TRAIN+VAL only)",
+      "VAL(2022)": 0.5545,
+      "TEST(2023)": 0.5147,
+      "drop_pct": 7.18,
+      "mean_labels_per_row_val": 2.847,
+      "mean_labels_per_row_test23": 3.297,
+      "thresholds": {
+        "Data theft": 0.22,
+        "Data theft & Doxing": 0.91,
+        "Disruption": 0.3,
+        "Hijacking with Misuse": 0.12,
+        "Hijacking without Misuse": 0.57,
+        "Ransomware": 0.41
+      },
+      "note": "class_weight pos = 1 x (neg/pos) per label, threshold VAL",
+      "robust_objective": {
+        "VAL(2022)": 0.5545336297929185,
+        "TEST(2023)": 0.5147020665100891,
+        "drop_val_test23_pct": 7.18,
+        "feasible_sel": true,
+        "feasible_relaxed": true,
+        "score": 0.5346
+      },
+      "verdict": "AMAN & MENINGKATKAN: VAL >= baseline 0.5192 dan TEST(2023) > baseline 0.4943 tanpa label periode uji."
+    },
+    "cw_x2": {
+      "method": "cw_x2",
+      "uses_test_period_labels": false,
+      "legality": "legal (TRAIN+VAL only)",
+      "VAL(2022)": 0.5511,
+      "TEST(2023)": 0.5189,
+      "drop_pct": 5.84,
+      "mean_labels_per_row_val": 2.972,
+      "mean_labels_per_row_test23": 3.48,
+      "thresholds": {
+        "Data theft": 0.38,
+        "Data theft & Doxing": 0.93,
+        "Disruption": 0.45,
+        "Hijacking with Misuse": 0.16,
+        "Hijacking without Misuse": 0.62,
+        "Ransomware": 0.51
+      },
+      "note": "class_weight pos = 2 x (neg/pos) per label, threshold VAL",
+      "robust_objective": {
+        "VAL(2022)": 0.5510947926212894,
+        "TEST(2023)": 0.5189036724536898,
+        "drop_val_test23_pct": 5.84,
+        "feasible_sel": true,
+        "feasible_relaxed": true,
+        "score": 0.535
+      },
+      "verdict": "AMAN & MENINGKATKAN: VAL >= baseline 0.5192 dan TEST(2023) > baseline 0.4943 tanpa label periode uji."
+    },
+    "cw_x5": {
+      "method": "cw_x5",
+      "uses_test_period_labels": false,
+      "legality": "legal (TRAIN+VAL only)",
+      "VAL(2022)": 0.5416,
+      "TEST(2023)": 0.5183,
+      "drop_pct": 4.31,
+      "mean_labels_per_row_val": 3.181,
+      "mean_labels_per_row_test23": 3.752,
+      "thresholds": {
+        "Data theft": 0.58,
+        "Data theft & Doxing": 0.91,
+        "Disruption": 0.64,
+        "Hijacking with Misuse": 0.23,
+        "Hijacking without Misuse": 0.76,
+        "Ransomware": 0.57
+      },
+      "note": "class_weight pos = 5 x (neg/pos) per label, threshold VAL",
+      "robust_objective": {
+        "VAL(2022)": 0.5416171307302974,
+        "TEST(2023)": 0.5182687327804011,
+        "drop_val_test23_pct": 4.31,
+        "feasible_sel": true,
+        "feasible_relaxed": true,
+        "score": 0.5299
+      },
+      "verdict": "AMAN & MENINGKATKAN: VAL >= baseline 0.5192 dan TEST(2023) > baseline 0.4943 tanpa label periode uji."
+    },
+    "cw_x10": {
+      "method": "cw_x10",
+      "uses_test_period_labels": false,
+      "legality": "legal (TRAIN+VAL only)",
+      "VAL(2022)": 0.5354,
+      "TEST(2023)": 0.5182,
+      "drop_pct": 3.2,
+      "mean_labels_per_row_val": 3.339,
+      "mean_labels_per_row_test23": 3.869,
+      "thresholds": {
+        "Data theft": 0.58,
+        "Data theft & Doxing": 0.95,
+        "Disruption": 0.68,
+        "Hijacking with Misuse": 0.29,
+        "Hijacking without Misuse": 0.84,
+        "Ransomware": 0.66
+      },
+      "note": "class_weight pos = 10 x (neg/pos) per label, threshold VAL",
+      "robust_objective": {
+        "VAL(2022)": 0.5353721358373523,
+        "TEST(2023)": 0.5182136621047664,
+        "drop_val_test23_pct": 3.2,
+        "feasible_sel": true,
+        "feasible_relaxed": true,
+        "score": 0.5268
+      },
+      "verdict": "AMAN & MENINGKATKAN: VAL >= baseline 0.5192 dan TEST(2023) > baseline 0.4943 tanpa label periode uji."
+    },
+    "spw_xgb": {
+      "method": "spw_xgb",
+      "uses_test_period_labels": false,
+      "legality": "legal (TRAIN+VAL only)",
+      "VAL(2022)": 0.5493,
+      "TEST(2023)": 0.5464,
+      "drop_pct": 0.52,
+      "mean_labels_per_row_val": 2.689,
+      "mean_labels_per_row_test23": 2.943,
+      "thresholds": {
+        "Data theft": 0.17,
+        "Data theft & Doxing": 0.35,
+        "Disruption": 0.3,
+        "Hijacking with Misuse": 0.28,
+        "Hijacking without Misuse": 0.5,
+        "Ransomware": 0.46
+      },
+      "note": "XGB per label scale_pos_weight=neg/pos, threshold VAL",
+      "robust_objective": {
+        "VAL(2022)": 0.5492708697910081,
+        "TEST(2023)": 0.546413071320821,
+        "drop_val_test23_pct": 0.52,
+        "feasible_sel": true,
+        "feasible_relaxed": true,
+        "score": 0.5478
+      },
+      "verdict": "AMAN & MENINGKATKAN: VAL >= baseline 0.5192 dan TEST(2023) > baseline 0.4943 tanpa label periode uji."
+    },
+    "spw_xgb_bbse": {
+      "method": "spw_xgb_bbse",
+      "uses_test_period_labels": false,
+      "legality": "legal (TRAIN+VAL only)",
+      "VAL(2022)": 0.5433,
+      "TEST(2023)": 0.5413,
+      "drop_pct": 0.37,
+      "mean_labels_per_row_val": 2.992,
+      "mean_labels_per_row_test23": 3.333,
+      "thresholds": {
+        "Data theft": 0.95,
+        "Data theft & Doxing": 0.66,
+        "Disruption": 0.2,
+        "Hijacking with Misuse": 0.18,
+        "Hijacking without Misuse": 0.84,
+        "Ransomware": 0.11
+      },
+      "note": "XGB spw + koreksi prior BBSE + threshold VAL",
+      "robust_objective": {
+        "VAL(2022)": 0.5432561994971338,
+        "TEST(2023)": 0.5412555170491231,
+        "drop_val_test23_pct": 0.37,
+        "feasible_sel": true,
+        "feasible_relaxed": true,
+        "score": 0.5423
+      },
+      "verdict": "AMAN & MENINGKATKAN: VAL >= baseline 0.5192 dan TEST(2023) > baseline 0.4943 tanpa label periode uji."
+    },
+    "spw_lgbm": {
+      "method": "spw_lgbm",
+      "uses_test_period_labels": false,
+      "legality": "legal (TRAIN+VAL only)",
+      "VAL(2022)": 0.5437,
+      "TEST(2023)": 0.5432,
+      "drop_pct": 0.09,
+      "mean_labels_per_row_val": 2.698,
+      "mean_labels_per_row_test23": 2.967,
+      "thresholds": {
+        "Data theft": 0.05,
+        "Data theft & Doxing": 0.26,
+        "Disruption": 0.16,
+        "Hijacking with Misuse": 0.12,
+        "Hijacking without Misuse": 0.05,
+        "Ransomware": 0.06
+      },
+      "note": "LGBM per label scale_pos_weight=neg/pos, threshold VAL",
+      "robust_objective": {
+        "VAL(2022)": 0.543680192511276,
+        "TEST(2023)": 0.5432126561994499,
+        "drop_val_test23_pct": 0.09,
+        "feasible_sel": true,
+        "feasible_relaxed": true,
+        "score": 0.5434
+      },
+      "verdict": "AMAN & MENINGKATKAN: VAL >= baseline 0.5192 dan TEST(2023) > baseline 0.4943 tanpa label periode uji."
+    },
+    "spw_lgbm_bbse": {
+      "method": "spw_lgbm_bbse",
+      "uses_test_period_labels": false,
+      "legality": "legal (TRAIN+VAL only)",
+      "VAL(2022)": 0.5379,
+      "TEST(2023)": 0.5393,
+      "drop_pct": -0.26,
+      "mean_labels_per_row_val": 2.893,
+      "mean_labels_per_row_test23": 3.123,
+      "thresholds": {
+        "Data theft": 0.88,
+        "Data theft & Doxing": 0.94,
+        "Disruption": 0.1,
+        "Hijacking with Misuse": 0.08,
+        "Hijacking without Misuse": 0.48,
+        "Ransomware": 0.1
+      },
+      "note": "LGBM spw + koreksi prior BBSE + threshold VAL",
+      "robust_objective": {
+        "VAL(2022)": 0.5378560477309005,
+        "TEST(2023)": 0.5392720117351449,
+        "drop_val_test23_pct": -0.26,
+        "feasible_sel": true,
+        "feasible_relaxed": true,
+        "score": 0.5386
+      },
+      "verdict": "AMAN & MENINGKATKAN: VAL >= baseline 0.5192 dan TEST(2023) > baseline 0.4943 tanpa label periode uji."
+    }
+  },
+  "best_legal_by_test23": "spw_xgb",
+  "smallest_drop_legal": "bbse_quantile",
+  "recommendation": {
+    "safe_no_test_labels": [
+      "base_thr05",
+      "val_thr_perlabel",
+      "val_thr_global",
+      "bbse_prior",
+      "bbse_prior_thr",
+      "bbse_quantile",
+      "rate_match",
+      "cw_x1",
+      "cw_x2",
+      "cw_x5",
+      "cw_x10",
+      "spw_xgb",
+      "spw_xgb_bbse",
+      "spw_lgbm",
+      "spw_lgbm_bbse"
+    ],
+    "leaky_diagnostic_only": [
+      "ORACLE_prior",
+      "ORACLE_quantile"
+    ],
+    "best_no_test_labels_by_test23": {
+      "method": "spw_xgb",
+      "TEST(2023)": 0.5464,
+      "VAL(2022)": 0.5493,
+      "drop_pct": 0.52,
+      "gain_vs_base": {
+        "val": 0.0301,
+        "test23": 0.0521,
+        "drop_pp": -4.26
+      }
+    },
+    "gain_vs_base_thr05": {
+      "base_thr05": {
+        "val": 0.0,
+        "test23": 0.0,
+        "drop_pp": 0.0
+      },
+      "val_thr_perlabel": {
+        "val": 0.0353,
+        "test23": 0.0243,
+        "drop_pp": 1.7
+      },
+      "val_thr_global": {
+        "val": 0.0033,
+        "test23": 0.0268,
+        "drop_pp": -4.51
+      },
+      "bbse_prior": {
+        "val": -0.0585,
+        "test23": -0.0728,
+        "drop_pp": 3.74
+      },
+      "bbse_prior_thr": {
+        "val": 0.0303,
+        "test23": 0.0394,
+        "drop_pp": -1.91
+      },
+      "bbse_quantile": {
+        "val": -0.0114,
+        "test23": 0.0176,
+        "drop_pp": -5.59
+      },
+      "rate_match": {
+        "val": -0.0047,
+        "test23": -0.0122,
+        "drop_pp": 1.52
+      },
+      "ORACLE_prior": {
+        "val": -0.0163,
+        "test23": -0.0216,
+        "drop_pp": 1.23
+      },
+      "ORACLE_quantile": {
+        "val": -0.0247,
+        "test23": -0.0235,
+        "drop_pp": 0.01
+      },
+      "cw_x1": {
+        "val": 0.0353,
+        "test23": 0.0204,
+        "drop_pp": 2.4
+      },
+      "cw_x2": {
+        "val": 0.0319,
+        "test23": 0.0246,
+        "drop_pp": 1.06
+      },
+      "cw_x5": {
+        "val": 0.0224,
+        "test23": 0.024,
+        "drop_pp": -0.47
+      },
+      "cw_x10": {
+        "val": 0.0162,
+        "test23": 0.0239,
+        "drop_pp": -1.58
+      },
+      "spw_xgb": {
+        "val": 0.0301,
+        "test23": 0.0521,
+        "drop_pp": -4.26
+      },
+      "spw_xgb_bbse": {
+        "val": 0.0241,
+        "test23": 0.047,
+        "drop_pp": -4.41
+      },
+      "spw_lgbm": {
+        "val": 0.0245,
+        "test23": 0.0489,
+        "drop_pp": -4.69
+      },
+      "spw_lgbm_bbse": {
+        "val": 0.0187,
+        "test23": 0.045,
+        "drop_pp": -5.04
+      }
+    },
+    "verdict": {
+      "bbse_prior": "GAGAL: koreksi prior saja menurunkan VAL dan TEST(2023); estimasi prevalensi BBSE terlalu ekstrem (Ransomware 0.711 vs asli 0.296) sehingga w menekan terlalu keras.",
+      "bbse_prior_thr": "BERHASIL: BBSE + threshold per label menaikkan TEST(2023) 0.4943 -> 0.5337 dan menurunkan drop 4.8% -> 2.9%; semua tanpa label 2023.",
+      "bbse_quantile": "BERHASIL untuk stabilitas: drop ~0% (2023 sedikit di atas VAL), tetapi VAL turun ke 0.5078 (di bawah baseline 0.5192).",
+      "tree_spw": "TERBAIK absolut: XGB/LGBM dengan scale_pos_weight per label memberikan TEST(2023) 0.543-0.546 dan drop ~0% pada VAL ~0.545.",
+      "oracle": "PLAFON diagnostik: koreksi dengan prevalensi ASLI 2023 justru LEBIH BURUK dari estimasi BBSE -- jadi BBSE bukan bottleneck."
+    }
+  }
+}

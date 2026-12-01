@@ -1,0 +1,578 @@
+
+`
+LAPORAN KEMAJUAN
+PROGRAM RISET MAHASISWA
+
+
+
+
+BIDANG PRM
+RISET EKSAKTA
+
+
+
+
+EVALUASI TEMPORAL ROBUSTNESS DAN STRATEGI ADAPTASI MODEL KLASIFIKASI INSIDEN SIBER GLOBAL DENGAN DATA TERBATAS
+
+
+
+Disusun Oleh:
+
+Akbar Syaputra  (250109035 / 2025)
+Nafisa Raihana  (250109053 / 2025)
+Alya Rosalinda  (250309036 / 2025)
+
+
+
+
+
+
+PRODI SARJANA TERAPAN REKAYASA KEAMANAN SIBER
+JURUSAN KOMPUTER DAN BISNIS
+POLITEKNIK NEGERI CILACAP
+2026
+
+
+
+891533-683320
+DAFTAR ISI
+
+DAFTAR ISI
+DAFTAR TABEL
+DAFTAR LAMPIRAN
+BAB 1. PENDAHULUAN
+1.1 Latar Belakang dan Permasalahan
+1.2 Tujuan Penelitian
+BAB 2. TARGET LUARAN
+2.1 Luaran yang Ditargetkan dan Capaiannya
+2.2 Data dan Informasi Pendukung Kualitas Luaran
+BAB 3. METODE PENELITIAN
+3.1 Tahapan Penelitian yang Telah Dilaksanakan
+3.2 Teknik Pengumpulan Data
+3.3 Teknik Analisis Data
+BAB 4. HASIL YANG DICAPAI
+4.1 Data yang Telah Dihasilkan dan Persentase Capaian
+4.2 Pembahasan Hasil dan Kaitannya dengan Tujuan Penelitian
+BAB 5. POTENSI HASIL
+5.1 Manfaat Penelitian
+5.2 Target Publikasi Ilmiah
+5.3 Peluang Kekayaan Intelektual atau Policy Brief
+BAB 6. RENCANA TAHAPAN BERIKUTNYA
+6.1 Kegiatan yang Belum Terlaksana
+6.2 Strategi Pencapaian Target 100%
+DAFTAR PUSTAKA
+LAMPIRAN
+
+DAFTAR TABEL
+
+Tabel 2.1 Capaian Target Luaran
+Tabel 4.1 Rekapitulasi Data dan Persentase Capaian
+Tabel 4.2 Macro F1 Model dan Baseline serta Selisihnya terhadap All-ones
+Tabel 4.3 Persentase Data Kosong pada Fitur Kunci per Periode
+Tabel 6.1 Rencana Tahapan Berikutnya
+Tabel L1.1 Rekapitulasi Penggunaan Dana
+Tabel L1.2 Rincian Penggunaan Dana
+
+DAFTAR LAMPIRAN
+
+Lampiran 1. Penggunaan Dana
+Lampiran 2. Bukti-bukti Pendukung Kegiatan
+Lampiran 3. Format Catatan Harian (Logbook) PRM
+Lampiran 4. Format Catatan Keuangan
+Lampiran 5. Daftar Kolom Fitur Turunan Skenario T0
+
+BAB 1. PENDAHULUAN
+
+1.1 Latar Belakang dan Permasalahan
+Serangan siber telah menjadi ancaman global yang berdampak pada berbagai sektor, mulai dari pemerintahan, kesehatan, keuangan, hingga penyedia layanan publik, dengan bentuk serangan yang terus berkembang dari waktu ke waktu. Pada tahap awal pelaporan, informasi suatu insiden umumnya masih terbatas pada korban, sektor organisasi, lokasi, dan sumber laporan, sedangkan teknik serangan, pelaku, dan dampak akhir baru diketahui setelah investigasi berlangsung. Oleh karena itu, identifikasi jenis insiden perlu dilakukan berdasarkan informasi awal yang tersedia secara realistis. Penelitian ini menggunakan Global Dataset of Cyber Incidents versi 1.3 dari European Repository of Cyber Incidents (EuRepoC) (EuRepoC, 2025) yang memuat 3.414 insiden pada tahun 2000 sampai 2024. Jumlah insiden yang tercatat setiap tahun berkisar antara 71 hingga 166 kasus pada 2011–2021, kemudian meningkat menjadi 354 kasus pada 2022, 723 kasus pada 2023, dan 699 kasus pada 2024, disertai meningkatnya Ransomware serta Data Theft & Doxing pada tahun-tahun terakhir.
+Perubahan jenis dan pola insiden tersebut menjadi tantangan bagi penerapan Machine Learning, karena model yang dilatih menggunakan data masa lalu belum tentu mempertahankan kinerjanya pada insiden yang lebih baru. Perubahan distribusi data (dataset shift) dibedakan menjadi covariate shift (perubahan sebaran fitur, P(X)), prior shift (perubahan proporsi label, P(Y)), dan concept shift atau concept drift (perubahan hubungan antara fitur dan label, P(Y|X)) (Lu dkk., 2019). Penelitian ini mengukur dua yang pertama secara langsung, sedangkan perubahan hubungan fitur dan label hanya dapat disimpulkan secara tidak langsung dari kinerja model. Selain itu, satu insiden dapat memiliki lebih dari satu jenis serangan sehingga klasifikasi pada penelitian ini merupakan permasalahan multilabel. Penelitian terdahulu telah menunjukkan pengaruh perubahan data terhadap kinerja model keamanan siber, tetapi lebih banyak berfokus pada malware dan lalu lintas jaringan (Pendlebury dkk., 2019), sedangkan evaluasi ketahanan temporal pada klasifikasi multilabel di tingkat insiden masih terbatas. Penelitian yang memakai data EuRepoC sejauh ini mengerjakan klasifikasi biner social engineering dengan pembagian latih-uji acak (Maharrani dkk., 2026) dan atribusi pelaku (Hussain & Petrova, 2026). Informasi yang baru tersedia setelah investigasi berisiko menimbulkan kebocoran informasi (data leakage) (Kapoor & Narayanan, 2023), dan kekosongan data pada insiden terbaru dapat berasal dari investigasi yang belum selesai (right-censoring) sehingga sebagian pergeseran bersifat mekanis. Berdasarkan kesenjangan tersebut, penelitian ini mengevaluasi ketahanan temporal model Machine Learning dan menguji strategi adaptasinya menggunakan data terbaru yang terbatas pada klasifikasi jenis insiden siber global.
+
+1.2 Tujuan Penelitian
+Penelitian ini bertujuan untuk mengevaluasi kemampuan dan ketahanan model Machine Learning dalam mengklasifikasikan jenis insiden siber pada dataset EuRepoC v1.3. Secara khusus, tujuan penelitian ini adalah:
+Membangun model klasifikasi multilabel untuk enam jenis insiden siber pada dua skenario fitur, yaitu T0 (hanya fitur yang tersedia pada tahap awal pelaporan) dan T1 (fitur awal ditambah fitur yang meragukan, yang kadang baru diketahui setelah investigasi). Delapan algoritma Machine Learning dibandingkan dengan tiga baseline (aturan mayoritas, label berprevalensi tertinggi, dan prediksi semua-positif atau all-ones) menggunakan metrik Macro F1 sebagai metrik utama, Micro F1, dan Hamming Loss, dengan AUROC dan PR-AUC per label sebagai metrik pendamping, untuk mengetahui kemampuan model dalam melakukan klasifikasi.
+Mengukur perubahan sebaran fitur dan label (covariate shift dan prior shift) antara data latih sampai tahun 2021 dengan periode 2022, 2023, dan 2024 menggunakan Jensen-Shannon Divergence (JSD) dan Population Stability Index (PSI), serta classifier two-sample test (C2ST), dan mendeskripsikan perubahan pola kekosongan data.
+Menganalisis perubahan kinerja model ketika digunakan pada data yang lebih baru serta menguji keterkaitannya dengan perubahan distribusi data. Analisis juga dilakukan untuk mengetahui kestabilan fitur dan ketahanan masing-masing model terhadap perubahan waktu, dengan hipotesis (H1) bahwa Macro F1 menurun terhadap jarak temporal dari data pelatihan dengan kemiringan paling sedikit sebesar SESOI (smallest effect size of interest), dan hipotesis (H2) bahwa besar pergeseran distribusi berasosiasi positif dengan besar penurunan kinerja; rumusan formalnya disajikan pada 3.3.
+Menguji strategi adaptasi model menggunakan sebagian data terbaru melalui pelatihan ulang biasa dan pelatihan ulang dengan bobot lebih besar pada data terbaru. Pengujian dilakukan untuk mengetahui sejauh mana pembaruan model dapat memulihkan kinerja yang menurun akibat perubahan pola insiden, dengan hipotesis (H3) bahwa pelatihan ulang berbobot menghasilkan Macro F1 lebih tinggi dibandingkan pelatihan ulang biasa.
+
+BAB 2.TARGET LUARAN
+
+2.1 Luaran yang Ditargetkan dan Capaiannya
+Luaran wajib kegiatan terdiri atas laporan kemajuan, laporan akhir, draf artikel ilmiah, dan akun media sosial. Status setiap luaran pada saat laporan kemajuan ini disusun dan disajikan pada tabel di bawah ini.
+
+Tabel 2.1 Capaian Target Luaran
+No.
+Jenis Luaran
+Target
+Capaian saat ini
+Persentase (%)
+Bukti
+1
+Laporan kemajuan
+1 laporan
+Tersusun sampai Bab 6 beserta lampiran
+100
+Dokumen ini
+2
+Laporan akhir
+1 laporan
+Belum disusun; bahan dari Bab 1–6 tersedia
+0
+-
+3
+Draf artikel ilmiah
+1 draf
+Kerangka serta bagian pendahuluan, metode, dan hasil tahap 1–5 tersusun
+30
+Berkas draf artikel
+4
+Akun media sosial
+2 akun
+27 postingan telah diunggah
+35
+Tangkapan layar (Lampiran 2)
+
+2.2 Data dan Informasi Pendukung Kualitas Luaran
+Kualitas luaran ditopang oleh data sekunder terbuka yang dapat diperiksa dan direproduksi. Dasar kepercayaan terhadap data adalah (1) sumber resmi berversi, yaitu EuRepoC Global Dataset of Cyber Incidents v1.3 yang tersedia di Zenodo (EuRepoC, 2025), (2) dokumentasi dataset yang dijadikan acuan pemeriksaan, dan (3) audit mandiri terhadap berkas asli: jumlah baris dan kolom (3.414 × 85) sesuai dokumentasi, tidak ada baris maupun incident_id duplikat, dan kolom yang seluruhnya kosong ditemukan serta dikeluarkan. Dari 3.414 baris, 3.321 insiden dipakai setelah 93 baris dikeluarkan (92 tanpa tanggal terbaca dan 3 tanpa label, dengan 2 baris memenuhi keduanya), dengan 84 kolom fitur turunan pada skenario T1 (54 kolom pada T0) dan enam label. Unit percobaan yang telah dikerjakan adalah delapan model pada partisi seleksi dan 6 dari 16 evaluasi ketahanan temporal (Tabel 4.1). Seluruh langkah tercatat pada notebook dengan seed acak tetap (42) sehingga hasilnya dapat direproduksi.
+
+BAB 3.METODE PENELITIAN
+
+3.1 Tahapan Penelitian yang Telah Dilaksanakan
+Tahapan 1 sampai 5 telah diselesaikan sesuai rancangan proposal, termasuk pembangunan delapan model pada tahap 4, dan tahap 6 sedang berjalan. Pada tahap persiapan dan pemeriksaan data, dataset EuRepoC v1.3 (3.414 baris, 85 kolom) (EuRepoC, 2025) diperiksa terhadap dokumentasinya; tidak ditemukan baris maupun incident_id duplikat, kolom casualties kosong seluruhnya, dan dua pasang kolom berjudul ganda yang isinya identik dikeluarkan. Sebanyak 41 kolom dikeluarkan karena berisi informasi pasca-investigasi (skor dampak, atribusi, respons politik dan hukum) atau bersifat administratif, ditambah 4 kolom redundan, untuk mencegah kebocoran data (data leakage) (Kapoor & Narayanan, 2023). Kolom teks bebas (name, description) tidak dipakai pada model utama karena berpotensi menyebutkan jenis insiden secara langsung.
+Definisi operasional "tersedia pada tahap awal pelaporan". Sebuah kolom dianggap tersedia pada tahap awal pelaporan bila informasinya lazim diketahui pada saat insiden pertama kali dilaporkan atau diumumkan, tanpa menunggu investigasi forensik, atribusi pelaku, atau penilaian dampak. Berdasarkan definisi ini, kolom kandidat dikelompokkan menjadi tiga. Kelompok awal (early) berisi receiver_regions, receiver_category, receiver_subcategory, dan source_disclosure. Kelompok meragukan (potentially_delayed) berisi zero_days, cyber_conflict_issue, offline_conflict_issue, offline_conflict_intensity, initiator_category, dan mitre_initial_access, yang sering diketahui lebih awal tetapi kadang baru terselesaikan setelah investigasi. Kelompok pasca-investigasi (post_hoc, turunan, dan administratif) dikeluarkan seluruhnya. Pengelompokan empat kolom awal sesuai dengan daftar fitur skenario T0 pada notebook v2.
+Karena kelompok meragukan tidak sepenuhnya memenuhi definisi tersebut, penelitian memakai dua skenario sebagai skenario utama, bukan tambahan: T0 (hanya fitur awal; 4 kolom mentah) dan T1 (fitur awal ditambah fitur meragukan; 10 kolom mentah). Seluruh model dan evaluasi dilaporkan pada kedua skenario. Skenario T1 menghasilkan 84 kolom fitur turunan (68 kategorik dan 16 biner) setelah penanganan nilai ganda (multi-hot) dan penambahan penanda; kolom kategorik di-one-hot di dalam pipeline model, sehingga angka 84 bukan jumlah kolom mentah. Dari 85 kolom awal, 45 kolom dikeluarkan (41 pasca-investigasi atau administratif dan 4 redundan) dan 10 kolom mentah dipakai; sisanya 30 kolom adalah target, tanggal, teks bebas, dan identitas rincian 30 kolom tersebut. Skenario T0 menghasilkan 54 kolom fitur turunan (13 wilayah penerima, 13 kategori penerima, 27 subkategori penerima, dan 1 penanda keterbukaan sumber) pembagian 54 kolom T0 menurut kategorik dan biner, daftar lengkapnya disajikan pada Lampiran 5. Penanda presisi tanggal tidak dimasukkan ke T0 karena merupakan atribut pelaporan, bukan turunan dari empat kolom awal.
+Pada tahap prapemrosesan, token data hilang ("Not available", "Unknown", "Not attributed") dipetakan ke penanda eksplisit agar mekanisme hilangnya data tetap dapat dibedakan, kode negara "NA" (Namibia) dijaga agar tidak dianggap data hilang, nilai ganda pada sel multinilai dihapus dan diurutkan secara kanonik, dan empat fitur multinilai dikodekan multi-hot. Pembagian temporal menghasilkan partisi TRAIN (sampai 2021; 1.545 insiden), VALIDATION (2022; 354), TEST (2023; 723), dan FINAL TEST (2024; 699) tanpa tumpang tindih, setelah 93 baris dikeluarkan (92 tanpa tanggal terbaca dan 3 tanpa label, dengan 2 baris memenuhi keduanya). Pembagian mengikuti urutan waktu agar estimasi kinerja tidak memakai informasi dari masa depan (Cerqueira dkk., 2020); peran tiap partisi dijelaskan pada 3.3. Pada pembangunan model, delapan kandidat dibandingkan pada partisi seleksi dan diukur pada TEST 2023 serta FINAL TEST 2024 (eksploratif). Analisis perubahan distribusi telah menghitung JSD, PSI, dan C2ST antarperiode, sedangkan evaluasi ketahanan temporal sedang berjalan.
+
+3.2 Teknik Pengumpulan Data
+Penelitian memakai data sekunder terbuka, yaitu EuRepoC Global Dataset of Cyber Incidents v1.3 yang diunduh dari repositori resmi Zenodo (EuRepoC, 2025). Tidak ada pengumpulan data langsung dari manusia, hewan, atau bahan biologis. Pencatatan dilakukan lewat notebook eksperimen yang menyimpan seluruh langkah pengolahan, dengan seed acak tetap (42) dan versi pustaka tercatat agar hasil dapat direproduksi, serta catatan harian (logbook) yang divalidasi dosen pendamping. Penjaminan mutu data ditempuh dengan audit terhadap berkas asli: pencocokan jumlah baris dan kolom terhadap dokumentasi, pengecekan duplikasi, penelusuran kolom yang seluruhnya kosong, dan verifikasi jumlah insiden per tahun. Karena data tidak memuat informasi pribadi dan penelitian tidak berupaya mengidentifikasi ulang pihak yang terlibat, tidak ada persoalan etika yang melibatkan subjek penelitian. Ketentuan lisensi dan sitasi dataset dipenuhi sesuai halaman resmi repositori.
+3.3 Teknik Analisis Data
+Data diolah dengan Python di Google Colaboratory menggunakan pandas dan NumPy (pengolahan), scikit-learn, XGBoost, LightGBM, dan CatBoost (pemodelan), serta SciPy (statistik). Delapan model yang dibandingkan sesuai daftar pada notebook v2 adalah Logistic Regression (one-vs-rest), Random Forest, Extra Trees, HistGradientBoosting, XGBoost, LightGBM, CatBoost, dan Linear SVM (dikalibrasi). Linear SVM dan CatBoost ditambahkan untuk memperkaya keragaman keluarga model dan tidak berkaitan dengan syarat uji statistik. Pembobotan kelas diseragamkan: Logistic Regression, Random Forest, Extra Trees, LightGBM, dan Linear SVM memakai bobot kelas seimbang sejak awal, sedangkan HistGradientBoosting, XGBoost, dan CatBoost disesuaikan agar perlakuannya setara. Kinerja diukur dengan Macro F1 sebagai metrik utama, serta Micro F1, Weighted F1, presisi dan recall makro, Hamming Loss, AUROC, dan PR-AUC makro (label yang hanya memiliki satu kelas pada suatu partisi dikeluarkan dari rata-rata makro). Tiga baseline dipakai sebagai pembanding, yaitu aturan mayoritas, label berprevalensi tertinggi, dan prediksi semua-positif (all-ones). Baseline all-ones penting karena pada label berprevalensi tinggi prediksi semua-positif sudah memberi Macro F1 yang tidak kecil, sehingga selisih Macro F1 tiap model terhadap all-ones dilaporkan per periode. Pergeseran distribusi diukur per fitur mentah (termasuk kolom label incident_type) dengan Jensen–Shannon Divergence (JSD, basis 2) dan Population Stability Index (PSI, penghalusan ε = 10⁻⁴) pada pasangan TRAIN dengan VALIDATION, TEST, dan FINAL, serta pada pasangan berurutan VALIDATION–TEST dan TEST–FINAL. Ringkasan lintas fitur memuat rata-rata, median, maksimum, dan lima fitur teratas untuk tiap pasangan. Selain itu, classifier two-sample test (C2ST) menilai apakah dua periode dapat dibedakan oleh pengklasifikasi (AUC mendekati 0,5 berarti tidak terdeteksi) pada empat tampilan data: isi (values), isi tanpa penanda data hilang (sentinel MISSING_), mask keteramatan (pola kekosongan), dan gabungan isi dengan mask kriteria shift_detected pada C2ST. Seluruh ukuran ini hanya menangkap perubahan sebaran fitur dan label, yaitu P(X) dan P(Y), tidak perubahan hubungan fitur dan label, yaitu P(Y|X), sehingga hasilnya tidak disebut concept drift (Lu dkk., 2019; Rabanser dkk., 2019).
+Dalam penarikan kesimpulan, tingkat signifikansi yang dipakai adalah α = 0,05 dan tingkat kepercayaan 95%.
+Peran partisi dan protokol evaluasi bebas kebocoran. Partisi dibagi menurut fungsinya. Pertama, seleksi model: pada notebook v2 model terbaik dipilih berdasarkan Macro F1 pada VALIDATION 2022 saja (hasilnya Logistic Regression), tanpa memakai data 2023 maupun 2024. Penyetelan hiperparameter dan validasi temporal bersarang pada data sampai 2022 masih berstatus rencana dan belum diimplementasikan status penyetelan hiperparameter dan validasi temporal bersarang. Ambang keputusan per label disetel dengan perlakuan yang sama untuk delapan model partisi dan kriteria penyetelan ambang, serta apakah Macro F1 pada Tabel 4.2 memakai ambang hasil penyetelan atau ambang bawaan 0,5. Kedua, referensi penurunan: skor VALIDATION 2022 model terbaik (0,519) dipakai sebagai titik referensi penurunan pada H1. Karena model terbaik dipilih dari partisi yang sama, referensi ini cenderung optimistis sehingga penurunan yang dihitung darinya berpotensi terlalu besar dan dibaca sebagai batas atas; referensi dari validasi temporal bersarang akan dipakai setelah rencana tersebut diimplementasikan. Ketiga, pengukuran ketahanan (tahap 6): model diukur pada TEST 2023 dan pada evaluasi walk-forward (latih sampai tahun N, uji tahun N+1) dengan tahun uji sampai 2023. Aturan kelayakan lipatan pada kode: data latih paling sedikit 150 insiden, data uji paling sedikit 20 insiden KONFIRMASI SAYA: kedua ambang ini sesuai kode, dan setiap label yang dihitung F1-nya memiliki paling sedikit 10 positif pada data uji. Pada aturan utama, lipatan gugur bila ada label dengan kurang dari 10 positif, sehingga hanya dua lipatan yang lolos (tahun uji 2022 dan 2023). Pada varian sensitivitas, label dengan kurang dari 10 positif dikeluarkan dari rata-rata makro pada lipatan itu, sehingga 13 lipatan (tahun uji 2011 sampai 2023) terhitung. Kriteria ini ditetapkan setelah eksplorasi awal pada notebook sebelumnya, bukan sebelum analisis, sehingga kedua varian dilaporkan berdampingan. Keempat, uji akhir yang sah (tahap 9) baru dilaporkan setelah seluruh keputusan dibekukan.
+Keterbatasan data 2024. Bagian notebook v2 yang menyentuh data 2024 adalah: (a) kinerja baseline dan delapan model pada FINAL TEST 2024 (Macro F1, selisih terhadap all-ones, perbandingan T0 dan T1, pembobotan sebelum dan sesudah penyeragaman, serta AUROC dan PR-AUC), (b) pasangan pergeseran TEST–FINAL dan TRAIN–FINAL (JSD, PSI, dan C2ST), prevalensi label, dan kekosongan data 2024, (c) episode walk-forward dengan tahun uji 2024, dan (d) dekomposisi penurunan kinerja menjadi pengaruh komposisi dan mutu. Seluruh bagian itu berstatus eksploratif, sehingga data 2024 bukan data yang benar-benar belum pernah dilihat. Model terbaik dipilih dari VALIDATION 2022 saja dan tidak memakai 2024 tidak ada keputusan lain, misalnya ambang atau pembobotan, yang memakai 2024. Bila tersedia rilis EuRepoC berikutnya yang memuat insiden setelah 2024, rilis itu dipakai sebagai uji konfirmatori apakah rilis lanjutan akan dipakai, bila tidak hasil 2024 dilaporkan dengan status eksploratif.
+Hipotesis H1 (ketahanan temporal). Pada rancangan rolling-origin, model dibekukan pada tahun asal dan diuji pada tahun-tahun setelahnya, dengan jarak temporal h sebagai selisih tahun uji dan tahun asal. Unit inferensi adalah episode (satu pasangan tahun asal dan tahun uji; 33 episode untuk tahun uji sampai 2023). Penurunan dihitung terhadap referensi Macro F1 VALIDATION 2022, lalu kemiringan penurunan terhadap h (per tahun) diestimasi dengan interval kepercayaan 95% dari block bootstrap per tahun uji. H0: tidak ada penurunan (kemiringan ≤ 0). H1: kemiringan penurunan paling sedikit sebesar SESOI sebesar 0,02 per tahun. H1 dinyatakan didukung bila batas bawah interval kepercayaan berada di atas nol dan kemiringan sama dengan atau lebih besar daripada SESOI. Nilai SESOI dan kriteria ini ditetapkan pada notebook v2 setelah eksplorasi awal, bukan sebelum analisis dasar penetapan SESOI 0,02. Karena Macro F1 bergantung pada prevalensi label yang bergeser (Ransomware naik dari 1,6% menjadi 31,5%), penurunan diuraikan menjadi pengaruh perubahan komposisi label dan penurunan mutu murni.
+Hipotesis H2 (asosiasi pergeseran dan penurunan). Pada varian sensitivitas (13 lipatan walk-forward, 12 pasangan lipatan berurutan untuk tahun 2011 sampai 2023), H2 menyatakan bahwa besar pergeseran distribusi berasosiasi positif dengan besar penurunan Macro F1. Asosiasi diukur dengan korelasi peringkat Spearman (ρ). H2 dinyatakan didukung bila interval kepercayaan 95% bootstrap tidak memuat nol, p-value permutasi (10.000 permutasi) kurang dari 0,05, dan ρ > 0. Efek minimum yang dapat dideteksi (α = 0,05; daya 0,8) dilaporkan agar hasil yang tidak signifikan tidak ditafsirkan sebagai tidak adanya asosiasi.
+Hipotesis H3 (adaptasi). Misalkan Δ adalah Macro F1 pelatihan ulang berbobot data terbaru (bobot peluruhan kontinu) dikurangi Macro F1 pelatihan ulang biasa pada jumlah data baru yang sama. H0: Δ = 0. H1: Δ > 0. H3 dinyatakan didukung bila batas bawah interval kepercayaan 95% Δ berada di atas nol dan di atas margin perbedaan bermakna. Skema pada notebook memakai 644 baris tahun 2023 yang bertanggal-hari, sedangkan 79 baris yang hanya berpresisi tahun dikeluarkan. Irisan kronologis pertama sebesar 1%, 5%, 10%, dan 20% dari 644 baris (6, 32, 64, dan 129 baris) dipakai sebagai data adaptasi, dan pengujian dilakukan pada sisa data 2023. Pembanding adalah irisan acak dengan ukuran yang sama dan irisan data 2022. Hasil strategi adaptasi tidak dilaporkan pada laporan kemajuan ini karena tahap 7 belum dilaksanakan.
+Unit inferensi dan interval kepercayaan. Unit inferensi utama adalah insiden atau episode dalam periode uji, bukan model. Pada analisis adaptasi, interval kepercayaan 95% diperoleh dengan block bootstrap per bulan: insiden pada sisa 2023 diambil ulang per blok bulan untuk menjaga ketergantungan waktu dan kampanye serangan, kedua perlakuan dihitung ulang pada sampel yang sama, dan selisihnya diringkas dengan persentil 2,5 dan 97,5 dari 1.000 pengambilan ulang. Ukuran blok divariasikan satu, dua, dan tiga bulan (sekitar 12, 6, dan 4 blok) untuk memeriksa sensitivitas. Ukuran efek dilaporkan sebagai selisih Macro F1 berpasangan beserta intervalnya. Margin perbedaan bermakna belum memiliki acuan baku, sehingga sensitivitas diperiksa pada margin 0,01; 0,02; dan 0,03. Bila interval memuat nol pada semua ukuran blok, efek tidak dapat dibedakan dari pelatihan ulang biasa dan itu dilaporkan sebagai hasil yang sah. Model yang selisihnya berada dalam kebisingan pengambilan sampel tidak dinyatakan memiliki pemenang.
+Uji Wilcoxon sebagai analisis pelengkap. Uji Wilcoxon signed-rank dipakai hanya sebagai analisis pelengkap deskriptif. Desain terbaru membandingkan model terbaik (Logistic Regression, dipilih dari VALIDATION 2022) dengan tujuh model lain pada skor Macro F1 lipatan walk-forward yang sama, dengan koreksi Holm untuk tujuh perbandingan. Jumlah pasangan n sama dengan jumlah lipatan yang lolos. Pada aturan utama n = 2, sehingga p-value mentah terkecil yang mungkin adalah 2/2ⁿ = 0,5 dan ambang 0,05 tidak dapat dicapai. Pada varian sensitivitas n = 13 dan p-value terkecil yang mungkin adalah 0,000244. Karena lipatan berbagi data latih kumulatif, model dilatih dari data yang sama, dan model terbaik dipilih dari salah satu tahun uji, pasangan tidak independen sehingga p-value hanya bersifat deskriptif. Keterbatasan penggunaan p-value untuk membandingkan model dibahas pada literatur (Benavoli dkk., 2017). Pembobotan kelas telah diseragamkan pada delapan model sehingga selisih skor tidak dipengaruhi oleh perbedaan pembobotan. Uji nonparametrik dipilih karena asumsi normalitas selisih skor tidak dapat diverifikasi pada n kecil, dan uji berbasis peringkat tidak terpengaruh oleh nilai ekstrem.
+Alasan tidak menyertakan uji normalitas. Uji normalitas, misalnya Shapiro–Wilk, sengaja tidak dijalankan. Pada jumlah pasangan sekecil itu, uji normalitas hampir tidak memiliki daya untuk menolak normalitas, sehingga hasil "normalitas tidak ditolak" tidak membuktikan bahwa data berdistribusi normal. Pemilihan uji berdasarkan hasil uji normalitas pendahuluan juga dapat mengubah peluang kesalahan tipe I pada uji utama. Pemilihan uji karena itu ditetapkan lebih dahulu dari rancangan data dan jenis metrik.
+Kendala pada rancangan uji awal. Proposal merencanakan uji Wilcoxon berpasangan pada kinerja VALIDATION (2022), TEST (2023), dan FINAL TEST (2024). Untuk n pasangan, p-value dua sisi eksak terkecil adalah 2/2ⁿ, yaitu 0,25 untuk tiga periode dan 0,0625 untuk lima model, sehingga ambang 0,05 tidak dapat dicapai berapa pun besar efeknya. Rancangan itu juga memakai model dan periode sebagai unit replikasi (pseudo-replication) dan melibatkan data 2024 yang seharusnya dikunci. Karena itu rancangan tersebut diganti dengan unit insiden dalam blok waktu dan interval kepercayaan di atas. Dengan delapan model dan aturan kelayakan utama, p-value minimum tetap 0,5 karena hanya dua lipatan yang lolos. Jumlah model ditambah menjadi delapan hanya untuk keragaman keluarga model, bukan untuk memenuhi syarat uji.
+Strategi pemaksimalan hasil. Untuk memaksimalkan hasil pada data yang terbatas, tim menyiapkan (1) penyetelan ambang keputusan per label dengan perlakuan yang sama untuk delapan model, termasuk model pohon karena ambang bawaan 0,5 merugikan label langka, serta penyetelan hiperparameter pada partisi seleksi yang masih berstatus rencana, (2) pembobotan kelas yang diseragamkan pada delapan model, (3) pembobotan data terbaru dengan peluruhan kontinu sebagai strategi adaptasi, (4) pengulangan dengan 30 seed acak pada pembandingan pembagian acak dan temporal (Bouthillier dkk., 2021), (5) pelaporan skenario T0 dan T1 untuk memisahkan kontribusi fitur yang meragukan, dan (6) AUROC dan PR-AUC sebagai metrik pendamping. Hubungan antara besar pergeseran distribusi dan penurunan kinerja diuji pada H2 dengan hanya 12 pasangan lipatan, sehingga dayanya rendah dan hasilnya dibaca secara hati-hati.
+
+
+BAB 4.HASIL YANG DICAPAI
+
+4.1 Data yang Telah Dihasilkan dan Persentase Capaian
+Pada saat laporan kemajuan ini disusun, tahapan 1 sampai 5 telah selesai, tahap 6 sedang berjalan dengan capaian 37,5% (6 dari 16 evaluasi), dan tahap 7 sampai 9 belum dilaksanakan. Eksplorasi awal pada notebook telah menjangkau tahap 6 sampai 8, tetapi hasilnya belum dikunci dan diverifikasi sehingga tidak dilaporkan di sini, dan seluruh hasil yang melibatkan data 2024 diberi label eksploratif. Persentase capaian dihitung dari jumlah satuan yang telah terealisasi terhadap target setiap tahapan, dan rata-rata capaian adalah rata-rata aritmetika sembilan tahapan dengan bobot sama, sebagaimana disajikan pada tabel di bawah ini.
+
+Tabel 4.1 Rekapitulasi Data dan Persentase Capaian
+No.
+Tahapan/Jenis Data
+Target
+Realisasi
+Capaian (%)
+Keterangan
+1
+Persiapan dan pemeriksaan data
+3.414 insiden
+3.414 insiden
+100
+Dataset siap digunakan
+2
+Prapemrosesan data
+6 label target
+6 label target
+100
+Matriks fitur dan target terbentuk
+3
+Pembagian temporal
+4 partisi
+4 partisi
+100
+Tanpa tumpang tindih
+4
+Pembangunan dan perbandingan model
+8 model
+8 model
+100
+Delapan model selesai dibangun
+5
+Analisis perubahan distribusi
+3 periode
+3 periode
+100
+JSD, PSI, dan C2ST (TRAIN terhadap VALIDATION, TEST, FINAL)
+6
+Evaluasi ketahanan temporal
+16 evaluasi
+6 evaluasi
+37
+8 model x 2 skema (TEST 2023 dan walk-forward)
+7
+Pengujian strategi adaptasi
+2 strategi
+0
+0
+Belum dilaksanakan
+8
+Analisis stabilitas fitur dan evaluasi statistik
+8 model
+0
+0
+Belum dilaksanakan
+9
+Pengujian akhir dan penyimpulan
+3 hipotesis
+0
+0
+Menunggu tahap 7 dan 8
+
+Rata-rata capaian
+
+
+60 %
+
+
+Pada tahap pembangunan model dengan skenario T1, Macro F1 delapan model pada VALIDATION 2022, TEST 2023, dan FINAL TEST 2024 (eksploratif) disajikan pada Tabel 4.2 bersama tiga baseline dan selisih terhadap all-ones. Pada VALIDATION 2022, Logistic Regression memperoleh nilai tertinggi (0,519; interval kepercayaan 95% bootstrap 0,490–0,546), diikuti LightGBM (0,438), XGBoost (0,438), Random Forest (0,415), CatBoost (0,391), HistGradientBoosting (0,390), Extra Trees (0,338), dan Linear SVM (0,271) [ISI DARI NOTEBOOK: interval kepercayaan 95% bootstrap tujuh model lain, t05_ci95_semua_model.csv]. Baseline prevalensi tertinggi hanya mencapai 0,076 sampai 0,079 dan aturan mayoritas 0,000, sedangkan all-ones mencapai 0,409 (VALIDATION), 0,480 (TEST), dan 0,468 (FINAL). Terhadap all-ones, pada VALIDATION 2022 hanya Logistic Regression (+0,110), LightGBM (+0,029), XGBoost (+0,028), dan Random Forest (+0,005) yang melampauinya, sedangkan CatBoost (−0,018), HistGradientBoosting (−0,019), Extra Trees (−0,071), dan Linear SVM (−0,139) tidak. Pada TEST 2023 hanya Logistic Regression yang melampauinya (+0,014), dan pada FINAL 2024 (eksploratif) tidak ada model yang melampauinya (dari −0,045 untuk Logistic Regression sampai −0,225 untuk Linear SVM). Karena dipilih dari satu tahun berukuran kecil (354 insiden) dengan label langka yang sangat sedikit positif, perbandingan ini berisik: selisih model yang berdekatan (misalnya LightGBM dan XGBoost yang sama-sama 0,438) tidak dinyatakan memiliki pemenang. Pada skenario T0 (hanya fitur awal), Macro F1 Logistic Regression adalah 0,485 pada VALIDATION 2022, 0,432 pada TEST 2023, dan 0,405 pada FINAL 2024 (eksploratif), dibanding 0,519, 0,494, dan 0,423 pada skenario T1; pada TEST 2023 skenario T0 berada di bawah all-ones (0,480).
+Tabel 4.2 Macro F1 Model dan Baseline serta Selisihnya terhadap All-ones (Skenario T1)
+Model atau baseline
+Macro F1 VAL 2022
+Δ vs all-ones
+Macro F1 TEST 2023
+Δ vs all-ones
+Macro F1 FINAL 2024*
+Δ vs all-ones*
+Logistic Regression
+0,519
++0,110
+0,494
++0,014
+0,423
+−0,045
+Random Forest
+0,415
++0,005
+0,432
+−0,048
+0,397
+−0,071
+Extra Trees
+0,338
+−0,071
+0,363
+−0,117
+0,342
+−0,126
+HistGradientBoosting
+0,390
+−0,019
+0,422
+−0,058
+0,361
+−0,107
+XGBoost
+0,438
++0,028
+0,458
+−0,023
+0,402
+−0,066
+LightGBM
+0,438
++0,029
+0,469
+−0,011
+0,392
+−0,076
+CatBoost
+0,391
+−0,018
+0,425
+−0,056
+0,425
+−0,043
+Linear SVM
+0,271
+−0,139
+0,274
+−0,207
+0,243
+−0,225
+Baseline all-ones
+0,409
+–
+0,480
+–
+0,468
+–
+Baseline prevalensi tertinggi
+0,076
+–
+0,079
+–
+0,078
+–
+Baseline aturan mayoritas
+0,000
+–
+0,000
+–
+0,000
+–
+Catatan: Δ adalah Macro F1 model dikurangi Macro F1 all-ones pada periode yang sama; nilai positif berarti model melampaui tebakan semua-positif. FINAL 2024 berstatus eksploratif. Sumber: t01_baseline_gabungan_tiga.csv, t01_model_dikurangi_all_ones.csv, dan t03_performa_roster_8model.csv.
+4.2 Pembahasan Hasil dan Kaitannya dengan Tujuan Penelitian
+Tujuan 1 (model klasifikasi multilabel). Seluruh model melampaui baseline aturan mayoritas dan prevalensi tertinggi, tetapi tidak seluruhnya melampaui baseline all-ones (Tabel 4.2). Margin terhadap all-ones sempit. Pada VALIDATION 2022 empat dari delapan model melampauinya; pada TEST 2023 hanya Logistic Regression (+0,014) dan tujuh model lain tidak (Random Forest, Extra Trees, HistGradientBoosting, XGBoost, LightGBM, CatBoost, dan Linear SVM); pada FINAL 2024 (eksploratif) kedelapan model tidak melampauinya. Sinyal yang dapat dipelajari dari informasi tahap awal karena itu ada tetapi lemah, dan keunggulan atas tebakan semua-positif hanya terbukti pada VALIDATION 2022 untuk empat model serta pada TEST 2023 untuk Logistic Regression dengan margin tipis. Hasil yang berbeda dari dugaan awal adalah Logistic Regression mengungguli model berbasis pohon. Grinsztajn dkk. (2022) melaporkan keunggulan model pohon atas deep learning pada data tabular, bukan atas model linear, sehingga sitasi tersebut tidak menyiratkan bahwa model pohon seharusnya mengalahkan Logistic Regression. Dugaan kerja ada dua: (1) fitur multi-hot berdimensi tinggi yang jarang dan data latih yang kecil (1.545 insiden) lebih cocok bagi model linear, dan (2) ambang keputusan bawaan 0,5 serta pembobotan kelas merugikan model pohon pada label langka. Dugaan kedua telah diuji pada sisi pembobotan: setelah pembobotan diseragamkan, perubahan Macro F1 pada tiga model yang disesuaikan kecil, yaitu HistGradientBoosting +0,003, +0,005, dan −0,014; XGBoost +0,001, +0,011, dan +0,015; serta CatBoost +0,022, +0,004, dan +0,039 pada VALIDATION, TEST, dan FINAL (eksploratif), sehingga perbedaan pembobotan bukan penjelasan utama keunggulan Logistic Regression, sedangkan lima model lain sudah memakai bobot seimbang sejak awal. Pada sisi ambang, [ISI DARI NOTEBOOK: hasil penyetelan ambang, t04_ambang_per_label_semua_model.csv]. Sebagai pendukung dugaan ambang, AUROC makro model pohon tidak lebih rendah daripada Logistic Regression: pada TEST 2023 XGBoost 0,709 dan LightGBM 0,702 dibanding 0,662, dan pada VALIDATION 2022 LightGBM 0,749 dan Random Forest 0,746 dibanding 0,740. PR-AUC makro pada TEST 2023 juga lebih tinggi untuk XGBoost (0,494) dan LightGBM (0,492) daripada Logistic Regression (0,463). Keunggulan Logistic Regression pada Macro F1 karena itu tampaknya berkaitan dengan keputusan ambang, bukan kemampuan mengurutkan, tetapi hal ini belum terbukti [ISI DARI NOTEBOOK: AUROC dan PR-AUC per label, t05_auroc_prauc_per_label_semua_model.csv]. Sebagai pembanding yang bersifat sugestif, pembagian acak 80/20 dengan 30 seed menghasilkan Macro F1 rata-rata 0,582 (interval kepercayaan 95% 0,565–0,599) dan pembagian temporal VALIDATION 2022 0,519 (0,490–0,546), selisih +0,063. Pembagian acak mencampur semua tahun, termasuk 2023 dan 2024, pada data uji sehingga mengandung kebocoran waktu; selisih ini hanya menandai besarnya keuntungan pembagian acak dan bukan estimasi generalisasi temporal. Penelitian klasifikasi pada data yang sama sebelumnya memakai pembagian latih-uji acak berstrata (Maharrani dkk., 2026), sehingga belum menguji ketahanan terhadap perubahan waktu.
+Tujuan 2 (pergeseran distribusi). Label dan pola kekosongan data keduanya bergeser. Prevalensi Ransomware naik dari 1,6% (sampai 2021) menjadi 9,6% (2022), 29,6% (2023), dan 31,5% (2024, eksploratif), sedangkan Hijacking with Misuse naik dari 33,9% menjadi 48,6%, 72,2%, dan 74,4%. Tabel 4.3 menyajikan kekosongan data enam fitur kunci. Kolom cyber_conflict_issue kosong pada 33,1% insiden sampai 2021 dan 82,5% pada 2024, initiator_category 18,0% menjadi 58,9%, dan zero_days 0,8% menjadi 14,0%. Pola kekosongan tidak monoton: mitre_initial_access turun dari 94,5% (sampai 2021) menjadi 63,0% (2022) lalu naik lagi menjadi 78,6% (2023) dan 86,1% (2024), offline_conflict_issue turun dari 66,7% menjadi 49,4% pada 2022 lalu naik menjadi 79,3% dan 85,8%, dan zero_days melonjak hanya pada 2024. Tiga kolom pertama termasuk kelompok meragukan (lihat 3.1) yang informasinya sering baru terisi setelah investigasi, sehingga kenaikan kekosongan pada insiden terbaru diduga mencerminkan investigasi yang belum selesai (investigation lag atau right-censoring). Karena pola tidak monoton, dugaan ini tetap berstatus dugaan dan belum diuji; ia dapat diperiksa dengan membandingkan kekosongan menurut umur insiden pada saat data diambil dan dengan skenario T0 [KONFIRMASI SAYA: tanggal cut-off dokumentasi EuRepoC untuk v1.3 (bukan tanggal unduh)]. Rata-rata JSD lintas fitur mentah terhadap TRAIN adalah 0,024 (VALIDATION), 0,033 (TEST), dan 0,039 (FINAL, eksploratif), dan rata-rata PSI 0,145, 0,225, dan 0,262. Fitur teratas pada ketiga pasangan adalah incident_type (kolom label), kemudian initiator_category, offline_conflict_level, dan source_disclosure; maksimum JSD terhadap TRAIN 0,142 (VALIDATION), 0,392 (TEST), dan 0,477 (FINAL) [ISI DARI NOTEBOOK: JSD dengan interval kepercayaan dan batas permutasi, t07_shift_per_kolom_lengkap.csv]. C2ST membedakan TRAIN dari VALIDATION, TEST, dan FINAL dengan AUC pada tampilan isi sebesar 0,898; 0,952; dan 0,950, dan angka itu hampir tidak turun setelah penanda data hilang dibuang (0,883; 0,927; dan 0,931), sedangkan tampilan mask saja memberi 0,658; 0,734; dan 0,665. Pasangan VALIDATION–TEST juga terdeteksi (0,759 pada tampilan isi), sedangkan TEST–FINAL tidak terdeteksi pada keempat tampilan (0,594 sampai 0,671, simpangan baku sekitar 0,10). Karena AUC tetap tinggi tanpa penanda data hilang, pergeseran tidak dapat disimpulkan terutama berasal dari kekosongan data; kekosongan hanya satu kontributor. JSD, PSI, dan C2ST hanya mengukur P(X) dan P(Y), bukan perubahan P(Y|X), sehingga hasilnya tidak disebut concept drift (Lu dkk., 2019; Rabanser dkk., 2019).
+Tabel 4.3 Persentase Data Kosong pada Fitur Kunci per Periode
+Periode
+n
+cyber_conflict_issue
+offline_conflict_issue
+initiator_category
+mitre_initial_access
+zero_days
+source_disclosure
+TRAIN (≤2021)
+1.545
+33,1
+66,7
+18,0
+94,5
+0,8
+0,3
+VALIDATION (2022)
+354
+40,1
+49,4
+27,7
+63,0
+3,1
+2,0
+TEST (2023)
+723
+72,6
+79,3
+47,0
+78,6
+1,8
+1,7
+FINAL (2024)*
+699
+82,5
+85,8
+58,9
+86,1
+14,0
+5,6
+Catatan: persentase insiden dengan nilai kosong pada populasi model (3.321 insiden); periode FINAL 2024 (bertanda asterisk) berstatus eksploratif. [ISI DARI NOTEBOOK: interval kepercayaan 95% untuk tiap persentase]. Sumber: t10_missingness_populasi_model.csv dan t07_kurva_missingness_per_tahun.csv.
+Tujuan 3 dan 4 (ketahanan temporal dan strategi adaptasi). Kedua tujuan ini berada pada tahap 6 sampai 9, sehingga hasilnya dilaporkan pada laporan akhir. Evaluasi ketahanan temporal sedang berjalan (6 dari 16 evaluasi) dan pengujian strategi adaptasi belum dilaksanakan. Dari sisi rancangan, hanya dua lipatan walk-forward yang lolos aturan kelayakan utama dari 13 lipatan yang dapat dihitung pada varian sensitivitas, sehingga p-value Wilcoxon minimum adalah 0,5 pada aturan utama dan 0,000244 pada varian sensitivitas, dan inferensi bertumpu pada interval kepercayaan. Rumusan formal H1, H2, dan H3 serta kriteria penarikan kesimpulannya disajikan pada 3.3.
+Kendala dan penyesuaian.
+Uji statistik, rancangan awal (uji Wilcoxon pada tiga periode atau lima model) tidak dapat memberi kesimpulan karena p-value minimumnya 0,25 dan 0,0625, serta model dan periode bukan unit replikasi yang independen. Penyesuaian yang diambil adalah mengganti unit inferensi menjadi insiden dalam blok waktu dengan interval kepercayaan block bootstrap dan ukuran efek, sedangkan uji Wilcoxon pada lipatan walk-forward dengan koreksi Holm hanya dilaporkan sebagai analisis deskriptif (lihat 3.3). Pada aturan utama hanya dua lipatan yang lolos sehingga p-value minimum 0,5, sedangkan varian sensitivitas dengan 13 lipatan tetap deskriptif karena lipatan tidak independen.
+Pengodean fitur, reduksi fitur multinilai ke "nilai pertama" ternyata tidak sesuai data (23,6% sampai 85,1% baris bernilai ganda), sehingga diganti pengodean multi-hot.
+Kualitas data, 92 baris tanpa tanggal dikeluarkan dari analisis temporal dan 628 baris yang hanya berpresisi tahun ditangani dengan penanda khusus.
+Beban komputasi, penambahan dua model dan rencana penyetelan hiperparameter menambah waktu eksekusi. Tim membatasi ruang pencarian, menyimpan hasil antara per model, dan memakai sewa Google Colaboratory Pro untuk tahap 6 sampai 9.
+Premis informasi awal, kolom yang diperlakukan sebagai fitur meragukan (misalnya initiator_category, cyber_conflict_issue, dan zero_days) sering baru terisi setelah investigasi sehingga tidak sepenuhnya memenuhi definisi informasi awal. Penyesuaian yang diambil adalah melaporkan skenario T0 (hanya fitur awal) dan T1 (ditambah fitur meragukan) berdampingan sebagai skenario utama, serta membaca kenaikan kekosongan data sebagai kemungkinan keterlambatan investigasi (lihat 3.1 dan 4.2).
+Status data 2024, evaluasi eksplorasi pada notebook telah menyentuh data 2024 sehingga data tersebut tidak murni belum pernah dilihat. Penyesuaian yang diambil adalah membatasi tahap 6 sampai 8 pada data sampai 2023, memberi status eksploratif pada seluruh hasil 2024 yang sudah ada, dan memakai rilis data berikutnya sebagai uji konfirmatori bila tersedia; daftar bagian notebook yang menyentuh 2024 disajikan pada 3.3.
+Bias seleksi baris yang dikeluarkan, sebanyak 93 baris (92 tanpa tanggal terbaca dan 3 tanpa label) tidak dipakai, dan komposisi labelnya dapat berbeda dari baris yang dipakai (terutama pada Disruption dan Hijacking with Misuse) sehingga berpotensi menimbulkan bias seleksi [ISI DARI NOTEBOOK: persentase Disruption dan Hijacking with Misuse pada baris yang dikeluarkan dibandingkan baris yang dipakai, t10_komposisi_label_dibuang_vs_dipakai.csv]. Pada 2024 dampaknya kecil: prevalensi Ransomware 31,4% sebelum dan 31,5% sesudah pembuangan, dan Hijacking with Misuse 74,3% dan 74,4%. Penyesuaian yang diambil adalah melaporkan komposisi tersebut dan memakai populasi model sebagai dasar seluruh angka.
+Keterbatasan penelitian. (a) Margin terhadap baseline all-ones sempit (paling besar +0,110 pada VALIDATION 2022 dan +0,014 pada TEST 2023), sehingga keunggulan model dibaca bersama selisih terhadap all-ones dan interval kepercayaan. (b) Seluruh hasil berasal dari satu dataset dan dipilih dari satu tahun validasi yang kecil (354 insiden), sehingga generalisasi ke repositori lain belum diuji. (c) Kalibrasi probabilitas belum dievaluasi; bila Brier skill score dipakai, kalibrasi yang lemah dapat menurunkan skor tanpa tampak pada Macro F1. (d) Inferensi rapuh karena lipatan walk-forward berbagi data latih kumulatif sehingga tidak independen, dan hanya dua lipatan yang lolos aturan utama, sehingga p-value hanya bersifat deskriptif.
+
+
+BAB 5.POTENSI HASIL
+
+5.1 Manfaat Penelitian
+Secara teoretis, penelitian ini menyumbang bukti empiris tentang ketahanan temporal klasifikasi multilabel pada data insiden siber, serta metodologi evaluasi temporal yang terukur dan terkontrol kebocoran datanya, bidang yang selama ini lebih banyak digarap pada malware dan deteksi intrusi (Pendlebury dkk., 2019). Protokol evaluasi yang tetap valid walaupun jumlah periode sedikit, yaitu walk-forward, interval kepercayaan block bootstrap, dan ukuran efek, juga dapat dipakai penelitian lain pada data insiden dengan periode terbatas. Secara praktis, hasil tahap yang telah selesai sudah memberi dua bahan yang dapat dipakai: daftar kolom yang berpotensi membocorkan informasi bila dipakai untuk klasifikasi dini, dan bukti bahwa persentase kolom kosong pada insiden terbaru meningkat, yang diduga mencerminkan investigasi yang belum selesai sehingga memengaruhi kinerja model. Temuan ini berguna bagi analis dan pengelola repositori insiden dalam merancang pemodelan dan pencatatan.
+
+5.2 Target Publikasi Ilmiah
+Draf artikel ilmiah sedang disusun mengikuti template artikel ilmiah JINITA. Bagian yang telah tersusun adalah judul, abstrak, pendahuluan, metode, serta hasil dan pembahasan tahap 1 sampai 5, yaitu audit dan pengendalian kebocoran data, pergeseran label dan pencatatan data, perbandingan model pada data validasi, dan perbandingan pembagian acak dengan pembagian temporal. Bagian yang masih menunggu kelengkapan data adalah hasil ketahanan temporal dan strategi adaptasi (tahap 6 sampai 8), uji akhir (tahap 9), pembahasan, dan kesimpulan akhir. Seluruh rujukan akan diverifikasi sebelum draf diserahkan.
+5.3 Peluang Kekayaan Intelektual atau Policy Brief
+Peluang HKI yang dinilai paling realistis adalah hak cipta atas program komputer berupa notebook dan pipeline pemrosesan serta evaluasi temporal, yang sudah terdokumentasi dan dapat direproduksi. Hak cipta tidak diajukan untuk dataset, karena dataset sumber milik EuRepoC. Policy brief tidak diajukan karena bidang penelitian ini eksakta.
+BAB 6.RENCANA TAHAPAN BERIKUTNYA
+
+6.1 Kegiatan yang Belum Terlaksana
+Sampai laporan kemajuan ini disusun, tahapan 1 sampai 5 telah selesai, tahap 6 sedang berjalan dengan capaian 37,5% (6 dari 16 evaluasi), dan tahap 7 sampai 9 belum dilaksanakan, dengan rata-rata capaian 59,7%. Tahapan yang tersisa menggunakan data dan keluaran dari tahapan 1 sampai 5, yaitu matriks fitur, partisi temporal, dan model dasar. Persiapan data tidak perlu diulang. Jumlah model telah diperluas dari enam menjadi delapan dengan menambahkan Linear SVM dan CatBoost untuk memperkaya keragaman keluarga model. Hasil eksplorasi tahap 6 sampai 8 pada notebook perlu diverifikasi dan dikunci sebelum dilaporkan, dan hal ini menjadi kegiatan pertama pada Tabel 6.1. Rencana penyelesaian tiap tahapan disajikan pada Tabel 6.1.
+Tabel 6.1 Rencana Tahapan Berikutnya
+No.
+Kegiatan
+Capaian saat ini
+Rencana penyelesaian
+Waktu
+Penanggung jawab
+1
+Verifikasi dan penguncian hasil eksplorasi
+Delapan model telah dibangun; hasil tahap 6–8 pada notebook masih eksploratif
+Memverifikasi keluaran notebook terhadap tabel sumber, mengunci protokol (seleksi model, aturan kelayakan lipatan, SESOI, dan ukuran blok), lalu menetapkan hasil yang dilaporkan
+Minggu 1
+Akbar Syaputra
+2
+Evaluasi ketahanan temporal
+6 dari 16 evaluasi (37,5%)
+Menyelesaikan 10 evaluasi tersisa pada skenario T0 dan T1 (termasuk dua model baru), lalu menambahkan walk-forward sampai tahun uji 2023, interval kepercayaan block bootstrap, serta AUROC dan PR-AUC per label
+Minggu 1–2
+Akbar Syaputra
+3
+Pengujian strategi adaptasi
+0% (belum dilaksanakan)
+Membandingkan pelatihan ulang biasa dengan pelatihan ulang berbobot data terbaru pada irisan kronologis 1, 5, 10, dan 20% dari 644 baris 2023 yang bertanggal-hari, dengan pembanding irisan acak dan irisan 2022, lalu mengukur pemulihan Macro F1
+Minggu 3
+Akbar Syaputra
+4
+Analisis stabilitas fitur dan evaluasi statistik
+0% (belum dilaksanakan)
+Membandingkan importance fitur antarperiode untuk setiap model, lalu menjalankan evaluasi statistik yang sudah disesuaikan (lihat 3.3 dan 6.2)
+Minggu 4
+Akbar Syaputra
+5
+Pengujian akhir dan penyimpulan
+0% (menunggu tahap 7 dan 8)
+Menjalankan uji akhir pada data 2024 satu kali setelah model, ambang, dan strategi dibekukan; berstatus konfirmatori hanya jika 2024 belum dipakai untuk keputusan, jika tidak dilaporkan eksploratif (lihat 3.3)
+Minggu 5
+Akbar Syaputra
+6
+Laporan akhir
+0%
+Menyusun laporan akhir dari Bab 1 sampai 6 yang telah diperbarui dengan hasil tahap 6 sampai 9
+Minggu 4–5
+Nafisa Raihana
+7
+Draf artikel ilmiah
+Kerangka dan bagian metode serta hasil tahap 1–5 sudah tersusun
+Melengkapi bagian hasil tahap 6–9, pembahasan, dan kesimpulan, lalu memverifikasi daftar pustaka
+Minggu 4–5
+Alya Rosalinda
+8
+Akun media sosial
+27 postingan
+Mengunggah tiga seri konten (dataset, audit data, prapemrosesan), lalu seri hasil model dan pergeseran data
+Minggu 2–5
+Alya Rosalinda
+
+6.2 Strategi Pencapaian Target 100%
+Penyesuaian jadwal. Tahapan disusun berurutan karena tahap 7 membutuhkan hasil tahap 6, dan tahap 9 membutuhkan tahap 7 dan 8. Tahap 6 mendapat waktu paling banyak (dua minggu) karena hasilnya menjadi dasar semua tahap berikutnya, termasuk verifikasi hasil eksplorasi pada minggu pertama. Penulisan laporan akhir dan draf artikel berjalan paralel dengan eksperimen pada minggu 4 dan 5. Seluruh kegiatan pada Tabel 6.1 ditempatkan pada minggu 1 sampai 5, dan minggu 6 dicadangkan untuk perbaikan dan pemeriksaan angka.
+Pembagian tugas. Akbar Syaputra bertanggung jawab atas penambahan model dan tahap 6 sampai 9, Nafisa Raihana atas penyusunan laporan akhir, serta Alya Rosalinda atas draf artikel ilmiah dan akun media sosial, sesuai Tabel 6.1.
+Antisipasi kendala. Kendala pertama, rancangan uji statistik awal (Wilcoxon pada tiga periode atau lima model) tidak dapat memberi kesimpulan, diatasi dengan mengganti unit inferensi menjadi insiden dalam blok waktu, memakai interval kepercayaan block bootstrap dan ukuran efek, serta melaporkan Wilcoxon pada lipatan walk-forward dengan koreksi Holm hanya secara deskriptif. Kendala kedua, data 2024 sudah terlihat pada tahap eksplorasi, diatasi dengan membatasi tahap 6 sampai 8 pada data sampai 2023, memberi status eksploratif pada hasil 2024 yang sudah ada, dan memakai rilis data berikutnya sebagai uji konfirmatori bila tersedia. Kendala ketiga, sebagian fitur tidak sepenuhnya tersedia pada tahap awal dan kekosongan data meningkat pada insiden terbaru, diatasi dengan skenario T0 dan T1 serta pemeriksaan keterlambatan investigasi, sehingga penurunan kinerja tidak langsung ditafsirkan sebagai perubahan pola serangan. Kendala keempat, pemilihan model dari satu tahun kecil (354 insiden) berisik dan bercampur dengan pengukuran ketahanan, diatasi dengan memisahkan partisi seleksi dari partisi pengukuran dan tidak menyatakan pemenang bagi model yang selisihnya berdekatan. Kendala kelima, beban komputasi bertambah akibat delapan model dan rencana penyetelan hiperparameter, diatasi dengan membatasi ruang pencarian dan menyimpan hasil antara per model.
+Penyelesaian luaran wajib. Laporan akhir disusun dari laporan kemajuan ini dengan Bab 4 diperbarui oleh hasil tahap 6 sampai 9. Draf artikel ilmiah dilengkapi pada bagian hasil, pembahasan, dan kesimpulan setelah data tahap 6 sampai 9 tersedia, dan seluruh rujukan diverifikasi sebelum diserahkan. Akun media sosial diisi konten berurutan sesuai tahapan penelitian; seri dataset, audit data, dan prapemrosesan telah dipersiapkan, sedangkan seri hasil model dan pergeseran data mengikuti penyelesaian tahap 6 sampai 9, dan angka uji akhir 2024 baru dipublikasikan setelah tahap 9 selesai.
+Rencana penggunaan sisa dana. Dana yang tersisa dari pagu Rp2.500.000 dipakai untuk kebutuhan yang mendukung tahapan yang belum terlaksana, yaitu kuota internet tim serta pencetakan laporan akhir dan materai. Sewa Google Colaboratory Pro yang telah dibayar (Rp400.000) melebihi plafon kategori sewa dan jasa (Rp375.000), sehingga tidak ditambah lagi dan penempatan atau penyesuaian anggarannya dikonfirmasi lebih dahulu. Seluruh pengeluaran dicatat beserta buktinya pada catatan keuangan, dan persentase tiap jenis pengeluaran dijaga di bawah batas maksimum pada proposal.
+
+
+DAFTAR PUSTAKA
+Benavoli, A., Corani, G., Demšar, J. & Zaffalon, M. (2017) 'Time for a change: a tutorial for comparing multiple classifiers through Bayesian analysis', Journal of Machine Learning Research, 18(77), pp. 1–36.
+Bouthillier, X. dkk. (2021) 'Accounting for variance in machine learning benchmarks', Proceedings of Machine Learning and Systems, 3.
+Cerqueira, V., Torgo, L. & Mozetič, I. (2020) 'Evaluating time series forecasting models: an empirical study on performance estimation methods', Machine Learning, 109(11), pp. 1997–2028.
+EuRepoC (2025) Global dataset of cyber incidents, version 1.3. Zenodo. Available at: https://zenodo.org/records/14965395 (Accessed: 28 November 2026).
+Grinsztajn, L., Oyallon, E. & Varoquaux, G. (2022) 'Why do tree-based models still outperform deep learning on typical tabular data?', Advances in Neural Information Processing Systems, 35, pp. 507–520.
+Hussain, S. & Petrova, K. (2026) 'Threat actor attribution applying a tactics-techniques-procedures approach: an empirical investigation', Future Internet, 18(8), article 433.
+Kapoor, S. & Narayanan, A. (2023) 'Leakage and the reproducibility crisis in machine-learning-based science', Patterns, 4(9), article 100804.
+Lu, J., Liu, A., Dong, F., Gu, F., Gama, J. & Zhang, G. (2019) 'Learning under concept drift: a review', IEEE Transactions on Knowledge and Data Engineering, 31(12), pp. 2346–2363.
+Maharrani, R.H., Sari, L. & Somantri, O. (2026) 'Comparative performance of class imbalance treatments in random forest for social engineering classification', International Journal of Safety and Security Engineering, 16(2), pp. 393–402.
+Pendlebury, F., Pierazzi, F., Jordaney, R., Kinder, J. & Cavallaro, L. (2019) 'TESSERACT: eliminating experimental bias in malware classification across space and time', in Proceedings of the 28th USENIX Security Symposium. Santa Clara: USENIX Association, pp. 729–746.
+Rabanser, S., Günnemann, S. & Lipton, Z. (2019) 'Failing loudly: an empirical study of methods for detecting dataset shift', Advances in Neural Information Processing Systems, 32.
+
+
+LAMPIRAN
+
+Lampiran 1. Penggunaan Dana
+
+Tabel L1.1 Rekapitulasi Penggunaan Dana
+No.
+Jenis Pengeluaran
+Pagu (Rp)
+Terpakai (Rp)
+Persentase (%)
+Sisa (Rp)
+1
+Bahan habis pakai (maks. 60%)
+1.500.000
+[KONFIRMASI SAYA]
+
+
+2
+Sewa dan jasa (maks. 15%)
+375.000
+400.000
+16,0
+(25.000)
+3
+Transportasi lokal (maks. 30%)
+750.000
+[KONFIRMASI SAYA]
+
+
+4
+Lain-lain (maks. 15%)
+375.000
+[KONFIRMASI SAYA]
+
+
+
+Jumlah
+2.500.000
+[KONFIRMASI SAYA]
+
+
+
+Tabel L1.2 Rincian Penggunaan Dana
+No.
+Tanggal
+Uraian/Item
+Volume
+Harga satuan (Rp)
+Jumlah (Rp)
+Bukti
+1
+
+Sewa Google Colaboratory Pro untuk pengolahan dataset dan eksperimen penelitian
+2
+200.000
+400.000
+Terlampir
+2
+
+Tinta printer untuk pencetakan laporan dan bukti kegiatan
+1
+[KONFIRMASI SAYA]
+[KONFIRMASI SAYA]
+Terlampir
+3
+19 Oktober 2026
+Kuota internet tim
+1
+56.000
+56.000
+Terlampir
+4
+
+Materai 10.000
+
+
+
+
+
+
+
+
+
+
+
+
+
+Total
+
+
+[KONFIRMASI SAYA]
+
+
+Catatan: (1) Rp400.000 untuk sewa Google Colaboratory Pro berada pada kategori sewa dan jasa yang plafonnya 15% (Rp375.000), sehingga melebihi plafon sebesar Rp25.000 (16,0% dari total dana) [KONFIRMASI SAYA: penempatan atau penyesuaian yang sah sesuai ketentuan program]. (2) Tinta printer dipakai untuk mencetak laporan dan bukti kegiatan, bukan untuk pengumpulan data karena penelitian memakai data sekunder [KONFIRMASI SAYA: sesuaikan dengan fungsi pencetakan sebenarnya]; harga satuan dan jumlah menunggu bukti pembelian. (3) Subtotal yang sudah terkonfirmasi adalah Rp456.000 (sewa Rp400.000 dan kuota internet Rp56.000); total dan persentase kategori lain dihitung setelah harga tinta dan materai terisi.
+Lampiran 2. Bukti-bukti Pendukung Kegiatan
+
+Salinan catatan harian (logbook) kegiatan yang telah divalidasi dosen pendamping
+Dokumentasi foto kegiatan beserta keterangan waktu dan tempat pelaksanaan
+Tangkapan layar akun media sosial beserta tautan profil dan unggahan yang telah dibuat
+Dokumen pendukung lainnya yang relevan
+
+
+Lampiran 3. Format Catatan Harian (Logbook) PRM
+
+Lampiran 4. Format Catatan Keuangan
+Lampiran 5. Daftar Kolom Fitur Turunan Skenario T0
+Skenario T0 memuat 54 kolom fitur turunan dari empat kolom mentah awal. (1) receiver_regions (13): region_ASIA, region_NATO, region_EUROPE, region_NORTHAM, region_MEA, region_SCO, region_EU, region_MENA, region_SCS, region_NEA, region_SASIA, region_EASTEU, dan region_untagged. (2) receiver_category (13): Corporate Targets, Critical infrastructure, Education, End user(s) / specially protected groups, International / supranational organization, MISSING_UNKNOWN, Media, Other, Science, Social groups, State institutions / political system, INFREQUENT, dan penanda partial_missing. (3) receiver_subcategory (27): Advocacy / activists, Chemicals, Civil service / administration, Defence industry, Election infrastructure / related systems, Energy, Ethnic, Finance, Government / ministries, Health, Intelligence agencies, Judiciary, Legislative, MISSING_NOT_REPORTED, Military, Other (e.g., embassies), Other social groups, Police, Political opposition / dissidents / expats, Political parties, Religious, Research, Telecommunications, Terrorist, Transportation, INFREQUENT, dan penanda partial_missing. (4) source_disclosure (1): source_disclosure_p. Sumber: t02_T0_daftar_kolom_turunan.csv.
+
+
