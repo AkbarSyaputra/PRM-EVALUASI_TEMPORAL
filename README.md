@@ -1,4 +1,4 @@
-# Klasifikasi Multi-Label Insiden Siber di Bawah Pergeseran Distribusi Temporal
+# EVALUASI TEMPORAL ROBUSTNESS DAN STRATEGI ADAPTASI MODEL KLASIFIKASI INSIDEN SIBER GLOBAL DENGAN DATA TERBATAS
 
 Studi berbasis reproduktifitas pada **EuRepoC Global Dataset 1.3** (3.414 insiden siber,
 2011–2024). Tugasnya mengklasifikasi `incident_type` secara multi-label (6 label) dari
