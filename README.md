@@ -37,7 +37,7 @@ Temuan pokok:
 │  ├─ requirements.txt                         versi terkunci (xgboost 3.2.0, lightgbm 4.7.0)
 │  ├─ _rerun_executed.py / _rerun_appendix.py  skrip eksekusi (nbclient, sel demi sel)
 │  ├─ dataset/eurepoc_global_dataset_1_3.csv   satu-satunya input
-│  ├─ out/                                     hasil run 2026-12-13: tables/ (37 CSV),
+│  ├─ out/                                     hasil run 2026-12-13: tables/ (38 CSV),
 │  │                                            figures/, run_last.log
 │  └─ archive/                                 SEMUA yang basi: notebook v1/v2/6model,
 │                                             log lama, artefak opt_*, hasil_untuk_laporan_v2
