@@ -10,7 +10,7 @@ dari waktu ke waktu benar-benar degradasi model, atau sekadar perubahan bentuk d
 
 **Sumber otoritas semua angka di README ini: output sel di
 `notebook/EuRepoC_Temporal_Robustness_Research_8model_v3_executed.ipynb`**
-(134 sel / 64 sel kode, eksekusi penuh 2026-12-13, 0 error, seed 42).
+(135 sel / 65 sel kode, eksekusi penuh 2026-12-13, 0 error, seed 42).
 
 Temuan pokok:
 
@@ -37,7 +37,7 @@ Temuan pokok:
 │  ├─ requirements.txt                         versi terkunci (xgboost 3.2.0, lightgbm 4.7.0)
 │  ├─ _rerun_executed.py / _rerun_appendix.py  skrip eksekusi (nbclient, sel demi sel)
 │  ├─ dataset/eurepoc_global_dataset_1_3.csv   satu-satunya input
-│  ├─ out/                                     hasil run 2026-12-13: tables/ (36 CSV),
+│  ├─ out/                                     hasil run 2026-12-13: tables/ (37 CSV),
 │  │                                            figures/, run_last.log
 │  └─ archive/                                 SEMUA yang basi: notebook v1/v2/6model,
 │                                             log lama, artefak opt_*, hasil_untuk_laporan_v2
@@ -111,7 +111,7 @@ tersimpan sebagai output di dalam notebook itu sendiri.
 | **F-1** (temuan masking, bukan hipotesis) | ✅ terbukti | kualitas like-for-like +0,0696 di 16/16 pasangan FINAL(2024); komposisi −0,0428; mentah monoton turun? **False** |
 | **B-1** baseline all-ones | ⚠️ model di bawahnya di 2024 | all-ones 0,409/0,480/**0,4681**; semua model < 0,4681 di FINAL(2024) |
 | **H2** — shift distribusi berasosiasi dengan penurunan | ❌ **tidak didukung** | ρ = 0,4685; p-perm = 0,124; CI [−0,269; +0,846]; efek minimum terdeteksi 0,732 |
-| **H3** — adaptasi dengan data terbaru lebih baik | ⚠️ sebagian | holdout seragam (pre-registered): kronologis > p90 acak 50 undian hanya **1/3 fraksi** → tidak terbukti; kronologis > slice 2022 **3/4 fraksi** (gagal di 5%); menambah data 2023 bermanfaat mulai fraksi 10% (0,419 → 0,498 / 0,524) |
+| **H3** — apakah data terbaru lebih baik | ❌ **tidak terbukti** (pre-registered) | Holdout seragam: "kronologis" di desain = **baris awal-2023** (`POOL[:k]`, terjauh dari holdout — **bukan** uji recency; varian `pool[-k:]` = eksplorasi) > p90 acak 50 undian hanya **1/3 fraksi** (hanya 20%: 0,524 vs 0,520, margin 0,004; 5%: 0,427 **di bawah median** 0,474); vs slice-2022: 3/4 fraksi (kalah di 5%); manfaat menambah data 2023 jelas mulai **~5%** (min 50 undian 0,4245 > 0,4185); FINAL +0,0794 CI [0,052; 0,106] vs acak-20% +0,0732 (≈92% tercapai acak) |
 | **H4** — peringkat importance stabil (→ lampiran) | ❌ tidak lulus ambang (ρ ≥ 0,70) | ρ: 0,363 (TRAIN↔VAL), 0,868 (VAL↔TEST), 0,588 (TRAIN↔TEST), 0,390 (TEST↔FINAL) — hanya 1 dari 5 pasangan lulus |
 
 ## Roster model & metrik utama

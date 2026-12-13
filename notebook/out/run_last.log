@@ -1,4 +1,4 @@
-Total code cells: 64
+Total code cells: 65
 ======================================================================
 
 CELL 1
@@ -12,6 +12,7 @@ scipy       : 1.17.1
 matplotlib  : 3.11.2
 seaborn     : 0.13.2
 random seed used everywhere below: 42
+
 xgboost     : 3.2.0
 lightgbm    : 4.7.0
 shap        : NOT AVAILABLE -> No module named 'shap'
@@ -382,7 +383,6 @@ Baris tanpa tag wilayah (region_untagged=1): 317
 CELL 35
 ======================================================================
 === VERIFIKASI: intensitas konflik kini bergradasi ===
-
 offline_conflict_level
 MISSING_NOT_REPORTED    2537
 HIIK 5                   374
@@ -393,15 +393,14 @@ HIIK 4                    32
 receiver_category: 11 kategori frequent (min_frequency=10, dari TRAIN saja)
 receiver_subcategory: 25 kategori frequent (min_frequency=10, dari TRAIN saja)
 cyber_conflict_issue: 11 kategori frequent (min_frequency=10, dari TRAIN saja)
-offline_conflict_issue: 12 kategori frequent (min_frequency=10, dari TRAIN saja)
 
+offline_conflict_issue: 12 kategori frequent (min_frequency=10, dari TRAIN saja)
 
 Disimpan: category_vocab.json (59 kategori)
 OK: vocabulary reproducible saat di-fit ulang dari TRAIN.
 
 TOP_K_REGIONS (dari TRAIN saja, n=1545):
 ['ASIA', 'NATO', 'EUROPE', 'NORTHAM', 'MEA', 'SCO', 'EU', 'MENA', 'SCS', 'NEA', 'SASIA', 'EASTEU']
-
 
 Fitur kategorikal : 68
 Fitur biner       : 16
@@ -557,7 +556,6 @@ CELL 48
 ======================================================================
 Label dengan prevalensi TRAIN tertinggi: 'Data theft' (0.436)
 
-
 Baseline prevalensi (prediksi label terbanyak TRAIN secara konstan):
       split  macro_f1  micro_f1  weighted_f1  hamming
   VAL(2022)    0.0763    0.2260       0.0835   0.3385
@@ -573,7 +571,6 @@ prevalence_top1   VAL(2022)    0.0763    0.2260
 prevalence_top1  TEST(2023)    0.0786    0.1995
 prevalence_top1 FINAL(2024)    0.0784    0.2020
 
-
 === BASELINE ALL-ONES (tebakan konstan semua-positif) ===
       split  macro_f1  micro_f1  weighted_f1  hamming
   VAL(2022)    0.4094    0.4261       0.4877   0.7293
@@ -586,6 +583,7 @@ split
 VAL(2022)      0.0763
 TEST(2023)     0.0786
 FINAL(2024)    0.0784
+
 [table] t01_baseline_gabungan_tiga -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t01_baseline_gabungan_tiga.csv
 
 === TIGA BASELINE DALAM SATU TABEL (VAL/TEST/FINAL) ===
@@ -1302,6 +1300,20 @@ kronologis_>_2022    False
 recency_>_full       False
 
 
+=== EKSPLORASI (BUKAN BAGIAN ATURAN): pool[-k:] = k baris 2023 TERAKHIR ===
+                      strategy  fraction  k_added  holdout_2023_macro_f1  FINAL_2024_macro_f1
+recency_terbaru_pool_negatif_k      0.01        6                 0.4556               0.4276
+recency_terbaru_pool_negatif_k      0.05       32                 0.5104               0.4540
+recency_terbaru_pool_negatif_k      0.10       64                 0.4975               0.4698
+recency_terbaru_pool_negatif_k      0.20      129                 0.5083               0.4654
+
+Perbandingan terhadap awal-2023 (POOL[:k], desain utama):
+  frac=1%: terbaru=0.4556 vs awal=0.4330 vs acak_median=0.4427
+  frac=5%: terbaru=0.5104 vs awal=0.4266 vs acak_median=0.4742
+  frac=10%: terbaru=0.4975 vs awal=0.4981 vs acak_median=0.4878
+  frac=20%: terbaru=0.5083 vs awal=0.5244 vs acak_median=0.4989
+
+
 CELL 82
 ======================================================================
 === VARIABILITAS AKIBAT KOMPOSISI SLICE (50 undian per fraksi, holdout seragam) ===
@@ -1714,15 +1726,25 @@ Strategi/fraksi adaptasi terbaik DIPILIH berdasarkan holdout seragam (40% terakh
 Setelah strategi tersebut dibekukan, performanya pada FINAL(2024) yang untouched dilaporkan (bukan dipakai untuk memilih):
   -> FINAL(2024) Macro F1 = 0.4718
 Improvement from adaptation (dilaporkan, bukan kriteria pemilihan): +0.0794 Macro F1 points
+Holdout kandidat 20%: {'chronological_full': 0.5244, 'chronological_recency': 0.5241, 'chronological_recency_5x': 0.5091} -- selisih dua teratas ~0.0003 = seri; pemilihan memakai aturan argmax, bukan signifikansi.
 
 
 CELL 116
+======================================================================
+[table] t12_delta_final_block_bootstrap -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t12_delta_final_block_bootstrap.csv
+=== DELTA FINAL: ADAPTASI vs TANPA ADAPTASI (block bootstrap per bulan) ===
+          strategy  fraction  delta_FINAL  ci_lo  ci_hi  n_boot  n_final  n_blok_bulan
+chronological_full       0.2       0.0794 0.0519 0.1064    1000      699            12
+CI 95% memuat 0?  False -> bila ya, klaim "adaptasi menaikkan FINAL" tidak berbeda dari nol pada taraf 5%.
+
+
+CELL 117
 ======================================================================
 [fig] fig_final2024_by_model -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\figures\fig_final2024_by_model.png (+PDF)
 
 [figure: image/png output present]
 
-CELL 118
+CELL 119
 ======================================================================
 Feature importance FINAL(2024) (permutation importance (Macro F1 drop)), top 8:
 source_disclosure_p                             0.0349
@@ -1743,7 +1765,7 @@ Stabilitas fitur TEST(2023) vs FINAL(2024) (dihitung sekali, setelah freeze):
 
 [figure: image/png output present]
 
-CELL 119
+CELL 120
 ======================================================================
 --- Error rates by label (FINAL 2024 only) ---
                       label  n_pos  false_positives  false_negatives  fp_rate  \
@@ -1784,7 +1806,7 @@ True          1.021     0.691
 
 [figure: image/png output present]
 
-CELL 121
+CELL 122
 ======================================================================
 [table] t13_coding_lag_per_periode -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t13_coding_lag_per_periode.csv
 === CODING LAG (median hari added_to_db - start_date) ===
@@ -1806,7 +1828,7 @@ kuartil_lag
 Kesimpulan: missingness kuartil terbaru -> termatang: cyber_conflict_issue 75.2% -> 81.1% (TIDAK menurun -> coding lag tidak menjelaskan pergeseran missingness).
 
 
-CELL 123
+CELL 124
 ======================================================================
 [table] t13_group_leakage -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t13_group_leakage.csv
 
@@ -1817,7 +1839,7 @@ FINAL(2024) 699           0           0.0          0.3924                   NaN 
 Near-duplikat (tanpa stopwords): TEST=0  FINAL=0  (dihitung, dilaporkan)
 
 
-CELL 124
+CELL 125
 ======================================================================
 [table] t11_fakta_diskusi_roster -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t11_fakta_diskusi_roster.csv
 
@@ -1834,12 +1856,12 @@ n_naik_VAL_lalu_turun_final                                                     
              shap_available                                                          False
 
 
-CELL 125
+CELL 126
 ======================================================================
 OK: angka Discussion/Conclusion konsisten dengan decomp_df.
 
 
-CELL 130
+CELL 131
 ======================================================================
 klaim                                                                               nilai                                                                                hasil
  RULE                                               Macro F1 model terbaik pada VAL(2022)                                                                               0.4383
@@ -1889,10 +1911,11 @@ klaim                                                                           
    T5                                                         n model dgn CI 95% Macro F1                                                                                    8
    T5                                                            n model dgn AUROC/PR-AUC                                                                                    8
 
+
 46 klaim terdaftar. Setiap angka di Bagian 27-29 harus muncul di sini.
 
 
-CELL 131
+CELL 132
 ======================================================================
 === REPRODUCIBILITY SUMMARY ===
 Raw dataset path : C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\dataset\eurepoc_global_dataset_1_3.csv

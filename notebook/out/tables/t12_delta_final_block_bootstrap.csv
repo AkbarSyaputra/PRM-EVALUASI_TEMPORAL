@@ -1,0 +1,2 @@
+strategy,fraction,delta_FINAL,ci_lo,ci_hi,n_boot,n_final,n_blok_bulan
+chronological_full,0.2,0.07938683881609443,0.051866944655140496,0.10638537219794907,1000,699,12
