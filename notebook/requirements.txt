@@ -4,3 +4,7 @@ scipy==1.17.1
 scikit-learn==1.9.1
 matplotlib==3.11.2
 seaborn==0.13.2
+xgboost==3.2.0
+lightgbm==4.7.0
+# shap: opsional (bila tidak ada, notebook memakai permutation importance);
+# untuk hasil identik dengan run ini, biarkan TIDAK terinstal (HAS_SHAP=False).

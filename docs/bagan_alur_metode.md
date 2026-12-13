@@ -86,8 +86,8 @@ flowchart TD
     T10 --> M10b["⭐ 30 seed + interval 95% vs temporal VAL + CI · catatan kebocoran waktu"]
     T11["T11 · Final"] --> M11a["FINAL 2024 dievaluasi · claim registry"]
     T11 --> M11b["ekspor manual · tanpa tabel CSV terpusat"]
-    T11 --> M11c["⭐ daftar akurat bagian menyentuh 2024 · registry 48 klaim"]
-    T11 --> M11d["⭐ save_table → 30 CSV · 19 figur · hasil_untuk_laporan.md"]
+    T11 --> M11c["⭐ daftar akurat bagian menyentuh 2024 · registry 46 klaim"]
+    T11 --> M11d["⭐ save_table → 36 CSV · 19 figur · run_last.log"]
     classDef stage fill:#fff3d6,stroke:#d99a1a,color:#1a1a1a,stroke-width:2px;
     classDef lama fill:#e8eef7,stroke:#4878A8,color:#1a1a1a,stroke-width:1px;
     classDef baru fill:#ffffff,stroke:#d99a1a,color:#333,stroke-width:1px,stroke-dasharray: 4 3;

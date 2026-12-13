@@ -1,5 +1,6 @@
 // src/data/models.ts — perbandingan 6 model lama vs 8 model baru.
-// Sumber: notebook/out/hasil_untuk_laporan.md (sel 52, 48) + laporan Tabel 4.2.
+// Sumber: notebook/archive/hasil_untuk_laporan_v2_2026-12-01.md (sel 52, 48) + laporan Tabel 4.2.
+// Angka diverifikasi identik dengan output v3_executed (run 2026-12-09).
 // Angka memakai koma desimal Indonesia; nilai tersimpan sebagai number murni.
 
 export interface ModelRow {

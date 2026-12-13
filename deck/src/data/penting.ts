@@ -1,5 +1,6 @@
 // src/data/penting.ts — grafik & kartu ringkas halaman "Data Penting".
-// Semua angka dari notebook/out/hasil_untuk_laporan.md dan Tabel 4.3 laporan.
+// Sumber asli: notebook/archive/hasil_untuk_laporan_v2_2026-12-01.md + Tabel 4.3 laporan
+// (diarsipkan 2026-12-13; run otoritas = notebook v3_executed).
 
 /** Prevalensi label per periode, % (sel 43, populasi model 3.321 insiden). */
 export interface PrevalensiRow {

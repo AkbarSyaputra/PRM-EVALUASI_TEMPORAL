@@ -211,8 +211,8 @@ export const flowStages: FlowStage[] = [
       { id: 'M11b', label: 'ekspor manual · tanpa tabel CSV terpusat', baru: false },
     ],
     metodeBaru: [
-      { id: 'M11c', label: '⭐ daftar akurat bagian menyentuh 2024 · registry 48 klaim', baru: true },
-      { id: 'M11d', label: '⭐ save_table → 30 CSV · 19 figur · hasil_untuk_laporan.md', baru: true },
+      { id: 'M11c', label: '⭐ daftar akurat bagian menyentuh 2024 · registry 46 klaim', baru: true },
+      { id: 'M11d', label: '⭐ save_table → 36 CSV · 19 figur · run_last.log', baru: true },
     ],
   },
 ];

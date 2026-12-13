@@ -1,0 +1,5 @@
+periode,n,median_lag_hari,pct_lag_missing
+TRAIN(<=2021),1545,2514.0,0.0
+VAL(2022),354,221.0,0.0
+TEST(2023),723,23.0,0.0
+FINAL(2024),699,7.0,0.0

@@ -1,6 +1,6 @@
-Total code cells: 51
-
+Total code cells: 64
 ======================================================================
+
 CELL 1
 ======================================================================
 --- Reproducibility / environment info ---
@@ -12,20 +12,21 @@ scipy       : 1.17.1
 matplotlib  : 3.11.2
 seaborn     : 0.13.2
 random seed used everywhere below: 42
-xgboost     : NOT AVAILABLE -> No module named 'xgboost'
-lightgbm    : NOT AVAILABLE -> No module named 'lightgbm'
+xgboost     : 3.2.0
+lightgbm    : 4.7.0
 shap        : NOT AVAILABLE -> No module named 'shap'
 
 This notebook was authored with pip install -r requirements.txt, which pins xgboost, lightgbm and shap. If any of the three above show NOT AVAILABLE, install requirements.txt first -- Section 16 (model comparison) and Section 22 (explainability) both fall back to reduced functionality automatically, but the comparison will not be complete without them.
 
 
-======================================================================
 CELL 4
 ======================================================================
- 'receiver_country_alpha_2_code', 'receiver_regions', 'receiver_category', 'receiver_subcategory', 'initiator_name', 'initiator_country', 'initiator_alpha_2', 'initiator_category', 'initiator_subcategory', 'number_attributions', 'attribution_id', 'attribution_date', 'attribution_type', 'attribution_basis', 'attributing_actor', 'attributing_company', 'attributing_country', 'settled_initiator', 'initiator_country.1', 'initiator_category.1', 'attribution_source_url', 'cyber_conflict_issue', 'offline_conflict_issue', 'offline_conflict_name', 'offline_conflict_intensity', 'offline_conflict_intensity_subcode', 'number_political_responses', 'political_response_date', 'political_response_type', 'political_response_subtype', 'political_response_responding_country', 'political_response_responding_actor', 'zero_days', 'zero_days_subcode', 'mitre_initial_access', 'mitre_impact', 'user_interaction', 'has_disruption', 'data_theft', 'disruption', 'hijacking', 'physical_effects_spatial', 'physical_effects_temporal', 'unweighted_intensity', 'target_multiplier', 'weighted_intensity', 'impact_indicator_label', 'impact_indicator_score', 'functional_impact', 'intelligence_impact', 'affected_entities', 'affected_entities_value', 'affected_third_countries', 'affected_third_countries_value', 'economic_impact', 'economic_impact_value', 'economic_impact_currency', 'state_responsibility_actor', 'il_breach_indicator', 'il_breach_indicator_subcode', 'evidence_for_sanctions_indicator', 'number_legal_responses', 'legal_response_date', 'legal_response_type', 'legal_response_subtype', 'legal_response_responding_country', 'legal_response_responding_actor', 'attribution_legal_reference', 'attribution_legal_reference_subcode', 'response_indicator', 'casualties', 'source_url', 'added_to_db', 'updated_at']
+RAW_PATH: C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\dataset\eurepoc_global_dataset_1_3.csv
+Raw shape: (3414, 85)
+Columns (85):
+['incident_id', 'name', 'description', 'start_date', 'end_date', 'inclusion_criterion', 'inclusion_criterion_subcode', 'source_disclosure', 'incident_type', 'receiver_name', 'receiver_country', 'receiver_country_alpha_2_code', 'receiver_regions', 'receiver_category', 'receiver_subcategory', 'initiator_name', 'initiator_country', 'initiator_alpha_2', 'initiator_category', 'initiator_subcategory', 'number_attributions', 'attribution_id', 'attribution_date', 'attribution_type', 'attribution_basis', 'attributing_actor', 'attributing_company', 'attributing_country', 'settled_initiator', 'initiator_country.1', 'initiator_category.1', 'attribution_source_url', 'cyber_conflict_issue', 'offline_conflict_issue', 'offline_conflict_name', 'offline_conflict_intensity', 'offline_conflict_intensity_subcode', 'number_political_responses', 'political_response_date', 'political_response_type', 'political_response_subtype', 'political_response_responding_country', 'political_response_responding_actor', 'zero_days', 'zero_days_subcode', 'mitre_initial_access', 'mitre_impact', 'user_interaction', 'has_disruption', 'data_theft', 'disruption', 'hijacking', 'physical_effects_spatial', 'physical_effects_temporal', 'unweighted_intensity', 'target_multiplier', 'weighted_intensity', 'impact_indicator_label', 'impact_indicator_score', 'functional_impact', 'intelligence_impact', 'affected_entities', 'affected_entities_value', 'affected_third_countries', 'affected_third_countries_value', 'economic_impact', 'economic_impact_value', 'economic_impact_currency', 'state_responsibility_actor', 'il_breach_indicator', 'il_breach_indicator_subcode', 'evidence_for_sanctions_indicator', 'number_legal_responses', 'legal_response_date', 'legal_response_type', 'legal_response_subtype', 'legal_response_responding_country', 'legal_response_responding_actor', 'attribution_legal_reference', 'attribution_legal_reference_subcode', 'response_indicator', 'casualties', 'source_url', 'added_to_db', 'updated_at']
 
 
-======================================================================
 CELL 6
 ======================================================================
 === DATA QUALITY AUDIT ===
@@ -39,7 +40,6 @@ AUDIT STATUS: PASS
 All audit claims match the raw dataset.
 
 
-======================================================================
 CELL 10
 ======================================================================
 Sel dengan token missing yang dinormalisasi (10 teratas):
@@ -74,10 +74,27 @@ UNDATED            0        92          0
 Label vocabulary: 6 label -> ['Disruption', 'Data theft', 'Hijacking with Misuse', 'Hijacking without Misuse', 'Ransomware', 'Data theft & Doxing']
 
 
-======================================================================
 CELL 12
 ======================================================================
-e_responding_country           97.9   82.8   88.5   78.3
+=== MISSINGNESS PER PERIODE (% kosong) ===
+                                       TRAIN(<=2021)   2022   2023   2024
+casualties                                     100.0  100.0  100.0  100.0
+evidence_for_sanctions_indicator                99.9   99.2  100.0   99.9
+physical_effects_temporal                       99.7   98.9   99.7  100.0
+physical_effects_spatial                        99.7   98.6   99.7  100.0
+economic_impact                                 99.5   98.6   94.9   94.0
+user_interaction                                99.4   97.2   98.6   99.4
+legal_response_subtype                          99.4   98.3   99.7   99.9
+attribution_legal_reference_subcode             99.4   98.9   99.9  100.0
+attributing_company                             98.6   89.3   92.5   95.3
+legal_response_date                             98.2   89.0   76.6   66.6
+legal_response_responding_actor                 98.2   89.5   83.1   76.6
+political_response_date                         98.1   83.3   88.8   83.9
+legal_response_responding_country               98.1   88.4   76.3   66.3
+legal_response_type                             98.1   88.1   76.1   66.1
+political_response_responding_actor             98.1   83.3   88.8   84.6
+attribution_legal_reference                     98.0   93.8   99.2  100.0
+political_response_responding_country           97.9   82.8   88.5   78.3
 zero_days_subcode                               96.8   97.7   98.1   98.0
 offline_conflict_name                           96.0   50.3   79.8   87.1
 il_breach_indicator_subcode                     94.7   59.9   46.3   47.0
@@ -109,15 +126,24 @@ OK: tabel missingness per periode cocok dengan acuan (toleransi 0,5 poin).
 Disimpan: out/missingness_by_period.csv
 
 
-======================================================================
 CELL 13
 ======================================================================
+findfont: Failed to find font weight semibold for Arial, now using 700.
 
+[fig] fig_missingness_heatmap -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\figures\fig_missingness_heatmap.png (+PDF)
 
-======================================================================
+[figure: image/png output present]
+
 CELL 15
 ======================================================================
-          0.6   -38.5
+=== GAP MISSINGNESS: baris berlabel X vs tidak (poin persentase) ===
+                   feature        period                    label  missing_rate_with_label  missing_rate_without_label  gap_pp
+      mitre_initial_access TRAIN(<=2021)               Ransomware                      0.5                         1.0   -45.2
+      cyber_conflict_issue TRAIN(<=2021)               Ransomware                      0.8                         0.3    42.6
+      mitre_initial_access          2023 Hijacking without Misuse                      0.4                         0.8   -40.5
+        initiator_category          2023      Data theft & Doxing                      0.1                         0.5   -39.3
+      cyber_conflict_issue          2023               Ransomware                      1.0                         0.6    38.9
+        initiator_category          2024      Data theft & Doxing                      0.2                         0.6   -38.5
       cyber_conflict_issue          2023    Hijacking with Misuse                      0.8                         0.5    37.2
       cyber_conflict_issue          2022               Ransomware                      0.7                         0.4    37.0
     offline_conflict_issue          2022               Data theft                      0.7                         0.4    35.3
@@ -134,7 +160,6 @@ offline_conflict_intensity          2022      Data theft & Doxing               
     offline_conflict_issue          2022               Ransomware                      0.7                         0.5    26.7
 
 
-======================================================================
 CELL 17
 ======================================================================
 Shape dataset kerja: (3414, 90)
@@ -168,6 +193,10 @@ year
 2023.0    723
 2024.0    700
 NaN        92
+
+[fig] fig_incidents_per_year -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\figures\fig_incidents_per_year.png (+PDF)
+
+[figure: image/png output present]
 2021-2024 share of ALL rows (incl. undated): 56.7%
 2021-2024 share of DATED rows only:          58.3%
 Audit brief claim: 58.1%
@@ -178,7 +207,6 @@ OK: satu dataset kerja, year + period + date_precision tersedia.
    baris presisi-tahun : 628
 
 
-======================================================================
 CELL 20
 ======================================================================
 Baris tanpa label target setelah dedup: 3
@@ -200,7 +228,6 @@ incident_type
 4     144
 
 
-======================================================================
 CELL 22
 ======================================================================
 '#N/A' pada receiver_country_alpha_2_code (CSV mentah): 192 baris
@@ -226,21 +253,31 @@ source_disclosure             7.0   12.0   39.0            5.0
 zero_days                    11.0   13.0   99.0           12.0
 
 
-======================================================================
 CELL 23
 ======================================================================
-label   Data theft  ...  Ransomware
-year                ...            
-2019.0          58  ...           3
-2020.0          42  ...           4
-2021.0          64  ...           9
-2022.0         105  ...          34
-2023.0         223  ...         214
-2024.0         215  ...         220
+[fig] fig_label_share_over_time -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\figures\fig_label_share_over_time.png (+PDF)
 
-[6 rows x 6 columns]
+[figure: image/png output present]
+label   Data theft  Data theft & Doxing  Disruption  Hijacking with Misuse  \
+year                                                                         
+2019.0          58                    4          20                     60   
+2020.0          42                    4           9                     49   
+2021.0          64                   21          32                     83   
+2022.0         105                   58         133                    172   
+2023.0         223                   88         384                    522   
+2024.0         215                   59         340                    520   
+
+label   Hijacking without Misuse  Ransomware  
+year                                          
+2019.0                        11           3  
+2020.0                        16           4  
+2021.0                        47           9  
+2022.0                        73          34  
+2023.0                        82         214  
+2024.0                        76         220  
 
 === PREVALENSI LABEL PER PERIODE (% baris membawa label) ===
+
                    label  TRAIN(<=2021)  2022  2023  2024
               Disruption           39.2  37.6  53.1  48.6
               Data theft           43.6  29.7  30.8  30.7
@@ -250,7 +287,6 @@ Hijacking without Misuse            7.2  20.6  11.3  10.9
      Data theft & Doxing           12.8  16.4  12.2   8.4
 
 
-======================================================================
 CELL 26
 ======================================================================
 41 columns excluded as leakage:
@@ -305,7 +341,6 @@ Dropped as redundant duplicate representations:
 Excluded from the PRIMARY structured model (target leakage via free text that often restates the incident type): ['name', 'description'] - reserved for an optional, separately leakage-controlled secondary text experiment (not run here; see Section 28).
 
 
-======================================================================
 CELL 27
 ======================================================================
 Header duplikat di CSV:
@@ -317,7 +352,6 @@ initiator_category                 True
 Kolom turunan .1 yang akan dikeluarkan dari FEATURES: ['initiator_country.1', 'initiator_category.1']
 
 
-======================================================================
 CELL 29
 ======================================================================
 eligibility
@@ -328,7 +362,6 @@ post_hoc               [mitre_impact, user_interaction, functional_im...
 potentially_delayed    [zero_days, cyber_conflict_issue, offline_conf...
 
 
-======================================================================
 CELL 31
 ======================================================================
 CORE (early): ['receiver_regions', 'receiver_category', 'receiver_subcategory', 'source_disclosure']
@@ -337,16 +370,15 @@ CONDITIONAL (potentially delayed): ['zero_days', 'cyber_conflict_issue', 'offlin
 All other candidate columns are excluded from the primary structured model (post_hoc / derived / administrative / leakage / text / redundant).
 
 
-======================================================================
 CELL 33
 ======================================================================
 receiver_category_partial_missing: 73 baris
 receiver_subcategory_partial_missing: 727 baris
+
 Top region tags: [('NATO', 1644), ('EUROPE', 1161), ('ASIA', 1044), ('NORTHAM', 932), ('EU', 719), ('SCO', 487), ('MEA', 432), ('WESTEU', 423), ('EASTEU', 389), ('SCS', 389), ('MENA', 383), ('NEA', 278), ('NORTHEU', 272), ('CSTO', 258), ('SASIA', 238)]
 Baris tanpa tag wilayah (region_untagged=1): 317
 
 
-======================================================================
 CELL 35
 ======================================================================
 === VERIFIKASI: intensitas konflik kini bergradasi ===
@@ -360,6 +392,7 @@ HIIK 4                    32
 receiver_category: 11 kategori frequent (min_frequency=10, dari TRAIN saja)
 receiver_subcategory: 25 kategori frequent (min_frequency=10, dari TRAIN saja)
 cyber_conflict_issue: 11 kategori frequent (min_frequency=10, dari TRAIN saja)
+
 offline_conflict_issue: 12 kategori frequent (min_frequency=10, dari TRAIN saja)
 
 Disimpan: category_vocab.json (59 kategori)
@@ -375,20 +408,19 @@ Total fitur       : 84
 Biner: ['region_ASIA', 'region_NATO', 'region_EUROPE', 'region_NORTHAM', 'region_MEA', 'region_SCO', 'region_EU', 'region_MENA', 'region_SCS', 'region_NEA', 'region_SASIA', 'region_EASTEU', 'region_untagged', 'receiver_category_partial_missing', 'receiver_subcategory_partial_missing', 'date_precision_year_only']
 
 
-======================================================================
 CELL 37
 ======================================================================
 OK: dedup_multival("A;B") == dedup_multival("B;A") == A;B
 receiver_category: 30 dari 40 pasangan muncul dalam dua urutan -> sebelumnya menghasilkan nilai pertama berbeda
 receiver_subcategory: 57 dari 112 pasangan muncul dalam dua urutan -> sebelumnya menghasilkan nilai pertama berbeda
 
-=== S3.3: PRESISI TANGGAL ===
+=== PRESISI TANGGAL ===
 date_precision
 day          2694
 year_only     628
 unparsed       92
 
-=== S3.4: REGION TANPA TAG ===
+=== REGION TANPA TAG ===
 region_untagged     0    1
 period                    
 2022              302   52
@@ -401,7 +433,6 @@ UNDATED            75   17
 OK: gradasi intensitas, region_untagged, date_precision_year_only tersedia.
 
 
-======================================================================
 CELL 39
 ======================================================================
 Dropping 93 rows (target tidak diketahui atau start_date tidak terbaca)
@@ -414,6 +445,8 @@ Dropping 93 rows (target tidak diketahui atau start_date tidak terbaca)
 Hijacking without Misuse         23.7      10.3   -13.3
               Ransomware         10.8      14.8     4.1
      Data theft & Doxing         12.9      12.1    -0.8
+[table] t10_komposisi_label_dibuang_vs_dipakai -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t10_komposisi_label_dibuang_vs_dipakai.csv
+n_dropped = 93 baris (selisih populasi pra- vs pasca-pembuangan)
 
 Baris dibuang tanpa tanggal sama sekali: 92
 Baris dibuang karena target tidak diketahui: 3
@@ -431,8 +464,71 @@ OK: seluruh label VAL/TEST(2023)/FINAL(2024) tercakup vocabulary TRAIN.
 OK: tidak ada kolom leakage di FEATURES.
 
 
-======================================================================
 CELL 41
+======================================================================
+=== T0_COLS (global) = 54 kolom ===
+Per kolom mentah awal: {'receiver_regions': 13, 'receiver_category': 13, 'receiver_subcategory': 27, 'source_disclosure': 1}
+date_precision_year_only masuk T0? False | alasan: bukan turunan dari 4 kolom mentah awal (presisi = atribut pelaporan).
+Isi T0_COLS: ['region_ASIA', 'region_NATO', 'region_EUROPE', 'region_NORTHAM', 'region_MEA', 'region_SCO', 'region_EU', 'region_MENA', 'region_SCS', 'region_NEA', 'region_SASIA', 'region_EASTEU', 'region_untagged', 'receiver_category__Corporate Targets (corporate targets only coded if the respective company is not part of the critical infrastructure definition)', 'receiver_category__Critical infrastructure', 'receiver_category__Education', 'receiver_category__End user(s) / specially protected groups', 'receiver_category__International / supranational organization', 'receiver_category__MISSING_UNKNOWN', 'receiver_category__Media', 'receiver_category__Other', 'receiver_category__Science', 'receiver_category__Social groups', 'receiver_category__State institutions / political system', 'receiver_category__INFREQUENT', 'receiver_category_partial_missing', 'receiver_subcategory__Advocacy / activists (e.g. human rights organizations)', 'receiver_subcategory__Chemicals', 'receiver_subcategory__Civil service / administration', 'receiver_subcategory__Defence industry', 'receiver_subcategory__Election infrastructure / related systems', 'receiver_subcategory__Energy', 'receiver_subcategory__Ethnic', 'receiver_subcategory__Finance', 'receiver_subcategory__Government / ministries', 'receiver_subcategory__Health', 'receiver_subcategory__Intelligence agencies', 'receiver_subcategory__Judiciary', 'receiver_subcategory__Legislative', 'receiver_subcategory__MISSING_NOT_REPORTED', 'receiver_subcategory__Military', 'receiver_subcategory__Other (e.g., embassies)', 'receiver_subcategory__Other social groups', 'receiver_subcategory__Police', 'receiver_subcategory__Political opposition / dissidents / expats', 'receiver_subcategory__Political parties', 'receiver_subcategory__Religious', 'receiver_subcategory__Research', 'receiver_subcategory__Telecommunications', 'receiver_subcategory__Terrorist', 'receiver_subcategory__Transportation', 'receiver_subcategory__INFREQUENT', 'receiver_subcategory_partial_missing', 'source_disclosure_p']
+
+
+CELL 43
+======================================================================
+Populasi model: n=3321 | 2024 = 699 | baris dibuang = 93
+[table] t10_prevalensi_label_populasi_model -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t10_prevalensi_label_populasi_model.csv
+=== PREVALENSI LABEL PER PERIODE (POPULASI MODEL, %) ===
+periode                   FINAL(2024)  TEST(2023)  TRAIN(<=2021)  VAL(2022)
+label                                                                      
+Data theft                       30.8        30.8           43.6       29.7
+Data theft & Doxing               8.4        12.2           12.8       16.4
+Disruption                       48.6        53.1           39.2       37.6
+Hijacking with Misuse            74.4        72.2           33.9       48.6
+Hijacking without Misuse         10.9        11.3            7.2       20.6
+Ransomware                       31.5        29.6            1.6        9.6
+[table] t10_missingness_populasi_model -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t10_missingness_populasi_model.csv
+=== MISSINGNESS PER PERIODE (POPULASI MODEL, %) ===
+      periode    n  cyber_conflict_issue_missing_pct  offline_conflict_issue_missing_pct  initiator_category_missing_pct  mitre_initial_access_missing_pct  zero_days_missing_pct  source_disclosure_missing_pct
+TRAIN(<=2021) 1545                              33.1                                66.7                            18.0                              94.5                    0.8                            0.3
+    VAL(2022)  354                              40.1                                49.4                            27.7                              63.0                    3.1                            2.0
+   TEST(2023)  723                              72.6                                79.3                            47.0                              78.6                    1.8                            1.7
+  FINAL(2024)  699                              82.5                                85.8                            58.9                              86.1                   14.0                            5.6
+
+[table] t10_missingness_ci_per_persen -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t10_missingness_ci_per_persen.csv
+
+=== CI 95% BOOTSTRAP PER PERSENTASE MISSINGNESS (%), n=1000 bootstrap ===
+periode                 FINAL(2024)  TEST(2023)  TRAIN(<=2021)  VAL(2022)
+fitur                                                                    
+cyber_conflict_issue           82.5        72.6           33.1       40.1
+initiator_category             58.9        47.0           18.0       27.7
+mitre_initial_access           86.1        78.6           94.5       63.0
+offline_conflict_issue         85.8        79.3           66.7       49.4
+source_disclosure               5.6         1.7            0.3        2.0
+zero_days                      14.0         1.8            0.8        3.1
+periode                 FINAL(2024)  TEST(2023)  TRAIN(<=2021)  VAL(2022)
+fitur                                                                    
+cyber_conflict_issue           79.8        69.4           30.8       35.3
+initiator_category             55.4        43.4           16.2       23.2
+mitre_initial_access           83.3        75.5           93.3       57.6
+offline_conflict_issue         83.0        76.3           64.3       44.3
+source_disclosure               4.1         0.8            0.1        0.6
+zero_days                      11.4         0.8            0.4        1.4
+periode                 FINAL(2024)  TEST(2023)  TRAIN(<=2021)  VAL(2022)
+fitur                                                                    
+cyber_conflict_issue           85.3        75.9           35.4       45.5
+initiator_category             62.9        50.6           19.8       32.5
+mitre_initial_access           88.8        81.7           95.6       68.4
+offline_conflict_issue         88.4        82.2           69.1       54.5
+source_disclosure               7.3         2.6            0.6        3.4
+zero_days                      16.6         2.9            1.2        5.1
+[table] t10_jembatan_pra_vs_model_2024 -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t10_jembatan_pra_vs_model_2024.csv
+=== JEMBATAN: PREVALENSI 2024 PRA-PEMBUANGAN vs POPULASI MODEL ===
+                label     periode  pra_pembuangan_pct  populasi_model_pct  selisih_pp
+           Ransomware FINAL(2024)                31.4                31.5         0.0
+Hijacking with Misuse FINAL(2024)                74.3                74.4         0.1
+Selisih kecil (fractions of a pp) berasal dari 93 baris tanpa target/tanggal yang dibuang -- angka LAPORAN memakai kolom populasi_model_pct.
+
+
+CELL 45
 ======================================================================
 Train-set label prevalence:
 Data theft                  0.436
@@ -452,8 +548,7 @@ Majority-baseline performance:
 FINAL(2024)       0.0       0.0          0.0   0.3410
 
 
-======================================================================
-CELL 44
+CELL 48
 ======================================================================
 Label dengan prevalensi TRAIN tertinggi: 'Data theft' (0.436)
 
@@ -472,24 +567,50 @@ prevalence_top1   VAL(2022)    0.0763    0.2260
 prevalence_top1  TEST(2023)    0.0786    0.1995
 prevalence_top1 FINAL(2024)    0.0784    0.2020
 
+=== BASELINE ALL-ONES (tebakan konstan semua-positif) ===
+      split  macro_f1  micro_f1  weighted_f1  hamming
+  VAL(2022)    0.4094    0.4261       0.4877   0.7293
+ TEST(2023)    0.4802    0.5172       0.6231   0.6512
+FINAL(2024)    0.4681    0.5085       0.6271   0.6590
+catatan: all-ones Macro F1 = mean_j 2*prev_j/(1+prev_j) per split; VAL 0.4094 | TEST 0.4802 | FINAL 0.4681
+
 Perubahan Macro F1 baseline prevalensi antar periode (model identik, hanya distribusi target berubah):
 split
 VAL(2022)      0.0763
 TEST(2023)     0.0786
 FINAL(2024)    0.0784
+[table] t01_baseline_gabungan_tiga -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t01_baseline_gabungan_tiga.csv
+
+=== TIGA BASELINE DALAM SATU TABEL (VAL/TEST/FINAL) ===
+       baseline       split  macro_f1  micro_f1  weighted_f1  hamming  precision_macro  recall_macro
+  majority_rule   VAL(2022)    0.0000    0.0000       0.0000   0.2707           0.0000        0.0000
+  majority_rule  TEST(2023)    0.0000    0.0000       0.0000   0.3488           0.0000        0.0000
+  majority_rule FINAL(2024)    0.0000    0.0000       0.0000   0.3410           0.0000        0.0000
+prevalence_top1   VAL(2022)    0.0763    0.2260       0.0835   0.3385           0.0494        0.1667
+prevalence_top1  TEST(2023)    0.0786    0.1995       0.0695   0.4126           0.0514        0.1667
+prevalence_top1 FINAL(2024)    0.0784    0.2020       0.0707   0.4051           0.0513        0.1667
+       all_ones   VAL(2022)    0.4094    0.4261       0.4877   0.7293           0.2707        1.0000
+       all_ones  TEST(2023)    0.4802    0.5172       0.6231   0.6512           0.3488        1.0000
+       all_ones FINAL(2024)    0.4681    0.5085       0.6271   0.6590           0.3410        1.0000
+
+all-ones Macro F1 per split (referensi delta model):
+split
+VAL(2022)      0.4094
+TEST(2023)     0.4802
+FINAL(2024)    0.4681
 
 
-======================================================================
-CELL 46
+CELL 50
 ======================================================================
 Random 80/20 split holdout Macro F1 (LogReg, reference only): 0.5814
 
 
+CELL 52
 ======================================================================
-CELL 48
-======================================================================
-Models used for comparison: ['LogReg_OVR', 'RandomForest', 'ExtraTrees', 'HistGB']
-NOTE: XGBoost and/or LightGBM were not detected -- install requirements.txt for the complete 6-model comparison (LogReg, RandomForest, ExtraTrees, HistGB, XGBoost, LightGBM).
+TabPFN terdeteksi: False | di luar roster utama (HAS_TABPFN_MAIN=False)
+Chain_LogReg di luar roster utama (HAS_CHAIN_MAIN=False)
+Roster utama: ['LogReg_OVR', 'RandomForest', 'ExtraTrees', 'HistGB', 'XGBoost', 'LightGBM', 'CatBoost', 'LinearSVM']
+
        model       split  macro_f1  micro_f1  weighted_f1  hamming  precision_macro  recall_macro
   LogReg_OVR   VAL(2022)    0.5192    0.5525       0.5652   0.3150           0.4222        0.7174
   LogReg_OVR  TEST(2023)    0.4943    0.5652       0.6097   0.3781           0.4252        0.6741
@@ -500,23 +621,118 @@ RandomForest FINAL(2024)    0.3971    0.5481       0.5431   0.3102           0.4
   ExtraTrees   VAL(2022)    0.3383    0.4958       0.4472   0.2547           0.4623        0.3367
   ExtraTrees  TEST(2023)    0.3630    0.5775       0.5374   0.2628           0.4630        0.3317
   ExtraTrees FINAL(2024)    0.3421    0.5311       0.5001   0.2876           0.4414        0.3137
-      HistGB   VAL(2022)    0.3879    0.5115       0.4811   0.2599           0.4465        0.3853
-      HistGB  TEST(2023)    0.4171    0.5870       0.5642   0.2692           0.4960        0.3877
-      HistGB FINAL(2024)    0.3750    0.5392       0.5222   0.2902           0.4506        0.3449
+      HistGB   VAL(2022)    0.3904    0.5068       0.4764   0.2566           0.4592        0.3801
+      HistGB  TEST(2023)    0.4221    0.5967       0.5696   0.2630           0.4960        0.3935
+      HistGB FINAL(2024)    0.3612    0.5301       0.5120   0.2942           0.4138        0.3322
+     XGBoost   VAL(2022)    0.4375    0.5241       0.5067   0.2599           0.4580        0.4378
+     XGBoost  TEST(2023)    0.4576    0.6007       0.5844   0.2669           0.5018        0.4326
+     XGBoost FINAL(2024)    0.4022    0.5483       0.5374   0.2899           0.4460        0.3747
+    LightGBM   VAL(2022)    0.4383    0.5261       0.5106   0.2688           0.4471        0.4526
+    LightGBM  TEST(2023)    0.4690    0.6003       0.5902   0.2695           0.5069        0.4452
+    LightGBM FINAL(2024)    0.3924    0.5394       0.5308   0.3009           0.4242        0.3739
+    CatBoost   VAL(2022)    0.3914    0.5036       0.4721   0.2618           0.4777        0.3860
+    CatBoost  TEST(2023)    0.4247    0.5877       0.5610   0.2759           0.4516        0.4151
+    CatBoost FINAL(2024)    0.4250    0.5545       0.5432   0.2961           0.4384        0.4274
+   LinearSVM   VAL(2022)    0.2709    0.4637       0.3950   0.2571           0.2622        0.2812
+   LinearSVM  TEST(2023)    0.2737    0.4722       0.4262   0.2999           0.3230        0.2544
+   LinearSVM FINAL(2024)    0.2434    0.4416       0.3985   0.3159           0.2670        0.2326
+[table] t03_performa_roster_8model -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t03_performa_roster_8model.csv
 
-Best model by VAL(2022) Macro F1 (selected using VALIDATION only, never 2024): LogReg_OVR
-OK: 4 model aktif sesuai narasi.
+[table] t04_pembobotan_sebelum_sesudah -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t04_pembobotan_sebelum_sesudah.csv
+
+=== PEMBOTAN SEBELUM vs SESUDAH (HistGB/XGBoost/CatBoost) ===
+   model       split  macro_f1_sebelum  macro_f1_sesudah   delta
+  HistGB   VAL(2022)            0.3879            0.3904  0.0025
+  HistGB  TEST(2023)            0.4171            0.4221  0.0050
+  HistGB FINAL(2024)            0.3750            0.3612 -0.0138
+ XGBoost   VAL(2022)            0.4364            0.4375  0.0011
+ XGBoost  TEST(2023)            0.4469            0.4576  0.0106
+ XGBoost FINAL(2024)            0.3877            0.4022  0.0145
+CatBoost   VAL(2022)            0.3698            0.3914  0.0216
+CatBoost  TEST(2023)            0.4205            0.4247  0.0042
+CatBoost FINAL(2024)            0.3863            0.4250  0.0387
+Catatan: LogReg/RF/ExtraTrees/LightGBM/LinearSVM sudah balanced sejak awal (class_weight) -> tidak masuk tabel ini; perlakuan kini setara di 8 model.
 
 
+Best model by VAL(2022) PR-AUC makro (bebas threshold; selected using VALIDATION only, never 2024): LightGBM
+[table] t01_model_dikurangi_all_ones -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t01_model_dikurangi_all_ones.csv
+
+=== MACRO F1 MODEL DIKURANGI MACRO F1 ALL-ONES ===
+split         VAL(2022) minus all_ones  TEST(2023) minus all_ones  FINAL(2024) minus all_ones
+model                                                                                        
+CatBoost                       -0.0180                    -0.0555                     -0.0431
+ExtraTrees                     -0.0711                    -0.1172                     -0.1260
+HistGB                         -0.0190                    -0.0581                     -0.1070
+LightGBM                        0.0289                    -0.0112                     -0.0757
+LinearSVM                      -0.1385                    -0.2065                     -0.2247
+LogReg_OVR                      0.1097                     0.0141                     -0.0454
+RandomForest                    0.0053                    -0.0480                     -0.0710
+XGBoost                         0.0281                    -0.0226                     -0.0659
+Semua angka > 0 berarti model mengalahkan tebakan semua-positif pada periode itu.
+OK: 8 model aktif sesuai narasi 8-model.
+
+
+=== B4: AMBANG PER LABEL (tuned di VAL 2022, dibanding 0.5) ===
+threshold: {'Data theft': 0.13, 'Data theft & Doxing': 0.08, 'Disruption': 0.12, 'Hijacking with Misuse': 0.08, 'Hijacking without Misuse': 0.1, 'Ransomware': 0.06}
+
+[table] t04_ambang_model_terbaik_B4 -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t04_ambang_model_terbaik_B4.csv
+      split  macro_f1@0.5  macro_f1@tuned
+  VAL(2022)        0.4383          0.5499
+ TEST(2023)        0.4690          0.5416
+FINAL(2024)        0.3924          0.4585
+Catatan: tuned di VAL; angka VAL(2022)@tuned optimistik (in-sample tuning).
+
+[table] t04_ambang_per_label_semua_model -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t04_ambang_per_label_semua_model.csv
+
+=== B4b: MACRO F1 @0.5 vs @TUNED PER MODEL (VAL, TEST) ===
+             macro_f1@0.5           macro_f1@tuned          
+split          TEST(2023) VAL(2022)     TEST(2023) VAL(2022)
+model                                                       
+CatBoost           0.4247    0.3914         0.5588    0.5496
+ExtraTrees         0.3626    0.3376         0.5544    0.5542
+HistGB             0.4221    0.3904         0.5412    0.5281
+LightGBM           0.4690    0.4383         0.5416    0.5499
+LinearSVM          0.2737    0.2709         0.5274    0.5509
+LogReg_OVR         0.4943    0.5192         0.5186    0.5545
+RandomForest       0.4317    0.4136         0.5626    0.5561
+XGBoost            0.4576    0.4375         0.5572    0.5390
+Catatan KRITIS: angka VAL(2022)@tuned OPTIMISTIK (in-sample: ambang dipilih di VAL lalu VAL dipakai menilai). Angka TEST(2023)@tuned adalah estimasi out-of-sample yang sah. FINAL(2024) sengaja TIDAK masuk tabel ini (tidak dipakai untuk keputusan apa pun).
+[table] t02_T0_daftar_kolom_turunan -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t02_T0_daftar_kolom_turunan.csv
+
+=== B5: SKENARIO T0 vs T1 (T0_COLS GLOBAL) ===
+T0 (early-only): 54 fitur | T1 (early+delayed): 84 fitur
+kolom_mentah_asal
+receiver_category       [receiver_category__Corporate Targets (corpora...
+receiver_regions        [region_ASIA, region_NATO, region_EUROPE, regi...
+receiver_subcategory    [receiver_subcategory__Advocacy / activists (e...
+source_disclosure                                   [source_disclosure_p]
+
+[table] t02_B5_T0_vs_T1 -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t02_B5_T0_vs_T1.csv
+split               FINAL(2024)  TEST(2023)  VAL(2022)
+scenario                                              
+T0 (awal-saja)           0.3296      0.3462     0.3900
+T1 (awal+tertunda)       0.3924      0.4690     0.4383
+Catatan: T0 = angka utama klaim klasifikasi dini; T1 = batas atas.
+
+
+CELL 54
 ======================================================================
-CELL 50
-======================================================================
-   0.3477      0.4131     0.5000
-Data theft & Doxing            0.1985      0.2560     0.4796
-Disruption                     0.5298      0.6733     0.6190
-Hijacking with Misuse          0.7780      0.7878     0.6634
-Hijacking without Misuse       0.2436      0.3092     0.4935
-Ransomware                     0.4389      0.5267     0.3594
+=== MACRO F1 DENGAN CI 95% (bootstrap 1000) ===
+             macro_f1  macro_f1_ci_lo  macro_f1_ci_hi
+split                                                
+FINAL(2024)    0.3924          0.3655          0.4204
+TEST(2023)     0.4690          0.4397          0.4973
+VAL(2022)      0.4383          0.3946          0.4811
+
+=== PER-LABEL F1 PER PERIODE ===
+split                     FINAL(2024)  TEST(2023)  VAL(2022)
+label                                                       
+Data theft                     0.3480      0.3624     0.4348
+Data theft & Doxing            0.2062      0.3404     0.3596
+Disruption                     0.5698      0.6920     0.6488
+Hijacking with Misuse          0.7610      0.7869     0.6414
+Hijacking without Misuse       0.1439      0.2239     0.3065
+Ransomware                     0.3256      0.4085     0.2388
 
 === PREVALENSI PER PERIODE (%%) ===
 split                     FINAL(2024)  TEST(2023)  VAL(2022)
@@ -531,146 +747,472 @@ Ransomware                       31.5        29.6        9.6
 === PERUBAHAN F1 2022 -> 2024 vs PERUBAHAN PREVALENSI ===
                           f1_2022  f1_2024  prev_2022  prev_2024  delta_f1  delta_prev_pp
 label                                                                                    
-Data theft                 0.5000   0.3477     0.2966     0.3076   -0.1523         1.0972
-Data theft & Doxing        0.4796   0.1985     0.1638     0.0844   -0.2811        -7.9436
-Disruption                 0.6190   0.5298     0.3757     0.4864   -0.0893        11.0703
-Hijacking with Misuse      0.6634   0.7780     0.4859     0.7439    0.1146        25.8044
-Hijacking without Misuse   0.4935   0.2436     0.2062     0.1087   -0.2499        -9.7488
-Ransomware                 0.3594   0.4389     0.0960     0.3147    0.0796        21.8690
+Data theft                 0.4348   0.3480     0.2966     0.3076   -0.0868         1.0972
+Data theft & Doxing        0.3596   0.2062     0.1638     0.0844   -0.1534        -7.9436
+Disruption                 0.6488   0.5698     0.3757     0.4864   -0.0791        11.0703
+Hijacking with Misuse      0.6414   0.7610     0.4859     0.7439    0.1196        25.8044
+Hijacking without Misuse   0.3065   0.1439     0.2062     0.1087   -0.1626        -9.7488
+Ransomware                 0.2388   0.3256     0.0960     0.3147    0.0868        21.8690
 
 Label dengan kenaikan prevalensi terbesar cenderung memperoleh delta_f1 positif semata-mata karena kelasnya lebih mudah ditebak, bukan karena model membaik.
 
 
-======================================================================
-CELL 51
-======================================================================
-
-
-======================================================================
-CELL 53
-======================================================================
-Walk-forward validation using best model (LogReg_OVR), restricted to test_year <= 2023:
- test_year  n_train  n_test  macro_f1  micro_f1
-      2011      158     140    0.4384    0.7173
-      2012      298     119    0.4193    0.6558
-      2013      417     147    0.4712    0.7376
-      2014      564     107    0.4485    0.7003
-      2015      671     131    0.4676    0.7282
-      2016      802     166    0.4861    0.7077
-      2017      968     135    0.4659    0.6918
-      2018     1103     120    0.5619    0.7459
-      2019     1223      91    0.4753    0.6474
-      2020     1314      71    0.4190    0.6250
-      2021     1385     160    0.4966    0.5568
-      2022     1545     354    0.5192    0.5525
-      2023     1899     723    0.5338    0.6027
-
-
-======================================================================
 CELL 56
 ======================================================================
-pair                                       TRAIN(<=2021) vs VAL(2022)  ...  TRAIN(<=2021) vs FINAL(2024)
-feature                                                                ...                              
-cyber_conflict_issue__Autonomy                                 0.0016  ...                        0.0075
-cyber_conflict_issue__Cyber-specific                           0.0142  ...                        0.0154
-cyber_conflict_issue__INFREQUENT                               0.0006  ...                        0.1133
-cyber_conflict_issue__International power                      0.0412  ...                        0.0330
-cyber_conflict_issue__MISSING_UNKNOWN                          0.0033  ...                        0.0532
-...                                                               ...  ...                           ...
-receiver_subcategory__Telecommunications                       0.0022  ...                        0.0001
-receiver_subcategory__Terrorist                                0.0049  ...                        0.0049
-receiver_subcategory__Transportation                           0.0038  ...                        0.0012
-source_disclosure_p                                            0.0268  ...                        0.1754
-zero_days_p                                                    0.0061  ...                        0.0567
+[table] t05_ci95_semua_model -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t05_ci95_semua_model.csv
+=== CI 95% BOOTSTRAP MACRO F1, SEMUA MODEL ===
+                macro_f1                            ci_lo                            ci_hi                     
+split        FINAL(2024) TEST(2023) VAL(2022) FINAL(2024) TEST(2023) VAL(2022) FINAL(2024) TEST(2023) VAL(2022)
+model                                                                                                          
+CatBoost          0.4250     0.4247    0.3914      0.3962     0.3976    0.3462      0.4530     0.4507    0.4341
+ExtraTrees        0.3421     0.3630    0.3383      0.3154     0.3404    0.3010      0.3674     0.3878    0.3762
+HistGB            0.3612     0.4221    0.3904      0.3335     0.3957    0.3474      0.3873     0.4479    0.4341
+LightGBM          0.3924     0.4690    0.4383      0.3636     0.4394    0.3943      0.4200     0.4982    0.4772
+LinearSVM         0.2434     0.2737    0.2709      0.2301     0.2586    0.2482      0.2569     0.2894    0.2928
+LogReg_OVR        0.4227     0.4943    0.5192      0.4015     0.4759    0.4895      0.4425     0.5119    0.5461
+RandomForest      0.3971     0.4322    0.4147      0.3681     0.4078    0.3695      0.4269     0.4578    0.4541
+XGBoost           0.4022     0.4576    0.4375      0.3728     0.4281    0.3938      0.4318     0.4893    0.4811
+Catatan: FINAL(2024) = EKSPLORATIF (dilaporkan, tidak dipakai memilih).
 
-[69 rows x 4 columns]
+[table] t05_auroc_prauc_per_label_semua_model -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t05_auroc_prauc_per_label_semua_model.csv
+=== AUROC & PR-AUC MAKRO PER MODEL ===
+             auroc_macro                      pr_auc_macro                     
+split        FINAL(2024) TEST(2023) VAL(2022)  FINAL(2024) TEST(2023) VAL(2022)
+model                                                                          
+CatBoost          0.6348     0.6939    0.7360       0.4269     0.4738    0.4527
+ExtraTrees        0.6248     0.6817    0.7279       0.4135     0.4467    0.4317
+HistGB            0.6289     0.6931    0.7411       0.4272     0.4850    0.4730
+LightGBM          0.6218     0.7023    0.7490       0.4206     0.4917    0.4746
+LinearSVM         0.5848     0.6581    0.7331       0.3862     0.4625    0.4548
+LogReg_OVR        0.5832     0.6620    0.7400       0.3872     0.4633    0.4538
+RandomForest      0.6287     0.6890    0.7458       0.4173     0.4554    0.4525
+XGBoost           0.6423     0.7087    0.7403       0.4344     0.4943    0.4650
+Catatan: label dengan satu kelas di split (auroc NaN) dikecualikan dari rata-rata makro; FINAL(2024) = EKSPLORATIF.
 
 
+CELL 58
 ======================================================================
+[table] t09_acak_30seed_logreg -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t09_acak_30seed_logreg.csv
+[table] t09_acak_vs_temporal -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t09_acak_vs_temporal.csv
+=== 30 SEED ACAK 80/20 vs TEMPORAL VAL ===
+                      metode   n  macro_f1_rata2  ci_lo  ci_hi
+acak 80/20 (30 seed, LogReg)  30          0.5818 0.5649 0.5990
+temporal VAL(2022), LightGBM 354          0.4383 0.3943 0.4772
+Selisih (acak - temporal) = +0.1435
+CATATAN KRITIS: split acak mencakup SEMUA tahun (termasuk 2023 & 2024) di fold ujinya -> kebocoran waktu; skor acak bukan estimasi generalisasi temporal, hanya penanda besarnya keuntungan yang diberi pembagian acak.
+
+
 CELL 59
 ======================================================================
-split         VAL(2022)  TEST(2023)  ...  drop_2024  rel_drop_2024_pct
-model                                ...                              
-ExtraTrees       0.3383      0.3630  ...    -0.0038            -1.1268
-HistGB           0.3879      0.4171  ...     0.0129             3.3345
-LogReg_OVR       0.5192      0.4943  ...     0.0964            18.5713
-RandomForest     0.4147      0.4322  ...     0.0176             4.2422
+[fig] fig_perf_by_split -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\figures\fig_perf_by_split.png (+PDF)
 
-[4 rows x 7 columns]
+[figure: image/png output present]
 
-
-======================================================================
 CELL 61
 ======================================================================
-rop_komposisi  drop_kualitas
-  LogReg_OVR  TEST(2023)        0.5192        0.4943               0.4424      0.0248          0.0768        -0.0520
-  LogReg_OVR FINAL(2024)        0.5192        0.4227               0.3856      0.0964          0.1336        -0.0371
-RandomForest  TEST(2023)        0.4147        0.4322               0.3783     -0.0175          0.0365        -0.0540
-RandomForest FINAL(2024)        0.4147        0.3971               0.3455      0.0176          0.0692        -0.0516
-  ExtraTrees  TEST(2023)        0.3383        0.3630               0.3161     -0.0247          0.0222        -0.0469
-  ExtraTrees FINAL(2024)        0.3383        0.3421               0.3003     -0.0038          0.0380        -0.0418
-      HistGB  TEST(2023)        0.3879        0.4171               0.3644     -0.0292          0.0235        -0.0528
-      HistGB FINAL(2024)        0.3879        0.3750               0.3234      0.0129          0.0645        -0.0516
+[table] t06_walkforward_kelipatan_lolos_gugur -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t06_walkforward_kelipatan_lolos_gugur.csv
+[table] t06_positif_per_label_per_lipatan -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t06_positif_per_label_per_lipatan.csv
+Aturan kelayakan: latih>=150, uji>=20, tiap label>=10 positif
+Lipatan lolos: 2/24 | gugur: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021]
+
+=== JUMLAH POSITIF PER LABEL PER LIPATAN (ditandai lulus/tidak) ===
+test_year                 2000  2001  2002  2003  2004  2005  2006  2007  2008  2009  2010  2011  2012  2013  2014  2015  2016  2017  2018  2019  2020  2021  2022  2023
+label                                                                                                                                                                   
+Data theft                   0     1     1     1     2     2    12    19    17    22    23    37    36    32    38    59    56    76    76    58    42    64   105   223
+Data theft & Doxing          0     0     0     0     0     0     0     0     2     1     2    24    19    32    14    16    41    10     7     4     4    21    58    88
+Disruption                   3     5     0     0     2     2     2    11    10     8    10    84    64    92    60    54    75    35    28    20     9    32   133   384
+Hijacking with Misuse        0     1     0     0     1     1     1     3     1     4     5    12    21    19    29    43    50    72    68    60    49    83   172   522
+Hijacking without Misuse     0     0     0     1     0     0     2     0     0     2     1     2     6     3     3     4     2     9     3    11    16    47    73    82
+Ransomware                   0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     6     2     3     4     9    34   214
+
+=== STATUS LIPATAN ===
+ test_year  n_train  n_test  min_pos_label  lulus_latih_uji  lulus_min_pos  lolos
+      2000        0       3              0            False          False  False
+      2001        3       6              0            False          False  False
+      2002        9       1              0            False          False  False
+      2003       10       2              0            False          False  False
+      2004       12       4              0            False          False  False
+      2005       16       4              0            False          False  False
+      2006       20      14              0            False          False  False
+      2007       34      30              0            False          False  False
+      2008       64      29              0            False          False  False
+      2009       93      31              0            False          False  False
+      2010      124      34              0            False          False  False
+      2011      158     140              0             True          False  False
+      2012      298     119              0             True          False  False
+      2013      417     147              0             True          False  False
+      2014      564     107              0             True          False  False
+      2015      671     131              0             True          False  False
+      2016      802     166              0             True          False  False
+      2017      968     135              6             True          False  False
+      2018     1103     120              2             True          False  False
+      2019     1223      91              3             True          False  False
+      2020     1314      71              4             True          False  False
+      2021     1385     160              9             True          False  False
+      2022     1545     354             10             True           True   True
+      2023     1899     723             10             True           True   True
+
+Walk-forward Macro F1 (hanya lipatan yang lolos), model terbaik LightGBM
+ test_year  n_train  n_test  min_pos_label  lulus_latih_uji  lulus_min_pos  lolos  macro_f1  micro_f1
+      2022     1545     354             10             True           True   True    0.4383    0.5261
+      2023     1899     723             10             True           True   True    0.5221    0.6277
+
+[table] t06_walkforward_varian_eligible_labels -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t06_walkforward_varian_eligible_labels.csv
+
+=== VARIAN SENSITIVITAS: Macro F1 atas label eligible (>= 10 positif) ===
+Fold terhitung: 13 (varian utama: 2)
+ test_year  n_train  n_test  min_pos_label  macro_f1
+      2011      158     140             10    0.5194
+      2012      298     119             10    0.5130
+      2013      417     147             10    0.6028
+      2014      564     107             10    0.5809
+      2015      671     131             10    0.6165
+      2016      802     166             10    0.5870
+      2017      968     135             10    0.6137
+      2018     1103     120             10    0.7820
+      2019     1223      91             10    0.5981
+      2020     1314      71             10    0.5632
+      2021     1385     160             10    0.3585
+      2022     1545     354             10    0.4383
+      2023     1899     723             10    0.5221
+Catatan: label dengan <10 positif di fold itu dikecualikan dari makro pada varian ini; angka utama (fold gugur bila ada label <10) tetap di tabel sebelumnya.
+
+[fig] fig_walkforward -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\figures\fig_walkforward.png (+PDF)
+
+[figure: image/png output present]
+
+=== ROLLING-ORIGIN EPISODES (test_year <= 2023) ===
+n episodes = 30 | horizons: [1, 2, 3] | test years: [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]
+
+[table] t06_episodes_rolling_origin_2024_luar -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t06_episodes_rolling_origin_2024_luar.csv
+
+=== EPISODES UTAMA (hingga 2023) ===
+ horizon  train_end  test_year  macro_f1
+       1       2012       2013    0.4019
+       1       2013       2014    0.3872
+       1       2014       2015    0.4110
+       1       2015       2016    0.5025
+       1       2016       2017    0.4299
+       1       2017       2018    0.4465
+       1       2018       2019    0.5297
+       1       2019       2020    0.4150
+       1       2020       2021    0.3265
+       1       2021       2022    0.4383
+       1       2022       2023    0.5221
+       2       2012       2014    0.3463
+       2       2013       2015    0.3947
+       2       2014       2016    0.3828
+       2       2015       2017    0.4110
+       2       2016       2018    0.4461
+       2       2017       2019    0.4136
+       2       2018       2020    0.3295
+       2       2019       2021    0.2855
+       2       2020       2022    0.4025
+       2       2021       2023    0.4690
+       3       2012       2015    0.3975
+       3       2013       2016    0.3777
+       3       2014       2017    0.3877
+       3       2015       2018    0.4634
+       3       2016       2019    0.3247
+       3       2017       2020    0.3378
+       3       2018       2021    0.3026
+       3       2019       2022    0.4077
+       3       2020       2023    0.3564
+
+[table] t06_episodes_2024_EKSPLORATIF -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t06_episodes_2024_EKSPLORATIF.csv
+
+=== PANEL EKSPLORATIF: EPISODE DENGAN TEST YEAR 2024 (di luar inferensi H1) ===
+ horizon  train_end  test_year  macro_f1
+       1       2023       2024    0.4876
+       2       2022       2024    0.4361
+       3       2021       2024    0.3924
+
+
+=== H1 ROLLING-ORIGIN (inferensi episode, test_year <= 2023) ===
+referensi VAL(2022) Macro F1 (LightGBM) = 0.4383
+kemiringan decline vs horizon = +0.0328 per tahun (SESOI = 0.02)
+CI 95% block bootstrap per tahun uji = [+0.0125, +0.0544]
+H1 didukung (CI-bawah > 0 DAN slope >= SESOI)? True
+
+
+CELL 64
+======================================================================
+pair                                       TRAIN(<=2021) vs VAL(2022)  \
+feature                                                                 
+cyber_conflict_issue__Autonomy                                 0.0016   
+cyber_conflict_issue__Cyber-specific                           0.0142   
+cyber_conflict_issue__INFREQUENT                               0.0006   
+cyber_conflict_issue__International power                      0.0412   
+cyber_conflict_issue__MISSING_UNKNOWN                          0.0033   
+...                                                               ...   
+receiver_subcategory__Telecommunications                       0.0022   
+receiver_subcategory__Terrorist                                0.0049   
+receiver_subcategory__Transportation                           0.0038   
+source_disclosure_p                                            0.0268   
+zero_days_p                                                    0.0061   
+
+pair                                       VAL(2022) vs TEST(2023)  \
+feature                                                              
+cyber_conflict_issue__Autonomy                              0.0004   
+cyber_conflict_issue__Cyber-specific                        0.0000   
+cyber_conflict_issue__INFREQUENT                            0.0010   
+cyber_conflict_issue__International power                   0.0735   
+cyber_conflict_issue__MISSING_UNKNOWN                       0.0746   
+...                                                            ...   
+receiver_subcategory__Telecommunications                    0.0000   
+receiver_subcategory__Terrorist                             0.0000   
+receiver_subcategory__Transportation                        0.0000   
+source_disclosure_p                                         0.0654   
+zero_days_p                                                 0.0045   
+
+pair                                       TEST(2023) vs FINAL(2024)  \
+feature                                                                
+cyber_conflict_issue__Autonomy                                0.0014   
+cyber_conflict_issue__Cyber-specific                          0.0000   
+cyber_conflict_issue__INFREQUENT                              0.0890   
+cyber_conflict_issue__International power                     0.0128   
+cyber_conflict_issue__MISSING_UNKNOWN                         0.0102   
+...                                                              ...   
+receiver_subcategory__Telecommunications                      0.0009   
+receiver_subcategory__Terrorist                               0.0000   
+receiver_subcategory__Transportation                          0.0007   
+source_disclosure_p                                           0.0228   
+zero_days_p                                                   0.0484   
+
+pair                                       TRAIN(<=2021) vs TEST(2023)  \
+feature                                                                  
+cyber_conflict_issue__Autonomy                                  0.0033   
+cyber_conflict_issue__Cyber-specific                            0.0157   
+cyber_conflict_issue__INFREQUENT                                0.0031   
+cyber_conflict_issue__International power                       0.0049   
+cyber_conflict_issue__MISSING_UNKNOWN                           0.1082   
+...                                                                ...   
+receiver_subcategory__Telecommunications                        0.0016   
+receiver_subcategory__Terrorist                                 0.0049   
+receiver_subcategory__Transportation                            0.0038   
+source_disclosure_p                                             0.0918   
+zero_days_p                                                     0.0057   
+
+pair                                       TRAIN(<=2021) vs FINAL(2024)  
+feature                                                                  
+cyber_conflict_issue__Autonomy                                   0.0075  
+cyber_conflict_issue__Cyber-specific                             0.0154  
+cyber_conflict_issue__INFREQUENT                                 0.1133  
+cyber_conflict_issue__International power                        0.0330  
+cyber_conflict_issue__MISSING_UNKNOWN                            0.0532  
+...                                                                 ...  
+receiver_subcategory__Telecommunications                         0.0001  
+receiver_subcategory__Terrorist                                  0.0049  
+receiver_subcategory__Transportation                             0.0012  
+source_disclosure_p                                              0.1754  
+zero_days_p                                                      0.0567  
+
+[69 rows x 5 columns]
+
+[fig] fig_shift_heatmap -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\figures\fig_shift_heatmap.png (+PDF)
+
+[figure: image/png output present]
+[table] t07_ringkasan_lintas_fitur_jsd_psi -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t07_ringkasan_lintas_fitur_jsd_psi.csv
+[table] t07_shift_per_kolom_lengkap -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t07_shift_per_kolom_lengkap.csv
+
+=== RINGKASAN SHIFT LINTAS FITUR MENTAH (per pasangan periode) ===
+                        pair        metric  rata2  median  maksimum                                                                                                                                fitur_teratas
+   TEST(2023) vs FINAL(2024) JS_divergence 0.0057  0.0009    0.0890                   zero_days_p=0.0484; incident_type=0.0299; source_disclosure=0.0228; mitre_initial_access=0.0168; initiator_category=0.0139
+   TEST(2023) vs FINAL(2024)           PSI 0.0346  0.0051    0.6133                 zero_days_p=0.3301; incident_type=0.1762; source_disclosure=0.1301; mitre_initial_access=0.1006; cyber_conflict_issue=0.0811
+TRAIN(<=2021) vs FINAL(2024) JS_divergence 0.0392  0.0105    0.4769      incident_type=0.3351; initiator_category=0.2277; source_disclosure=0.1754; offline_conflict_level=0.1087; offline_conflict_issue=0.0601
+TRAIN(<=2021) vs FINAL(2024)           PSI 0.2621  0.0752    3.4957      incident_type=2.4724; initiator_category=1.4026; source_disclosure=1.0601; offline_conflict_level=0.7443; offline_conflict_issue=0.4142
+ TRAIN(<=2021) vs TEST(2023) JS_divergence 0.0333  0.0101    0.3918      incident_type=0.3321; initiator_category=0.1601; offline_conflict_level=0.1304; source_disclosure=0.0918; offline_conflict_issue=0.0513
+ TRAIN(<=2021) vs TEST(2023)           PSI 0.2246  0.0583    2.9298      incident_type=2.9298; initiator_category=0.9640; offline_conflict_level=0.9487; source_disclosure=0.5311; offline_conflict_issue=0.3461
+  TRAIN(<=2021) vs VAL(2022) JS_divergence 0.0236  0.0055    0.1422 incident_type=0.1422; offline_conflict_level=0.1362; mitre_initial_access=0.1227; offline_conflict_issue=0.0465; cyber_conflict_issue=0.0274
+  TRAIN(<=2021) vs VAL(2022)           PSI 0.1445  0.0375    0.8919 incident_type=0.8919; offline_conflict_level=0.8624; mitre_initial_access=0.8170; offline_conflict_issue=0.2800; cyber_conflict_issue=0.1698
+     VAL(2022) vs TEST(2023) JS_divergence 0.0191  0.0046    0.1381      incident_type=0.1381; offline_conflict_level=0.0929; initiator_category=0.0713; source_disclosure=0.0654; offline_conflict_issue=0.0320
+     VAL(2022) vs TEST(2023)           PSI 0.1157  0.0263    1.2066      incident_type=1.2066; offline_conflict_level=0.5580; initiator_category=0.4084; source_disclosure=0.3745; offline_conflict_issue=0.1832
+
+
+=== C1: JSD KOMBINASI LABEL (CI 95% + ambang permutasi) ===
+                        pair    JSD  CI_lo  CI_hi  perm_floor_95  detected
+  TRAIN(<=2021) vs VAL(2022) 0.1422 0.1198 0.1878         0.0236      True
+     VAL(2022) vs TEST(2023) 0.1381 0.1205 0.1868         0.0326      True
+   TEST(2023) vs FINAL(2024) 0.0299 0.0279 0.0579         0.0217      True
+ TRAIN(<=2021) vs TEST(2023) 0.3321 0.3082 0.3656         0.0142      True
+TRAIN(<=2021) vs FINAL(2024) 0.3351 0.3083 0.3735         0.0159      True
+
+
+=== C2: CLASSIFIER TWO-SAMPLE TEST (AUC ~0.5 = tak terdeteksi) ===
+                        pair                        view    AUC  AUC_sd  shift_detected
+  TRAIN(<=2021) vs VAL(2022)                isi (values) 0.8978  0.0866            True
+  TRAIN(<=2021) vs VAL(2022) isi tanpa sentinel MISSING_ 0.8827  0.0774            True
+  TRAIN(<=2021) vs VAL(2022)        mask (observability) 0.6579  0.0689            True
+  TRAIN(<=2021) vs VAL(2022)         gabungan (isi+mask) 0.8980  0.0869            True
+     VAL(2022) vs TEST(2023)                isi (values) 0.7592  0.0761            True
+     VAL(2022) vs TEST(2023) isi tanpa sentinel MISSING_ 0.7521  0.0687            True
+     VAL(2022) vs TEST(2023)        mask (observability) 0.6831  0.0715            True
+     VAL(2022) vs TEST(2023)         gabungan (isi+mask) 0.7593  0.0758            True
+   TEST(2023) vs FINAL(2024)                isi (values) 0.6591  0.1041           False
+   TEST(2023) vs FINAL(2024) isi tanpa sentinel MISSING_ 0.6712  0.1013           False
+   TEST(2023) vs FINAL(2024)        mask (observability) 0.5944  0.1114           False
+   TEST(2023) vs FINAL(2024)         gabungan (isi+mask) 0.6594  0.1048           False
+ TRAIN(<=2021) vs TEST(2023)                isi (values) 0.9517  0.0489            True
+ TRAIN(<=2021) vs TEST(2023) isi tanpa sentinel MISSING_ 0.9274  0.0560            True
+ TRAIN(<=2021) vs TEST(2023)        mask (observability) 0.7337  0.0634            True
+ TRAIN(<=2021) vs TEST(2023)         gabungan (isi+mask) 0.9507  0.0495            True
+TRAIN(<=2021) vs FINAL(2024)                isi (values) 0.9498  0.0515            True
+TRAIN(<=2021) vs FINAL(2024) isi tanpa sentinel MISSING_ 0.9308  0.0245            True
+TRAIN(<=2021) vs FINAL(2024)        mask (observability) 0.6652  0.0877           False
+TRAIN(<=2021) vs FINAL(2024)         gabungan (isi+mask) 0.9493  0.0525            True
+[table] t07_c2st_4_tampilan -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t07_c2st_4_tampilan.csv
+
+
+=== C3: MISSINGNESS DRIFT (rate + CI 95%) ===
+               feature  TRAIN(<=2021) TRAIN(<=2021)_CI  VAL(2022)  VAL(2022)_CI  TEST(2023) TEST(2023)_CI  FINAL(2024) FINAL(2024)_CI
+  cyber_conflict_issue          0.331    [0.309,0.353]      0.401 [0.347,0.455]       0.726 [0.692,0.758]        0.827  [0.800,0.853]
+offline_conflict_issue          0.669    [0.645,0.693]      0.494 [0.442,0.548]       0.793 [0.763,0.822]        0.858  [0.835,0.886]
+    initiator_category          0.182    [0.163,0.200]      0.282 [0.229,0.328]       0.472 [0.434,0.512]        0.591  [0.555,0.628]
+  mitre_initial_access          0.945    [0.933,0.957]      0.630 [0.580,0.684]       0.786 [0.755,0.816]        0.861  [0.835,0.886]
+
+
+=== C4: AUDIT VERSI DATASET (Zenodo) === 7 record ditemukan
+EXTERNAL_VALIDATION (dilaporkan di Lampiran Modul B) = True
+
+
+CELL 66
+======================================================================
+[table] t07_kurva_missingness_per_tahun -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t07_kurva_missingness_per_tahun.csv
+=== MISSINGNESS PER TAHUN (%), POPULASI MODEL ===
+ year   n  cyber_conflict_issue  offline_conflict_issue  initiator_category  mitre_initial_access  zero_days
+ 2015 131                  29.8                    60.3                15.3                  97.7        0.0
+ 2016 166                  22.9                    73.5                13.3                  99.4        0.0
+ 2017 135                  45.2                    72.6                23.0                  95.6        3.0
+ 2018 120                  40.0                    72.5                20.8                  95.8        0.8
+ 2019  91                  33.0                    59.3                18.7                  91.2        6.6
+ 2020  71                  35.2                    62.0                22.5                  77.5        1.4
+ 2021 160                  36.9                    65.0                30.6                  73.1        0.0
+ 2022 354                  40.1                    49.4                27.7                  63.0        3.1
+ 2023 723                  72.6                    79.3                47.0                  78.6        1.8
+ 2024 699                  82.5                    85.8                58.9                  86.1       14.0
+Pola non-monoton (contoh): mitre_initial_access turun tajam lalu naik lagi; zero_days loncat di 2024 -- bukan tren linear, sehingga imputasi/tren-tren monotonik tidak cocok untuk fitur ini.
+
+[fig] fig_missingness_curve_per_year -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\figures\fig_missingness_curve_per_year.png (+PDF)
+      caption: Missingness per tahun (2015-2024) for five key features; non-monotonic patterns rule out linear trend imputation.
+
+[figure: image/png output present]
+
+CELL 69
+======================================================================
+split         VAL(2022)  TEST(2023)  FINAL(2024)  drop_2023  \
+model                                                         
+CatBoost         0.3914      0.4247       0.4250    -0.0333   
+ExtraTrees       0.3383      0.3630       0.3421    -0.0247   
+HistGB           0.3904      0.4221       0.3612    -0.0317   
+LightGBM         0.4383      0.4690       0.3924    -0.0307   
+LinearSVM        0.2709      0.2737       0.2434    -0.0028   
+LogReg_OVR       0.5192      0.4943       0.4227     0.0248   
+RandomForest     0.4147      0.4322       0.3971    -0.0175   
+XGBoost          0.4375      0.4576       0.4022    -0.0200   
+
+split         rel_drop_2023_pct  drop_2024  rel_drop_2024_pct  
+model                                                          
+CatBoost                -8.5125    -0.0336            -8.5859  
+ExtraTrees              -7.2979    -0.0038            -1.1268  
+HistGB                  -8.1205     0.0293             7.4958  
+LightGBM                -7.0071     0.0459            10.4736  
+LinearSVM               -1.0300     0.0275            10.1375  
+LogReg_OVR               4.7782     0.0964            18.5713  
+RandomForest            -4.2238     0.0176             4.2422  
+XGBoost                 -4.5789     0.0354             8.0807  
+
+[fig] fig_robustness_drop -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\figures\fig_robustness_drop.png (+PDF)
+
+[figure: image/png output present]
+
+CELL 71
+======================================================================
+=== DEKOMPOSISI DROP MACRO F1 ===
+       model       split  macro_f1_ref  macro_f1_raw  macro_f1_reweighted  drop_total  drop_kualitas  drop_komposisi
+  LogReg_OVR  TEST(2023)        0.5192        0.4943               0.4424      0.0248         0.0768         -0.0520
+  LogReg_OVR FINAL(2024)        0.5192        0.4227               0.3856      0.0964         0.1336         -0.0371
+RandomForest  TEST(2023)        0.4147        0.4322               0.3783     -0.0175         0.0365         -0.0540
+RandomForest FINAL(2024)        0.4147        0.3971               0.3455      0.0176         0.0692         -0.0516
+  ExtraTrees  TEST(2023)        0.3383        0.3630               0.3161     -0.0247         0.0222         -0.0469
+  ExtraTrees FINAL(2024)        0.3383        0.3421               0.3003     -0.0038         0.0380         -0.0418
+      HistGB  TEST(2023)        0.3904        0.4221               0.3656     -0.0317         0.0248         -0.0565
+      HistGB FINAL(2024)        0.3904        0.3612               0.3085      0.0293         0.0819         -0.0527
+     XGBoost  TEST(2023)        0.4375        0.4576               0.3981     -0.0200         0.0394         -0.0594
+     XGBoost FINAL(2024)        0.4375        0.4022               0.3510      0.0354         0.0866         -0.0512
+    LightGBM  TEST(2023)        0.4383        0.4690               0.4151     -0.0307         0.0232         -0.0539
+    LightGBM FINAL(2024)        0.4383        0.3924               0.3482      0.0459         0.0901         -0.0442
+    CatBoost  TEST(2023)        0.3914        0.4247               0.3757     -0.0333         0.0157         -0.0490
+    CatBoost FINAL(2024)        0.3914        0.4250               0.3891     -0.0336         0.0023         -0.0359
+   LinearSVM  TEST(2023)        0.2709        0.2737               0.2460     -0.0028         0.0249         -0.0277
+   LinearSVM FINAL(2024)        0.2709        0.2434               0.2158      0.0275         0.0551         -0.0276
 
 Cek aditivitas (maks |error|): 0.00e+00
-Cek bahwa komponen kualitas tidak nol: maks |raw - reweighted| = 0.0540
+Cek bahwa komponen kualitas tidak nol: maks |raw - reweighted| = 0.0594
+Arah kualitas like-for-like (ref >= rew): 16/16 pasangan model x periode
+OK: identitas aditif terverifikasi; arah dilaporkan (bukan di-hard-assert).
 
 Rata-rata kontribusi komponen:
              drop_komposisi  drop_kualitas  pct_komposisi  pct_kualitas
 split                                                                  
-FINAL(2024)          0.0763        -0.0455        62.6331       37.3669
-TEST(2023)           0.0397        -0.0514        43.6018       56.3982
+FINAL(2024)         -0.0428         0.0696        38.0639       61.9361
+TEST(2023)          -0.0499         0.0329        60.2599       39.7401
 
 === VERDICT H1 (dihitung dari data, bukan narasi) ===
-Semua model turun monoton VAL>2023>2024 : False
-Rata-rata drop_kualitas FINAL(2024)    : -0.0455
-Rata-rata drop_komposisi FINAL(2024)   : +0.0763
+Mentah monoton turun (VAL>2023>2024)          : False
+Rata-rata kualitas like-for-like FINAL(2024)  : +0.0696 (>0 = model memburuk)
+Rata-rata efek komposisi FINAL(2024)          : -0.0428 (<0 = komposisi MENUTUPI)
+Kualitas menurun di SEMUA model x periode     : True
 
-H1 didukung? False
-Kriteria: semua model turun monoton DAN komponen kualitas > 0.
-Jika FALSE: penurunan yang teramati seluruhnya dijelaskan oleh perubahan komposisi label, bukan oleh degradasi model.
+H1 BARU (kualitas memburuk tersembunyi di balik metrik mentah)? True
+Kriteria: (ref-rew)>0 di semua model x periode DAN (rew-raw)<0 di semua model x periode.
+=> Model MEMBURUK, tetapi pergeseran komposisi label MENUTUPI sebagian penurunannya
+   pada metrik mentah. Metrik agregat menyembunyikan degradasi (masking effect).
 
 
-======================================================================
-CELL 63
+CELL 73
 ======================================================================
 === DEKOMPOSISI MISSINGNESS: delta Macro F1 saat fitur dibuang ===
                    feature  n_cols_dropped  missing_2024_pct  delta_VAL(2022)  delta_TEST(2023)  delta_FINAL(2024)
-      cyber_conflict_issue              12              82.6           0.0037            0.0027             0.0112
-    offline_conflict_issue              13              85.9          -0.0220           -0.0468            -0.0293
-offline_conflict_intensity               1              88.3          -0.0042            0.0047             0.0049
-        initiator_category               1              59.0          -0.0083           -0.0106            -0.0095
-      mitre_initial_access               1              86.1           0.0076            0.0035             0.0053
-                 zero_days               1              14.1          -0.0011            0.0014             0.0034
+      cyber_conflict_issue              12              82.6          -0.0029            0.0049             0.0234
+    offline_conflict_issue              13              85.9          -0.0499           -0.0770            -0.0553
+offline_conflict_intensity               1              88.3           0.0046           -0.0229            -0.0017
+        initiator_category               1              59.0          -0.0014           -0.0109             0.0083
+      mitre_initial_access               1              86.1          -0.0025           -0.0017             0.0102
+                 zero_days               1              14.1           0.0113            0.0166             0.0067
 
-Model penuh: {'VAL(2022)': 0.5192, 'TEST(2023)': 0.4943, 'FINAL(2024)': 0.4227}
+Model penuh: {'VAL(2022)': 0.4383, 'TEST(2023)': 0.469, 'FINAL(2024)': 0.3924}
 
 Fitur paling banyak hilang di 2024: offline_conflict_intensity (88.3%)
-Delta FINAL(2024) bila dibuang: +0.0049
-Penurunan bersifat mekanis (pembuangan memulihkan skor)? True
+Delta FINAL(2024) bila dibuang: -0.0017
+Penurunan bersifat mekanis (pembuangan memulihkan skor)? False
 
 
+CELL 75
 ======================================================================
-CELL 65
-======================================================================
+H2 memakai varian eligible-labels: 13 fold (varian utama hanya 2 fold)
 Fold walk-forward yang dipakai: [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]
 Pasangan fold: 12  (tahun 2011..2023)
 
+
 === H2: ASOSIASI SHIFT vs DROP (n=12) ===
-Spearman rho      = 0.6154
-p (Spearman)      = 0.0332
-p (permutation)   = 0.0376   [10.000 permutasi]
-Bootstrap 95% CI  = [0.0441, 0.8714]
+Spearman rho      = 0.4685
+p (Spearman)      = 0.1245
+p (permutation)   = 0.1240   [10.000 permutasi]
+Bootstrap 95% CI  = [-0.2689, 0.8462]
 Efek minimum terdeteksi (alpha=.05, power=.8): |rho| = 0.732
 
-H2 didukung? True
+H2 didukung? False
 Kriteria: CI tidak memuat 0 DAN p_permutation < 0.05 DAN rho > 0.
+Jika tidak lulus, H2 TIDAK didukung -- dan itu hasil yang sah untuk dilaporkan.
 
+[fig] fig_h2_shift_vs_drop -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\figures\fig_h2_shift_vs_drop.png (+PDF)
+      caption: H2: distribution shift vs. Macro F1 drop across 12 walk-forward fold pairs (year labelled at each point). Spearman \u03c1 = 0.469, permutation p = 0.124, bootstrap 95% CI [-0.269, 0.846].
 
+[figure: image/png output present]
+
+CELL 78
 ======================================================================
-CELL 68
-======================================================================
-Adaptation experiment uses: LogReg_OVR
+Adaptation experiment uses: LightGBM
 
 2023 total 723 | presisi-hari 644 | presisi-tahun 79
 
@@ -689,217 +1231,392 @@ B (semua, penalti)       0.2 145              0.0
 OK: varian A nol placeholder.
 
 
+CELL 79
 ======================================================================
-CELL 69
-======================================================================
-         0.4249
-        no_adaptation      0.20        0                   0.4940               0.4227
-   chronological_full      0.20      129                   0.5459               0.4742
-chronological_recency      0.20      129                   0.5686               0.4845
-    random_slice_full      0.20      129                   0.5629               0.4563
-      slice_2022_full      0.20      129                   0.5003               0.4219
+                strategy  fraction  k_added  remaining_2023_macro_f1  FINAL_2024_macro_f1
+           no_adaptation      0.00        0                   0.4739               0.3924
+           no_adaptation      0.01        0                   0.4716               0.3924
+      chronological_full      0.01        6                   0.4716               0.4038
+   chronological_recency      0.01        6                   0.4778               0.4036
+chronological_recency_5x      0.01        6                   0.4748               0.4054
+       random_slice_full      0.01        6                   0.4561               0.3860
+         slice_2022_full      0.01        6                   0.4691               0.3927
+           no_adaptation      0.05        0                   0.4708               0.3924
+      chronological_full      0.05       32                   0.4746               0.3958
+   chronological_recency      0.05       32                   0.4689               0.3860
+chronological_recency_5x      0.05       32                   0.4712               0.3940
+       random_slice_full      0.05       32                   0.5515               0.4412
+         slice_2022_full      0.05       32                   0.4572               0.3970
+           no_adaptation      0.10        0                   0.4653               0.3924
+      chronological_full      0.10       64                   0.5281               0.4266
+   chronological_recency      0.10       64                   0.5268               0.4131
+chronological_recency_5x      0.10       64                   0.5394               0.4294
+       random_slice_full      0.10       64                   0.5659               0.4493
+         slice_2022_full      0.10       64                   0.4920               0.4013
+           no_adaptation      0.20        0                   0.4701               0.3924
+      chronological_full      0.20      129                   0.5416               0.4718
+   chronological_recency      0.20      129                   0.5342               0.4510
+chronological_recency_5x      0.20      129                   0.5360               0.4649
+       random_slice_full      0.20      129                   0.6289               0.4648
+         slice_2022_full      0.20      129                   0.5065               0.4124
 
 === H3: KRONOLOGIS VS BASELINE (remaining 2023 Macro F1) ===
-strategy  chronological_full  chronological_recency  no_adaptation  random_slice_full  slice_2022_full
-fraction                                                                                              
-0.00                     NaN                    NaN         0.4919                NaN              NaN
-0.01                  0.5041                 0.5070         0.4932             0.4934           0.4971
-0.05                  0.5402                 0.5412         0.4972             0.5342           0.4971
-0.10                  0.5433                 0.5654         0.4923             0.5273           0.4958
-0.20                  0.5459                 0.5686         0.4940             0.5629           0.5003
+strategy  chronological_full  chronological_recency  chronological_recency_5x  no_adaptation  random_slice_full  slice_2022_full
+fraction                                                                                                                        
+0.00                     NaN                    NaN                       NaN         0.4739                NaN              NaN
+0.01                  0.4716                 0.4778                    0.4748         0.4716             0.4561           0.4691
+0.05                  0.4746                 0.4689                    0.4712         0.4708             0.5515           0.4572
+0.10                  0.5281                 0.5268                    0.5394         0.4653             0.5659           0.4920
+0.20                  0.5416                 0.5342                    0.5360         0.4701             0.6289           0.5065
 
  fraction  kronologis_>_acak  kronologis_>_2022  recency_>_full
      0.01               True               True            True
-     0.05               True               True            True
-     0.10               True               True            True
-     0.20              False               True            True
+     0.05              False               True           False
+     0.10              False               True           False
+     0.20              False               True           False
 
 H3 terpenuhi di SEMUA fraksi?
 kronologis_>_acak    False
 kronologis_>_2022     True
-recency_>_full        True
+recency_>_full       False
 Jika ada False: klaim "adaptasi kronologis memulihkan performa" harus dibatasi ke fraksi yang lulus, atau dinyatakan tidak didukung.
 
 
-======================================================================
-CELL 71
+CELL 81
 ======================================================================
 === VARIABILITAS AKIBAT KOMPOSISI SLICE (20 slice acak per fraksi) ===
  fraction   k  n_slices  median    min    max    std
-     0.05  32        20  0.5287 0.5008 0.5506 0.0144
-     0.10  64        20  0.5409 0.5060 0.5595 0.0148
-     0.20 129        20  0.5556 0.5377 0.5791 0.0114
+     0.05  32        20  0.5031 0.4710 0.5507 0.0211
+     0.10  64        20  0.5204 0.4724 0.5614 0.0182
+     0.20 129        20  0.5358 0.5118 0.5637 0.0155
 
 Rentang ini adalah ketidakpastian yang harus dikutip bersama setiap angka adaptasi.
 
 === POSISI SLICE KRONOLOGIS TERHADAP DISTRIBUSI SLICE ACAK ===
-  frac=0.05: kronologis=0.5402 | acak [0.5008, 0.5506] | DALAM rentang noise
-  frac=0.10: kronologis=0.5433 | acak [0.5060, 0.5595] | DALAM rentang noise
-  frac=0.20: kronologis=0.5459 | acak [0.5377, 0.5791] | DALAM rentang noise
+  frac=0.05: kronologis=0.4746 | acak [0.4710, 0.5507] | DALAM rentang noise
+  frac=0.10: kronologis=0.5281 | acak [0.4724, 0.5614] | DALAM rentang noise
+  frac=0.20: kronologis=0.5416 | acak [0.5118, 0.5637] | DALAM rentang noise
 
 
+CELL 83
 ======================================================================
-CELL 72
-======================================================================
+[table] t08_delta_adaptasi_block_bootstrap -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t08_delta_adaptasi_block_bootstrap.csv
+=== DELTA = RECENCY - RETRAIN, BLOCK BOOTSTRAP PER BULAN (sisa 2023) ===
+ fraction   k  block_size_bulan  n_blok  n_remaining   delta   ci_lo  ci_hi  n_boot  ci_lo_margin_0.01  ci_lo_margin_0.02  ci_lo_margin_0.03
+     0.01   6                 1      12          638  0.0062 -0.0052 0.0185    1000              False              False              False
+     0.01   6                 2       6          638  0.0062 -0.0058 0.0238    1000              False              False              False
+     0.01   6                 3       4          638  0.0062 -0.0021 0.0112    1000              False              False              False
+     0.05  32                 1      11          612 -0.0057 -0.0335 0.0208    1000              False              False              False
+     0.05  32                 2       6          612 -0.0057 -0.0294 0.0128    1000              False              False              False
+     0.05  32                 3       4          612 -0.0057 -0.0253 0.0169    1000              False              False              False
+     0.10  64                 1      11          580 -0.0013 -0.0176 0.0144    1000              False              False              False
+     0.10  64                 2       6          580 -0.0013 -0.0133 0.0112    1000              False              False              False
+     0.10  64                 3       4          580 -0.0013 -0.0111 0.0102    1000              False              False              False
+     0.20 129                 1      10          515 -0.0074 -0.0358 0.0200    1000              False              False              False
+     0.20 129                 2       5          515 -0.0074 -0.0262 0.0106    1000              False              False              False
+     0.20 129                 3       4          515 -0.0074 -0.0234 0.0039    1000              False              False              False
+Interpretasi: CI 95% (persentil 2,5/97,5) per ukuran blok; kolom `ci_lo_margin_*` = CI-bawah melewati margin praktis (0,01/0,02/0,03). Bila CI memuat 0 di SEMUA ukuran blok, efek recency tidak dapat dibedakan dari retrain biasa -- itu hasil sah untuk dilaporkan.
 
 
+CELL 84
 ======================================================================
-CELL 75
+[fig] fig_adaptation -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\figures\fig_adaptation.png (+PDF)
+
+[figure: image/png output present]
+
+CELL 87
 ======================================================================
                       label  brier_score
-0                Data theft       0.2199
-1       Data theft & Doxing       0.2103
-2                Disruption       0.2236
-3     Hijacking with Misuse       0.2905
-4  Hijacking without Misuse       0.2292
-5                Ransomware       0.1963
+0                Data theft       0.2605
+1       Data theft & Doxing       0.1208
+2                Disruption       0.2402
+3     Hijacking with Misuse       0.3028
+4  Hijacking without Misuse       0.2035
+5                Ransomware       0.1342
 
+=== BRIER SKILL SCORE (VAL 2022) vs prediksi konstan prevalensi TRAIN ===
+                   label  brier_score  brier_const_train  brier_skill  better_than_const
+              Data theft       0.2605             0.2281      -0.1418              False
+     Data theft & Doxing       0.1208             0.1383       0.1266               True
+              Disruption       0.2402             0.2348      -0.0227              False
+   Hijacking with Misuse       0.3028             0.2715      -0.1152              False
+Hijacking without Misuse       0.2035             0.1816      -0.1209              False
+              Ransomware       0.1342             0.0933      -0.4382              False
+5/6 label: BSS <= 0 (model TIDAK mengalahkan konstan)
 
-======================================================================
-CELL 78
+[fig] fig_calibration -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\figures\fig_calibration.png (+PDF)
+
+[figure: image/png output present]
+
+CELL 90
 ======================================================================
 Using permutation importance (SHAP unavailable or failed).
+
 
 Importance method used: permutation importance (Macro F1 drop)
 OK: metode importance sesuai narasi.
 Top 8 feature importances per period:
 
 --- TRAIN(<=2021) ---
-cyber_conflict_issue__Autonomy               0.0007
-cyber_conflict_issue__Cyber-specific         0.0015
-cyber_conflict_issue__INFREQUENT             0.0008
-cyber_conflict_issue__International power   -0.0001
-cyber_conflict_issue__MISSING_UNKNOWN        0.0197
-cyber_conflict_issue__National power         0.0033
-cyber_conflict_issue__Other                  0.0069
-cyber_conflict_issue__Resources              0.0012
+cyber_conflict_issue__Autonomy              -0.0000
+cyber_conflict_issue__Cyber-specific         0.0078
+cyber_conflict_issue__INFREQUENT             0.0000
+cyber_conflict_issue__International power    0.0101
+cyber_conflict_issue__MISSING_UNKNOWN        0.0101
+cyber_conflict_issue__National power         0.0056
+cyber_conflict_issue__Other                  0.0054
+cyber_conflict_issue__Resources              0.0023
 Name: TRAIN(<=2021), dtype: float64
 
 --- VAL(2022) ---
-cyber_conflict_issue__Autonomy               0.0003
-cyber_conflict_issue__Cyber-specific        -0.0017
-cyber_conflict_issue__INFREQUENT             0.0003
-cyber_conflict_issue__International power   -0.0031
-cyber_conflict_issue__MISSING_UNKNOWN        0.0130
-cyber_conflict_issue__National power         0.0009
-cyber_conflict_issue__Other                 -0.0011
-cyber_conflict_issue__Resources              0.0035
+cyber_conflict_issue__Autonomy               0.0000
+cyber_conflict_issue__Cyber-specific        -0.0002
+cyber_conflict_issue__INFREQUENT             0.0000
+cyber_conflict_issue__International power    0.0008
+cyber_conflict_issue__MISSING_UNKNOWN       -0.0020
+cyber_conflict_issue__National power         0.0002
+cyber_conflict_issue__Other                  0.0008
+cyber_conflict_issue__Resources             -0.0074
 Name: VAL(2022), dtype: float64
 
 --- TEST(2023) ---
-cyber_conflict_issue__Autonomy               0.0001
-cyber_conflict_issue__Cyber-specific        -0.0004
-cyber_conflict_issue__INFREQUENT             0.0016
-cyber_conflict_issue__International power   -0.0029
-cyber_conflict_issue__MISSING_UNKNOWN        0.0176
-cyber_conflict_issue__National power        -0.0002
-cyber_conflict_issue__Other                  0.0011
-cyber_conflict_issue__Resources             -0.0009
+cyber_conflict_issue__Autonomy               0.0000
+cyber_conflict_issue__Cyber-specific         0.0003
+cyber_conflict_issue__INFREQUENT             0.0000
+cyber_conflict_issue__International power    0.0116
+cyber_conflict_issue__MISSING_UNKNOWN        0.0222
+cyber_conflict_issue__National power        -0.0014
+cyber_conflict_issue__Other                  0.0002
+cyber_conflict_issue__Resources             -0.0010
 Name: TEST(2023), dtype: float64
 
 
+CELL 91
 ======================================================================
-CELL 79
+[fig] fig_importance_top10 -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\figures\fig_importance_top10.png (+PDF)
+
+[figure: image/png output present]
+
+CELL 94
 ======================================================================
+--- Error rates by label (TEST 2023 only) ---
+                      label  n_pos  false_positives  false_negatives  fp_rate  \
+0                Data theft    223              143              142    0.286   
+1       Data theft & Doxing     88               29               64    0.046   
+2                Disruption    384              132              111    0.389   
+3     Hijacking with Misuse    522              107              114    0.532   
+4  Hijacking without Misuse     82               37               67    0.058   
+5                Ransomware    214               86              137    0.169   
 
-
-======================================================================
-CELL 80
-======================================================================
- TERGABUNG PER FITUR ASAL ===
-                                      TRAIN(<=2021)  VAL(2022)  TEST(2023)
-REGIONS                                      0.0750     0.0230     -0.0038
-cyber_conflict_issue                         0.0756     0.0528      0.0176
-date_precision_year_only                     0.0101     0.0031      0.0050
-initiator_category_p                         0.0429     0.0324      0.0196
-mitre_initial_access_p                       0.0165    -0.0061      0.0015
-offline_conflict_issue                       0.0357     0.0532      0.0300
-offline_conflict_level                       0.0186     0.0259      0.0085
-receiver_category                            0.0398     0.0241     -0.0066
-receiver_category_partial_missing            0.0001     0.0004      0.0005
-receiver_subcategory                         0.0645     0.0279     -0.0049
-receiver_subcategory_partial_missing         0.0101     0.0087     -0.0051
-source_disclosure_p                          0.1538     0.0626      0.0289
-zero_days_p                                  0.0030     0.0004      0.0020
-
-Ambang H4 (ditetapkan sebelum melihat hasil): Spearman rho >= 0.7 dan top-8 overlap >= 0.5
-
-=== H4: STABILITAS PERINGKAT FITUR ===
-                       pair  spearman  kendall  p_value  top8_overlap  jaccard_top8  lulus_H4
- TRAIN(<=2021) vs VAL(2022)    0.7857   0.6154   0.0015         1.000        1.0000      True
-    VAL(2022) vs TEST(2023)    0.5714   0.4103   0.0413         0.625        0.4545     False
-TRAIN(<=2021) vs TEST(2023)    0.2527   0.2308   0.4048         0.625        0.4545     False
-
-H4 lulus di semua pasangan? False
-Pasangan yang gagal:
-                       pair  spearman  top8_overlap
-    VAL(2022) vs TEST(2023)  0.571429         0.625
-TRAIN(<=2021) vs TEST(2023)  0.252747         0.625
-
-
-======================================================================
-CELL 83
-======================================================================
-y label (TEST 2023 only) ---
-                      label  n_pos  ...  fp_rate  fn_rate
-0                Data theft    223  ...    0.376    0.520
-1       Data theft & Doxing     88  ...    0.376    0.455
-2                Disruption    384  ...    0.448    0.292
-3     Hijacking with Misuse    522  ...    0.572    0.207
-4  Hijacking without Misuse     82  ...    0.401    0.244
-5                Ransomware    214  ...    0.475    0.238
-
-[6 rows x 6 columns]
+   fn_rate  
+0    0.637  
+1    0.727  
+2    0.289  
+3    0.218  
+4    0.817  
+5    0.640  
 
 --- Mean FP/FN per incident, by year ---
       fp_total  fn_total
 year                    
-2023      1.65     0.618
+2023     0.739     0.878
 
 --- Mean FP/FN by receiver_category (top 8 by frequency) ---
                                                     fp_total  fn_total
 receiver_category_first                                               
-Critical infrastructure                                1.564     0.693
-State institutions / political system                  1.842     0.550
-Corporate Targets (corporate targets only coded...     1.521     0.548
-Education                                              2.381     0.476
-Media                                                  0.923     0.308
-MISSING_NOT_REPORTED                                   1.750     0.333
-Social groups                                          1.000     0.889
-End user(s) / specially protected groups               1.625     0.375
+Critical infrastructure                                0.786     0.918
+State institutions / political system                  0.725     0.871
+Corporate Targets (corporate targets only coded...     0.712     0.863
+Education                                              0.595     0.929
+Media                                                  0.308     0.462
+MISSING_NOT_REPORTED                                   1.000     0.750
+Social groups                                          0.556     0.556
+End user(s) / specially protected groups               0.750     0.375
 
 --- Mean FP/FN by top region tags ---
     region    n  mean_fp  mean_fn
-0     ASIA  119    1.353    0.622
-1     NATO  438    1.854    0.628
-2   EUROPE  271    1.679    0.542
-3  NORTHAM  259    1.792    0.722
-4      MEA   47    1.128    0.638
-5      SCO   56    1.339    0.661
+0     ASIA  119    0.622    0.975
+1     NATO  438    0.797    0.888
+2   EUROPE  271    0.804    0.764
+3  NORTHAM  259    0.722    0.988
+4      MEA   47    0.532    0.723
+5      SCO   56    0.661    0.964
 
 --- Mean FP/FN by MITRE-initial-access availability ---
            fp_total  fn_total
 has_mitre                    
-False         1.627     0.653
-True          1.735     0.490
+False         0.697     0.887
+True          0.890     0.845
 
 
+CELL 95
 ======================================================================
-CELL 84
+[fig] fig_error_rates_test2023 -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\figures\fig_error_rates_test2023.png (+PDF)
+
+[figure: image/png output present]
+
+CELL 98
 ======================================================================
 
+=== WILCOXON [aturan utama (>=10 pos/label)]: LightGBM vs 7 MODEL LAIN | n lipatan=2 ===
+                       varian model_terbaik model_pembanding  n_lipatan  selisih_rata2  p_mentah  rank_biserial_r  p_holm  signifikan_holm_005
+aturan utama (>=10 pos/label)      LightGBM       LogReg_OVR          2        -0.0463       0.5          -1.0000     1.0                False
+aturan utama (>=10 pos/label)      LightGBM       ExtraTrees          2         0.0915       0.5           1.0000     1.0                False
+aturan utama (>=10 pos/label)      LightGBM           HistGB          2         0.0438       0.5           1.0000     1.0                False
+aturan utama (>=10 pos/label)      LightGBM          XGBoost          2         0.0115       0.5           1.0000     1.0                False
+aturan utama (>=10 pos/label)      LightGBM        LinearSVM          2         0.2011       0.5           1.0000     1.0                False
+aturan utama (>=10 pos/label)      LightGBM         CatBoost          2         0.0699       0.5           1.0000     1.0                False
+aturan utama (>=10 pos/label)      LightGBM     RandomForest          2         0.0086       1.0           0.3333     1.0                False
+p minimum yang mungkin (2/2^n) dengan n=2: 0.500000
 
+
+=== WILCOXON [sensitivitas (label eligible)]: LightGBM vs 7 MODEL LAIN | n lipatan=13 ===
+                       varian model_terbaik model_pembanding  n_lipatan  selisih_rata2  p_mentah  rank_biserial_r  p_holm  signifikan_holm_005
+sensitivitas (label eligible)      LightGBM        LinearSVM         13         0.1274    0.0002           1.0000  0.0017                 True
+sensitivitas (label eligible)      LightGBM       LogReg_OVR         13        -0.0706    0.0007          -0.9560  0.0044                 True
+sensitivitas (label eligible)      LightGBM           HistGB         13         0.0307    0.0024           0.8901  0.0122                 True
+sensitivitas (label eligible)      LightGBM       ExtraTrees         13         0.0454    0.0046           0.8462  0.0186                 True
+sensitivitas (label eligible)      LightGBM         CatBoost         13         0.0303    0.0046           0.8462  0.0186                 True
+sensitivitas (label eligible)      LightGBM     RandomForest         13        -0.0238    0.0479          -0.6264  0.0957                False
+sensitivitas (label eligible)      LightGBM          XGBoost         13         0.0181    0.1677           0.4505  0.1677                False
+p minimum yang mungkin (2/2^n) dengan n=13: 0.000244
+[table] t06_wilcoxon_best_vs_7_holm_aturan_utama -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t06_wilcoxon_best_vs_7_holm_aturan_utama.csv
+[table] t06_wilcoxon_best_vs_7_holm -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t06_wilcoxon_best_vs_7_holm.csv
+
+CATATAN: p-value DESKRIPTIF -- lipatan walk-forward berbagi data latih kumulatif (train <= tahun T), sehingga lipatan tidak independen.
+PERINGATAN RESOLUSI: varian n=13/2 memberi p-min besar; klaim signifikansi hanya sah dari varian ber-n memadai.
+
+[fig] fig_wf_best_vs_challenger -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\figures\fig_wf_best_vs_challenger.png (+PDF)
+
+[figure: image/png output present]
+
+CELL 101
 ======================================================================
-CELL 87
-======================================================================
-Paired folds (test years): [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]
-LogReg_OVR mean walk-forward Macro F1: 0.4771
-ExtraTrees mean walk-forward Macro F1: 0.3637
-Wilcoxon statistic=0.0000, p-value=0.0002, mean diff=0.1135, rank-biserial r=1.0000
+               auroc           prauc        
+split           TEST     VAL    TEST     VAL
+model                                       
+CatBoost      0.6939  0.7360  0.4738  0.4527
+ExtraTrees    0.6817  0.7279  0.4467  0.4317
+HistGB        0.6931  0.7411  0.4850  0.4730
+LightGBM      0.7023  0.7490  0.4917  0.4746
+LinearSVM     0.6581  0.7331  0.4625  0.4548
+LogReg_OVR    0.6620  0.7400  0.4633  0.4538
+RandomForest  0.6890  0.7458  0.4554  0.4525
+XGBoost       0.7087  0.7403  0.4943  0.4650
+
+Model terbaik menurut PR-AUC makro VAL(2022): LightGBM (vs terbaik menurut F1@0.5: LogReg_OVR)
 
 
+Delta PR-AUC (terbaik - pembanding), TEST 2023, bootstrap berpasangan:
+  pembanding  delta_prauc   ci_lo  ci_hi
+  LogReg_OVR       0.0270  0.0002 0.0560
+RandomForest       0.0361  0.0166 0.0581
+  ExtraTrees       0.0450  0.0281 0.0638
+      HistGB       0.0060 -0.0060 0.0191
+     XGBoost      -0.0030 -0.0173 0.0142
+    CatBoost       0.0176 -0.0022 0.0391
+   LinearSVM       0.0283 -0.0071 0.0574
+[table] t12_seleksi_bebas_threshold -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t12_seleksi_bebas_threshold.csv
+[table] t12_bootstrap_berpasangan_prauc -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t12_bootstrap_berpasangan_prauc.csv
+
+[fig] fig_auroc_prauc_models -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\figures\fig_auroc_prauc_models.png (+PDF)
+
+[figure: image/png output present]
+
+CELL 103
 ======================================================================
-CELL 90
+       model       split  kualitas    q_lo   q_hi  komposisi    c_lo    c_hi
+  LogReg_OVR  TEST(2023)    0.0757  0.0572 0.0940    -0.0509 -0.0603 -0.0387
+  LogReg_OVR FINAL(2024)    0.1343  0.1142 0.1567    -0.0379 -0.0477 -0.0271
+RandomForest  TEST(2023)    0.0364  0.0131 0.0617    -0.0540 -0.0618 -0.0451
+RandomForest FINAL(2024)    0.0679  0.0390 0.0943    -0.0503 -0.0591 -0.0414
+  ExtraTrees  TEST(2023)    0.0220  0.0009 0.0461    -0.0467 -0.0526 -0.0403
+  ExtraTrees FINAL(2024)    0.0373  0.0082 0.0651    -0.0411 -0.0465 -0.0337
+      HistGB  TEST(2023)    0.0257 -0.0027 0.0523    -0.0574 -0.0639 -0.0504
+      HistGB FINAL(2024)    0.0812  0.0545 0.1106    -0.0519 -0.0580 -0.0438
+     XGBoost  TEST(2023)    0.0381  0.0091 0.0709    -0.0582 -0.0651 -0.0513
+     XGBoost FINAL(2024)    0.0862  0.0563 0.1213    -0.0509 -0.0583 -0.0426
+    LightGBM  TEST(2023)    0.0230 -0.0060 0.0522    -0.0537 -0.0607 -0.0466
+    LightGBM FINAL(2024)    0.0906  0.0593 0.1207    -0.0447 -0.0526 -0.0363
+    CatBoost  TEST(2023)    0.0151 -0.0125 0.0454    -0.0484 -0.0568 -0.0386
+    CatBoost FINAL(2024)    0.0009 -0.0287 0.0313    -0.0345 -0.0439 -0.0236
+   LinearSVM  TEST(2023)    0.0249  0.0087 0.0389    -0.0277 -0.0323 -0.0231
+   LinearSVM FINAL(2024)    0.0553  0.0427 0.0667    -0.0278 -0.0328 -0.0230
+[table] t12_dekomposisi_deterministik -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t12_dekomposisi_deterministik.csv
+
+           model        split  kualitas    q_lo    q_hi  komposisi    c_lo  \
+0     LogReg_OVR   TEST(2023)    0.0757  0.0572  0.0940    -0.0509 -0.0603   
+1     LogReg_OVR  FINAL(2024)    0.1343  0.1142  0.1567    -0.0379 -0.0477   
+2   RandomForest   TEST(2023)    0.0364  0.0131  0.0617    -0.0540 -0.0618   
+3   RandomForest  FINAL(2024)    0.0679  0.0390  0.0943    -0.0503 -0.0591   
+4     ExtraTrees   TEST(2023)    0.0220  0.0009  0.0461    -0.0467 -0.0526   
+5     ExtraTrees  FINAL(2024)    0.0373  0.0082  0.0651    -0.0411 -0.0465   
+6         HistGB   TEST(2023)    0.0257 -0.0027  0.0523    -0.0574 -0.0639   
+7         HistGB  FINAL(2024)    0.0812  0.0545  0.1106    -0.0519 -0.0580   
+8        XGBoost   TEST(2023)    0.0381  0.0091  0.0709    -0.0582 -0.0651   
+9        XGBoost  FINAL(2024)    0.0862  0.0563  0.1213    -0.0509 -0.0583   
+10      LightGBM   TEST(2023)    0.0230 -0.0060  0.0522    -0.0537 -0.0607   
+11      LightGBM  FINAL(2024)    0.0906  0.0593  0.1207    -0.0447 -0.0526   
+12      CatBoost   TEST(2023)    0.0151 -0.0125  0.0454    -0.0484 -0.0568   
+13      CatBoost  FINAL(2024)    0.0009 -0.0287  0.0313    -0.0345 -0.0439   
+14     LinearSVM   TEST(2023)    0.0249  0.0087  0.0389    -0.0277 -0.0323   
+15     LinearSVM  FINAL(2024)    0.0553  0.0427  0.0667    -0.0278 -0.0328   
+
+      c_hi  
+0  -0.0387  
+1  -0.0271  
+2  -0.0451  
+3  -0.0414  
+4  -0.0403  
+5  -0.0337  
+6  -0.0504  
+7  -0.0438  
+8  -0.0513  
+9  -0.0426  
+10 -0.0466  
+11 -0.0363  
+12 -0.0386  
+13 -0.0236  
+14 -0.0231  
+15 -0.0230  
+
+CELL 105
+======================================================================
+                   feature  missing_2024_pct  delta_FINAL(2024)  pulih_pct_dari_drop
+      cyber_conflict_issue              82.6           0.023367                 50.9
+    offline_conflict_issue              85.9          -0.055320               -120.5
+offline_conflict_intensity              88.3          -0.001726                 -3.8
+        initiator_category              59.0           0.008267                 18.0
+      mitre_initial_access              86.1           0.010216                 22.3
+                 zero_days              14.1           0.006707                 14.6
+Drop total LightGBM VAL->FINAL = 0.0459. Fitur mana pun yang memulihkan <25% drop tidak dianggap penjelasan mekanis.
+
+
+CELL 107
+======================================================================
+variant    decay  drop_pre2015_uniform  full_uniform  uniform_same_total_weight
+fraction                                                                       
+0.05      0.4222                0.4260        0.4266                     0.4232
+0.10      0.4929                0.4624        0.4981                     0.4744
+0.20      0.5241                0.5120        0.5244                     0.5213
+Jika decay ~ uniform_same_total_weight atau ~ drop_pre2015_uniform, keunggulan "recency" bukan efek recency.
+[table] t12_kontrol_adaptasi -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t12_kontrol_adaptasi.csv
+
+    fraction    k                    variant  holdout_macro_f1
+0       0.05   32               full_uniform          0.426589
+1       0.05   32                      decay          0.422165
+2       0.05   32  uniform_same_total_weight          0.423222
+3       0.05   32       drop_pre2015_uniform          0.425950
+4       0.10   64               full_uniform          0.498083
+5       0.10   64                      decay          0.492887
+6       0.10   64  uniform_same_total_weight          0.474421
+7       0.10   64       drop_pre2015_uniform          0.462407
+8       0.20  129               full_uniform          0.524353
+9       0.20  129                      decay          0.524063
+10      0.20  129  uniform_same_total_weight          0.521299
+11      0.20  129       drop_pre2015_uniform          0.511979
+
+CELL 109
 ======================================================================
 --- (a) multi-label vs single-label ---
              setting       split  macro_f1  balanced_accuracy
@@ -911,10 +1628,10 @@ single_label_primary FINAL(2024)    0.2429             0.2775
          multi_label FINAL(2024)    0.4227                NaN
 
 
-======================================================================
-CELL 91
+CELL 110
 ======================================================================
 CORE_ONLY_CAT (feature asal early): 38 kolom
+
 --- (b) core-only vs core+conditional features ---
               setting       split  macro_f1
             core_only   VAL(2022)    0.4162
@@ -925,8 +1642,7 @@ core_plus_conditional  TEST(2023)    0.4943
 core_plus_conditional FINAL(2024)    0.4227
 
 
-======================================================================
-CELL 92
+CELL 111
 ======================================================================
 --- (c) all years vs. post-2010 training data ---
         setting       split  n_train  macro_f1
@@ -943,117 +1659,240 @@ random_split_20pct_holdout (Sec.15)    0.5814
            temporal_split_VAL(2022)    0.5192
 
 
+CELL 114
 ======================================================================
-CELL 95
-======================================================================
---- Final untouched 2024 test performance, all 4 models (no adaptation) ---
-              macro_f1  micro_f1  ...  precision_macro  recall_macro
-model                             ...                               
-LogReg_OVR      0.4227    0.5080  ...           0.3729        0.5524
-RandomForest    0.3971    0.5481  ...           0.4132        0.3976
-ExtraTrees      0.3421    0.5311  ...           0.4414        0.3137
-HistGB          0.3750    0.5392  ...           0.4506        0.3449
+--- Final untouched 2024 test performance (Macro F1 + AUROC/PR-AUC makro), 8 models (no adaptation) ---
+              macro_f1  micro_f1  weighted_f1  hamming  precision_macro  \
+model                                                                     
+LogReg_OVR      0.4227    0.5080       0.5498   0.4037           0.3729   
+RandomForest    0.3971    0.5481       0.5431   0.3102           0.4132   
+ExtraTrees      0.3421    0.5311       0.5001   0.2876           0.4414   
+HistGB          0.3612    0.5301       0.5120   0.2942           0.4138   
+XGBoost         0.4022    0.5483       0.5374   0.2899           0.4460   
+LightGBM        0.3924    0.5394       0.5308   0.3009           0.4242   
+CatBoost        0.4250    0.5545       0.5432   0.2961           0.4384   
+LinearSVM       0.2434    0.4416       0.3985   0.3159           0.2670   
 
-[4 rows x 6 columns]
+              recall_macro  auroc_macro  pr_auc_macro  
+model                                                  
+LogReg_OVR          0.5524       0.5832        0.3872  
+RandomForest        0.3976       0.6287        0.4173  
+ExtraTrees          0.3137       0.6248        0.4135  
+HistGB              0.3322       0.6289        0.4272  
+XGBoost             0.3747       0.6423        0.4344  
+LightGBM            0.3739       0.6218        0.4206  
+CatBoost            0.4274       0.6348        0.4269  
+LinearSVM           0.2326       0.5848        0.3862  
 
-Best model (LogReg_OVR), no adaptation, FINAL(2024) Macro F1: 0.4227
+Best model (LightGBM), no adaptation, FINAL(2024) Macro F1: 0.3924
 
 Strategi/fraksi adaptasi terbaik DIPILIH berdasarkan performa pada sisa data 2023 (remaining_2023_macro_f1), BUKAN berdasarkan FINAL(2024):
-  -> strategy=chronological_recency, fraction=20%, remaining_2023_macro_f1=0.5686
+  -> strategy=random_slice_full, fraction=20%, remaining_2023_macro_f1=0.6289
 
 Setelah strategi tersebut dibekukan, performanya pada FINAL(2024) yang untouched dilaporkan (bukan dipakai untuk memilih):
-  -> FINAL(2024) Macro F1 = 0.4845
-Improvement from adaptation (dilaporkan, bukan kriteria pemilihan): +0.0618 Macro F1 points
+  -> FINAL(2024) Macro F1 = 0.4648
+Improvement from adaptation (dilaporkan, bukan kriteria pemilihan): +0.0724 Macro F1 points
 
 
+CELL 115
 ======================================================================
-CELL 96
-======================================================================
+[fig] fig_final2024_by_model -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\figures\fig_final2024_by_model.png (+PDF)
 
+[figure: image/png output present]
 
-======================================================================
-CELL 98
+CELL 117
 ======================================================================
 Feature importance FINAL(2024) (permutation importance (Macro F1 drop)), top 8:
-initiator_category_p                                    0.0177
-offline_conflict_issue__MISSING_NOT_REPORTED            0.0107
-cyber_conflict_issue__MISSING_UNKNOWN                   0.0103
-receiver_subcategory__Civil service / administration    0.0086
-source_disclosure_p                                     0.0071
-receiver_subcategory__Health                            0.0064
-offline_conflict_level                                  0.0052
-region_EASTEU                                           0.0051
+source_disclosure_p                             0.0349
+initiator_category_p                            0.0214
+offline_conflict_issue__MISSING_NOT_REPORTED    0.0118
+region_NATO                                     0.0114
+receiver_subcategory__Health                    0.0089
+region_EUROPE                                   0.0055
+receiver_subcategory__INFREQUENT                0.0053
+receiver_subcategory__MISSING_NOT_REPORTED      0.0050
 dtype: float64
 
 Stabilitas fitur TEST(2023) vs FINAL(2024) (dihitung sekali, setelah freeze):
-  Spearman rho = 0.1827 (p=0.0963)
-  Top-8 overlap = 0.75 (6/8 fitur sama)
+  Spearman rho = 0.0950 (p=0.3901)
+  Top-8 overlap = 0.62 (5/8 fitur sama)
 
+[fig] fig_importance_all_periods -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\figures\fig_importance_all_periods.png (+PDF)
 
-======================================================================
-CELL 99
+[figure: image/png output present]
+
+CELL 118
 ======================================================================
 --- Error rates by label (FINAL 2024 only) ---
-                      label  n_pos  ...  fp_rate  fn_rate
-0                Data theft    215  ...    0.469    0.567
-1       Data theft & Doxing     59  ...    0.277    0.559
-2                Disruption    340  ...    0.429    0.476
-3     Hijacking with Misuse    520  ...    0.693    0.212
-4  Hijacking without Misuse     76  ...    0.376    0.434
-5                Ransomware    220  ...    0.461    0.436
+                      label  n_pos  false_positives  false_negatives  fp_rate  \
+0                Data theft    215              160              136    0.331   
+1       Data theft & Doxing     59               28               49    0.044   
+2                Disruption    340              147              146    0.409   
+3     Hijacking with Misuse    520              115              130    0.642   
+4  Hijacking without Misuse     76               53               66    0.085   
+5                Ransomware    220               68              164    0.142   
 
-[6 rows x 6 columns]
+   fn_rate  
+0    0.633  
+1    0.831  
+2    0.429  
+3    0.250  
+4    0.868  
+5    0.745  
 
 --- Mean FP/FN by receiver_category, FINAL(2024) (top 8 by frequency) ---
                                                     fp_total  fn_total
 receiver_category_first                                               
-Critical infrastructure                                1.456     0.855
-State institutions / political system                  1.872     0.739
-Corporate Targets (corporate targets only coded...     1.534     0.914
-Education                                              2.405     0.500
-Media                                                  1.125     0.688
-Social groups                                          1.000     0.600
-MISSING_NOT_REPORTED                                   1.889     0.222
-International / supranational organization             2.000     0.714
+Critical infrastructure                                0.806     0.967
+State institutions / political system                  0.920     1.027
+Corporate Targets (corporate targets only coded...     0.776     1.207
+Education                                              0.643     1.024
+Media                                                  0.688     0.562
+Social groups                                          0.400     0.800
+MISSING_NOT_REPORTED                                   1.222     0.556
+International / supranational organization             0.571     0.714
 
 --- Mean FP/FN by MITRE-initial-access availability, FINAL(2024) ---
            fp_total  fn_total
 has_mitre                    
-False         1.585     0.855
-True          1.887     0.423
+False         0.784     1.037
+True          1.021     0.691
 
+[fig] fig_error_rates_final -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\figures\fig_error_rates_final.png (+PDF)
 
+[figure: image/png output present]
+
+CELL 120
 ======================================================================
-CELL 104
-======================================================================
-            hasil
- RULE        Macro F1 model terbaik pada VAL(2022)                                 0.5192
- RULE       Macro F1 baseline prevalensi VAL(2022)                                 0.0763
- RULE         Macro F1 FINAL(2024), tanpa adaptasi                                 0.4227
-   H1                    Semua model turun monoton                                  False
-   H1          Rata-rata drop_kualitas FINAL(2024)                                -0.0455
-   H1         Rata-rata drop_komposisi FINAL(2024)                                 0.0763
-   H2                   Spearman rho shift vs drop                                 0.6154
-   H2                          p-value permutation                                 0.0376
-   H2                           Bootstrap CI bawah                                 0.0441
-   H2                            Bootstrap CI atas                                 0.8714
-   H2                    Effect minimum terdeteksi                                 0.7324
-   H2                                  H2 didukung                                   True
-   H3 Slice kronologis > slice acak (semua fraksi)                                  False
-   H3 Slice kronologis > slice 2022 (semua fraksi)                                   True
-   H4                      H4 lulus semua pasangan                                  False
-   H4                 Spearman TRAIN vs TEST(2023)                                 0.2527
-  CFG                    Jumlah model dibandingkan                                      4
-  CFG                            Metode importance permutation importance (Macro F1 drop)
-  CFG                                 Jumlah fitur                                     84
+[table] t13_coding_lag_per_periode -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t13_coding_lag_per_periode.csv
+=== CODING LAG (median hari added_to_db - start_date) ===
+      periode    n  median_lag_hari  pct_lag_missing
+TRAIN(<=2021) 1545           2514.0              0.0
+    VAL(2022)  354            221.0              0.0
+   TEST(2023)  723             23.0              0.0
+  FINAL(2024)  699              7.0              0.0
 
-19 klaim terdaftar. Setiap angka di Bagian 27-29 harus muncul di sini.
+=== MISSINGNESS FITUR KONFLIK PER KUARTIL LAG (FINAL 2024) ===
+kuartil 1 = lag TERBARU -> kuartil 4 = lag TERMATANG (% kosong)
+             cyber_conflict_issue  offline_conflict_intensity
+kuartil_lag                                                  
+0                            75.2                        83.2
+1                            82.5                        91.0
+2                            94.5                        95.2
+3                            81.1                        85.7
+
+Kesimpulan: missingness kuartil terbaru -> termatang: cyber_conflict_issue 75.2% -> 81.1% (TIDAK menurun -> coding lag tidak menjelaskan pergeseran missingness).
 
 
+CELL 122
 ======================================================================
-CELL 105
+[table] t13_group_leakage -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t13_group_leakage.csv
+
+=== LEAKAGE KELOMPOK (near-duplikat nama; stopwords dibuang untuk cek kedua) ===
+      split   n  n_duplikat  pct_duplikat  macro_f1_semua  macro_f1_berduplikat  macro_f1_tanpa_duplikat
+ TEST(2023) 723           0           0.0          0.4690                   NaN                      NaN
+FINAL(2024) 699           0           0.0          0.3924                   NaN                      NaN
+Near-duplikat (tanpa stopwords): TEST=0  FINAL=0  (dihitung, dilaporkan)
+
+
+CELL 123
 ======================================================================
-T']
+[table] t11_fakta_diskusi_roster -> C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\out\tables\t11_fakta_diskusi_roster.csv
+=== FAKTA DISKUSI (dihitung dari perf_df roster) ===
+                      fakta                                                          nilai
+             n_model_roster                                                              8
+n_naik_VAL_lalu_turun_final                                                              6
+      model_naik_lalu_turun ExtraTrees, HistGB, LightGBM, LinearSVM, RandomForest, XGBoost
+            n_monoton_turun                                                              1
+        model_monoton_turun                                                     LogReg_OVR
+  xgboost/lightgbm/catboost                                                 True/True/True
+   chain_main / tabpfn_main                                                    False/False
+          importance_method                         permutation importance (Macro F1 drop)
+             shap_available                                                          False
+
+
+CELL 124
+======================================================================
+OK: angka Discussion/Conclusion konsisten dengan decomp_df.
+
+
+CELL 129
+======================================================================
+klaim                                                                 nilai                                                                                hasil
+ RULE                                 Macro F1 model terbaik pada VAL(2022)                                                                               0.4383
+ RULE                                Macro F1 baseline prevalensi VAL(2022)                                                                               0.0763
+ RULE                                  Macro F1 FINAL(2024), tanpa adaptasi                                                                               0.3924
+   H1                     H1 RESMI (rolling): slope >= SESOI & CI-bawah > 0                                                                                 True
+   H1                                  slope decline vs horizon (per tahun)                                                                               0.0328
+   H1                                CI 95% block bootstrap (per tahun uji)                                                                   [+0.0125, +0.0544]
+   H1  amendmen: unit inferensi = 33 episode (Wilcoxon n=3 mustahil p<0.05)                                                              dijelaskan di Bagian 24
+  F-1                                 Temuan masking: mentah monoton turun?                                                                                False
+  F-1 Temuan masking: kualitas like-for-like menurun, rata-rata FINAL(2024)                                                                               0.0696
+  F-1   Temuan masking: komposisi menutupi penurunan, rata-rata FINAL(2024)                                                                              -0.0428
+  F-1        Temuan masking aktif (kualitas>0 & komposisi<0 di semua model)                                                                                 True
+  B-1                                Baseline all-ones Macro F1 FINAL(2024)                                                                               0.4681
+  B-1                          Model terbaik FINAL(2024) di bawah all-ones?                                                                                 True
+   H2                                            Spearman rho shift vs drop                                                                               0.4685
+   H2                                                   p-value permutation                                                                                0.124
+   H2                                                    Bootstrap CI bawah                                                                              -0.2689
+   H2                                                     Bootstrap CI atas                                                                               0.8462
+   H2                                             Effect minimum terdeteksi                                                                               0.7324
+   H2                                                           H2 didukung                                                                                False
+   H3                          Slice kronologis > slice acak (semua fraksi)                                                                                False
+   H3                          Slice kronologis > slice 2022 (semua fraksi)                                                                                 True
+  CFG                                             Jumlah model dibandingkan                                                                                    8
+  CFG                                                     Metode importance                                               permutation importance (Macro F1 drop)
+  CFG                                                          Jumlah fitur                                                                                   84
+   T1                             Baseline all-ones Macro F1 VAL/TEST/FINAL                                                                 0.4094/0.4802/0.4681
+   T1                                Seluruh model > all-ones di VAL(2022)?                                                                                False
+   T1                Seluruh model > all-ones di FINAL(2024)? (eksploratif)                                                                                False
+   T2                                      Jumlah kolom T0 (T0_COLS global)                                                                                   54
+   T2                                            T0 Macro F1 VAL/TEST/FINAL                                                                 0.3900/0.3462/0.3296
+   T3                                                          Roster utama LogReg_OVR, RandomForest, ExtraTrees, HistGB, XGBoost, LightGBM, CatBoost, LinearSVM
+   T4                     Delta pembobotan terbesar (sebelum->sesudah, abs)                                                                               0.0387
+   T4                            Seluruh model @tuned > @0.5 di TEST(2023)?                                                                                 True
+   T6                                   n lipatan walk-forward lolos aturan                                                                                    2
+   T6                    Wilcoxon Holm: jumlah pembanding signifikan (0.05)                                                                                    5
+   T6                                     p minimum mungkin (2/2^n lipatan)                                                                             0.000244
+   T6                                    n episodes utama (test_year<=2023)                                                                                   30
+   T6                                           H1 episodes<=2023: didukung                                                                                 True
+   T8                       Delta adaptasi recency, frac 0.10 block 1 bulan                                                                              -0.0013
+   T8                           Delta CI 95% (frac 0.10, block 1) memuat 0?                                                                                 True
+   T9                                       Rata-rata acak 30 seed Macro F1                                                                               0.5818
+   T9                                             Interval 95% acak 30 seed                                                                     [0.5649, 0.5990]
+   T9                                           Selisih acak - temporal VAL                                                                               0.1435
+  T10                                                Populasi model (baris)                                                                                 3321
+  T10                                                 Populasi 2024 (baris)                                                                                  699
+   T5                                           n model dgn CI 95% Macro F1                                                                                    8
+   T5                                              n model dgn AUROC/PR-AUC                                                                                    8
+
+46 klaim terdaftar. Setiap angka di Bagian 27-29 harus muncul di sini.
+
+
+CELL 130
+======================================================================
+=== REPRODUCIBILITY SUMMARY ===
+Raw dataset path : C:\Users\akbar\orca\projects\PRM-EVALUASI_TEMPORAL\notebook\dataset\eurepoc_global_dataset_1_3.csv
+Raw dataset shape: (3414, 85)
+Modeling dataset shape (after dropping missing-target/date rows): (3321, 183)
+Date range in modeling data: 2000-01-01 to 2024-12-19
+Random seed: 42
+
+Library versions:
+ python      : 3.11.9
+ numpy       : 2.4.6
+ pandas      : 3.1.1
+ scikit-learn: 1.9.1
+ scipy       : 1.17.1
+ matplotlib  : 3.11.2
+ seaborn     : 0.13.2
+ xgboost / lightgbm / shap available: True / True / False
+ models compared: 8 ['LogReg_OVR', 'RandomForest', 'ExtraTrees', 'HistGB', 'XGBoost', 'LightGBM', 'CatBoost', 'LinearSVM']
+ importance method: permutation importance (Macro F1 drop)
+ feature count: 84 | labels: 6
+ rows: train=1545 val=354 test23=723 final24=699
+
+Final feature list (CAT): ['source_disclosure_p', 'zero_days_p', 'initiator_category_p', 'mitre_initial_access_p', 'offline_conflict_level', 'receiver_category__Corporate Targets (corporate targets only coded if the respective company is not part of the critical infrastructure definition)', 'receiver_category__Critical infrastructure', 'receiver_category__Education', 'receiver_category__End user(s) / specially protected groups', 'receiver_category__International / supranational organization', 'receiver_category__MISSING_UNKNOWN', 'receiver_category__Media', 'receiver_category__Other', 'receiver_category__Science', 'receiver_category__Social groups', 'receiver_category__State institutions / political system', 'receiver_subcategory__Advocacy / activists (e.g. human rights organizations)', 'receiver_subcategory__Chemicals', 'receiver_subcategory__Civil service / administration', 'receiver_subcategory__Defence industry', 'receiver_subcategory__Election infrastructure / related systems', 'receiver_subcategory__Energy', 'receiver_subcategory__Ethnic', 'receiver_subcategory__Finance', 'receiver_subcategory__Government / ministries', 'receiver_subcategory__Health', 'receiver_subcategory__Intelligence agencies', 'receiver_subcategory__Judiciary', 'receiver_subcategory__Legislative', 'receiver_subcategory__MISSING_NOT_REPORTED', 'receiver_subcategory__Military', 'receiver_subcategory__Other (e.g., embassies)', 'receiver_subcategory__Other social groups', 'receiver_subcategory__Police', 'receiver_subcategory__Political opposition / dissidents / expats', 'receiver_subcategory__Political parties', 'receiver_subcategory__Religious', 'receiver_subcategory__Research', 'receiver_subcategory__Telecommunications', 'receiver_subcategory__Terrorist', 'receiver_subcategory__Transportation', 'cyber_conflict_issue__Autonomy', 'cyber_conflict_issue__Cyber-specific', 'cyber_conflict_issue__International power', 'cyber_conflict_issue__MISSING_UNKNOWN', 'cyber_conflict_issue__National power', 'cyber_conflict_issue__Other', 'cyber_conflict_issue__Resources', 'cyber_conflict_issue__Secession', 'cyber_conflict_issue__Subnational predominance', 'cyber_conflict_issue__System / ideology', 'cyber_conflict_issue__Territory', 'offline_conflict_issue__Autonomy', 'offline_conflict_issue__International power', 'offline_conflict_issue__MISSING_NOT_REPORTED', 'offline_conflict_issue__MISSING_UNKNOWN', 'offline_conflict_issue__National power', 'offline_conflict_issue__Other', 'offline_conflict_issue__Resources', 'offline_conflict_issue__Secession', 'offline_conflict_issue__Subnational predominance', 'offline_conflict_issue__System/ideology', 'offline_conflict_issue__Territory', 'offline_conflict_issue__Third-party intervention / third-party affection', 'receiver_category__INFREQUENT', 'receiver_subcategory__INFREQUENT', 'cyber_conflict_issue__INFREQUENT', 'offline_conflict_issue__INFREQUENT']
 Final feature list (BIN, top-16 region tags): ['region_ASIA', 'region_NATO', 'region_EUROPE', 'region_NORTHAM', 'region_MEA', 'region_SCO', 'region_EU', 'region_MENA', 'region_SCS', 'region_NEA', 'region_SASIA', 'region_EASTEU', 'region_untagged', 'receiver_category_partial_missing', 'receiver_subcategory_partial_missing', 'date_precision_year_only']
 Target classes (MultiLabelBinarizer): ['Data theft', 'Data theft & Doxing', 'Disruption', 'Hijacking with Misuse', 'Hijacking without Misuse', 'Ransomware']
 
@@ -1065,8 +1904,4 @@ Split definition:
   ADAPT/TEST : year == 2023   (n=723)
   FINAL TEST : year == 2024   (n=699, touched only in Section 26)
 
-Best model selected on VAL(2022) only: LogReg_OVR
-
-
-======================================================================
-SEMUA SEL YANG DIJALANKAN LULUS
+Best model selected on VAL(2022) only: LightGBM

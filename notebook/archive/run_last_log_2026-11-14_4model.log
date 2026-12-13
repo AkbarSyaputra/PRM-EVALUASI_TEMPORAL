@@ -1,0 +1,1072 @@
+Total code cells: 51
+
+======================================================================
+CELL 1
+======================================================================
+--- Reproducibility / environment info ---
+python      : 3.11.9
+numpy       : 2.4.6
+pandas      : 3.1.1
+scikit-learn: 1.9.1
+scipy       : 1.17.1
+matplotlib  : 3.11.2
+seaborn     : 0.13.2
+random seed used everywhere below: 42
+xgboost     : NOT AVAILABLE -> No module named 'xgboost'
+lightgbm    : NOT AVAILABLE -> No module named 'lightgbm'
+shap        : NOT AVAILABLE -> No module named 'shap'
+
+This notebook was authored with pip install -r requirements.txt, which pins xgboost, lightgbm and shap. If any of the three above show NOT AVAILABLE, install requirements.txt first -- Section 16 (model comparison) and Section 22 (explainability) both fall back to reduced functionality automatically, but the comparison will not be complete without them.
+
+
+======================================================================
+CELL 4
+======================================================================
+ 'receiver_country_alpha_2_code', 'receiver_regions', 'receiver_category', 'receiver_subcategory', 'initiator_name', 'initiator_country', 'initiator_alpha_2', 'initiator_category', 'initiator_subcategory', 'number_attributions', 'attribution_id', 'attribution_date', 'attribution_type', 'attribution_basis', 'attributing_actor', 'attributing_company', 'attributing_country', 'settled_initiator', 'initiator_country.1', 'initiator_category.1', 'attribution_source_url', 'cyber_conflict_issue', 'offline_conflict_issue', 'offline_conflict_name', 'offline_conflict_intensity', 'offline_conflict_intensity_subcode', 'number_political_responses', 'political_response_date', 'political_response_type', 'political_response_subtype', 'political_response_responding_country', 'political_response_responding_actor', 'zero_days', 'zero_days_subcode', 'mitre_initial_access', 'mitre_impact', 'user_interaction', 'has_disruption', 'data_theft', 'disruption', 'hijacking', 'physical_effects_spatial', 'physical_effects_temporal', 'unweighted_intensity', 'target_multiplier', 'weighted_intensity', 'impact_indicator_label', 'impact_indicator_score', 'functional_impact', 'intelligence_impact', 'affected_entities', 'affected_entities_value', 'affected_third_countries', 'affected_third_countries_value', 'economic_impact', 'economic_impact_value', 'economic_impact_currency', 'state_responsibility_actor', 'il_breach_indicator', 'il_breach_indicator_subcode', 'evidence_for_sanctions_indicator', 'number_legal_responses', 'legal_response_date', 'legal_response_type', 'legal_response_subtype', 'legal_response_responding_country', 'legal_response_responding_actor', 'attribution_legal_reference', 'attribution_legal_reference_subcode', 'response_indicator', 'casualties', 'source_url', 'added_to_db', 'updated_at']
+
+
+======================================================================
+CELL 6
+======================================================================
+=== DATA QUALITY AUDIT ===
+                         audit_claim verified_actual  match
+shape (rows, cols)        (3414, 85)      (3414, 85)   True
+duplicate rows                     0               0   True
+duplicate incident_id              0               0   True
+casualties fully missing        True            True   True
+
+AUDIT STATUS: PASS
+All audit claims match the raw dataset.
+
+
+======================================================================
+CELL 10
+======================================================================
+Sel dengan token missing yang dinormalisasi (10 teratas):
+casualties                             3414
+physical_effects_temporal              3414
+disruption                             3414
+evidence_for_sanctions_indicator       3408
+legal_response_subtype                 3403
+physical_effects_spatial               3401
+attribution_legal_reference_subcode    3399
+user_interaction                       3380
+il_breach_indicator_subcode            3355
+attribution_legal_reference            3353
+
+Shape: (3414, 90)
+Distribusi period:
+period
+TRAIN(<=2021)    1545.0
+2022              354.0
+2023              723.0
+2024              700.0
+UNDATED            92.0
+
+Distribusi date_precision:
+date_precision   day  unparsed  year_only
+period                                   
+2022             296         0         58
+2023             644         0         79
+2024             645         0         55
+TRAIN(<=2021)   1109         0        436
+UNDATED            0        92          0
+Label vocabulary: 6 label -> ['Disruption', 'Data theft', 'Hijacking with Misuse', 'Hijacking without Misuse', 'Ransomware', 'Data theft & Doxing']
+
+
+======================================================================
+CELL 12
+======================================================================
+e_responding_country           97.9   82.8   88.5   78.3
+zero_days_subcode                               96.8   97.7   98.1   98.0
+offline_conflict_name                           96.0   50.3   79.8   87.1
+il_breach_indicator_subcode                     94.7   59.9   46.3   47.0
+mitre_initial_access                            94.5   63.0   78.6   86.1
+receiver_name                                   93.5   54.8   24.8   33.6
+mitre_impact                                    92.8   28.5   26.1   29.1
+state_responsibility_actor                      92.4   32.2   45.0   59.0
+affected_third_countries                        92.3   20.9   23.7   26.7
+
+=== PERGESERAN MISSINGNESS VS TRAIN (poin persentase) ===
+                             TRAIN(<=2021)  2022  2023  2024
+affected_entities                      0.0 -78.2 -90.3 -91.4
+functional_impact                      0.0 -79.3 -91.0 -91.2
+impact_indicator_label                 0.0 -85.9 -90.6 -90.6
+intelligence_impact                    0.0 -81.5 -90.8 -90.5
+response_indicator                     0.0 -81.1 -89.1 -89.9
+il_breach_indicator                    0.0 -75.1 -85.6 -89.3
+economic_impact_currency               0.0 -75.2 -75.7 -75.7
+affected_third_countries               0.0 -71.4 -68.6 -65.6
+mitre_impact                           0.0 -64.3 -66.7 -63.7
+receiver_name                          0.0 -38.7 -68.7 -59.9
+attribution_basis                      0.0  13.7  40.4  53.4
+attribution_type                       0.0  13.2  38.1  51.4
+cyber_conflict_issue                   0.0   7.0  39.5  49.5
+il_breach_indicator_subcode            0.0 -34.8 -48.4 -47.7
+initiator_country                      0.0   9.4  35.9  46.5
+OK: tabel missingness per periode cocok dengan acuan (toleransi 0,5 poin).
+
+Disimpan: out/missingness_by_period.csv
+
+
+======================================================================
+CELL 13
+======================================================================
+
+
+======================================================================
+CELL 15
+======================================================================
+          0.6   -38.5
+      cyber_conflict_issue          2023    Hijacking with Misuse                      0.8                         0.5    37.2
+      cyber_conflict_issue          2022               Ransomware                      0.7                         0.4    37.0
+    offline_conflict_issue          2022               Data theft                      0.7                         0.4    35.3
+offline_conflict_intensity          2022               Data theft                      0.8                         0.4    35.1
+      mitre_initial_access          2022 Hijacking without Misuse                      0.4                         0.7   -32.8
+      mitre_initial_access          2022               Disruption                      0.8                         0.5    31.6
+offline_conflict_intensity          2022      Data theft & Doxing                      0.3                         0.6   -29.5
+    offline_conflict_issue          2023               Ransomware                      1.0                         0.7    29.5
+    offline_conflict_issue          2023    Hijacking with Misuse                      0.9                         0.6    28.5
+      cyber_conflict_issue          2022               Data theft                      0.6                         0.3    28.3
+    offline_conflict_issue          2022      Data theft & Doxing                      0.3                         0.5   -28.2
+      mitre_initial_access          2022      Data theft & Doxing                      0.9                         0.6    27.8
+      mitre_initial_access          2023               Disruption                      0.9                         0.6    27.4
+    offline_conflict_issue          2022               Ransomware                      0.7                         0.5    26.7
+
+
+======================================================================
+CELL 17
+======================================================================
+Shape dataset kerja: (3414, 90)
+Rentang tanggal: 2000-01-01 s/d 2024-12-19
+
+Jumlah insiden per tahun (start_date):
+year
+2000.0      3
+2001.0      6
+2002.0      1
+2003.0      2
+2004.0      4
+2005.0      4
+2006.0     14
+2007.0     30
+2008.0     29
+2009.0     31
+2010.0     34
+2011.0    140
+2012.0    119
+2013.0    147
+2014.0    107
+2015.0    131
+2016.0    166
+2017.0    135
+2018.0    120
+2019.0     91
+2020.0     71
+2021.0    160
+2022.0    354
+2023.0    723
+2024.0    700
+NaN        92
+2021-2024 share of ALL rows (incl. undated): 56.7%
+2021-2024 share of DATED rows only:          58.3%
+Audit brief claim: 58.1%
+
+=== S1 VERIFIKASI ===
+OK: satu dataset kerja, year + period + date_precision tersedia.
+   baris tanpa tanggal : 92
+   baris presisi-tahun : 628
+
+
+======================================================================
+CELL 20
+======================================================================
+Baris tanpa label target setelah dedup: 3
+
+Prevalensi label (n insiden yang membawa label tersebut):
+Hijacking with Misuse       1800
+Disruption                  1475
+Data theft                  1261
+Ransomware                   502
+Data theft & Doxing          414
+Hijacking without Misuse     365
+
+Jumlah label per insiden:
+incident_type
+0       3
+1    1681
+2    1198
+3     388
+4     144
+
+
+======================================================================
+CELL 22
+======================================================================
+'#N/A' pada receiver_country_alpha_2_code (CSV mentah): 192 baris
+'NA' (ISO Namibia) pada kolom yang sama: 1 baris
+  -> pandas default akan mengubah 'NA' menjadi NaN SEBELUM kode kita berjalan;
+     itu sebabnya read_csv di Bagian 3 memakai keep_default_na=False.
+
+Baris Namibia yang dipertahankan: 1
+ incident_id receiver_country start_date
+        4149          Namibia 01.11.2024
+
+=== SEL SENTINEL PER PERIODE ===
+period                       2022   2023   2024  TRAIN(<=2021)
+feature                                                       
+cyber_conflict_issue        142.0  525.0  579.0          511.0
+initiator_category           98.0  340.0  413.0          279.0
+mitre_initial_access        223.0  568.0  603.0         1460.0
+offline_conflict_intensity  179.0  595.0  618.0         1049.0
+offline_conflict_issue      175.0  573.0  601.0         1032.0
+receiver_category            26.0   30.0   21.0           46.0
+receiver_subcategory         90.0  111.0   80.0          393.0
+source_disclosure             7.0   12.0   39.0            5.0
+zero_days                    11.0   13.0   99.0           12.0
+
+
+======================================================================
+CELL 23
+======================================================================
+label   Data theft  ...  Ransomware
+year                ...            
+2019.0          58  ...           3
+2020.0          42  ...           4
+2021.0          64  ...           9
+2022.0         105  ...          34
+2023.0         223  ...         214
+2024.0         215  ...         220
+
+[6 rows x 6 columns]
+
+=== PREVALENSI LABEL PER PERIODE (% baris membawa label) ===
+                   label  TRAIN(<=2021)  2022  2023  2024
+              Disruption           39.2  37.6  53.1  48.6
+              Data theft           43.6  29.7  30.8  30.7
+   Hijacking with Misuse           33.9  48.6  72.2  74.3
+Hijacking without Misuse            7.2  20.6  11.3  10.9
+              Ransomware            1.6   9.6  29.6  31.4
+     Data theft & Doxing           12.8  16.4  12.2   8.4
+
+
+======================================================================
+CELL 26
+======================================================================
+41 columns excluded as leakage:
+ - added_to_db
+ - attributing_actor
+ - attributing_company
+ - attributing_country
+ - attribution_basis
+ - attribution_date
+ - attribution_id
+ - attribution_legal_reference
+ - attribution_legal_reference_subcode
+ - attribution_source_url
+ - attribution_type
+ - casualties
+ - data_theft
+ - disruption
+ - evidence_for_sanctions_indicator
+ - hijacking
+ - il_breach_indicator
+ - il_breach_indicator_subcode
+ - impact_indicator_label
+ - impact_indicator_score
+ - incident_id
+ - legal_response_date
+ - legal_response_responding_actor
+ - legal_response_responding_country
+ - legal_response_subtype
+ - legal_response_type
+ - physical_effects_spatial
+ - physical_effects_temporal
+ - political_response_date
+ - political_response_responding_actor
+ - political_response_responding_country
+ - political_response_subtype
+ - political_response_type
+ - response_indicator
+ - settled_initiator
+ - source_url
+ - state_responsibility_actor
+ - target_multiplier
+ - unweighted_intensity
+ - updated_at
+ - weighted_intensity
+
+Dropped as redundant duplicate representations:
+ - initiator_country.1
+ - initiator_category.1
+ - receiver_country_alpha_2_code
+ - initiator_alpha_2
+
+Excluded from the PRIMARY structured model (target leakage via free text that often restates the incident type): ['name', 'description'] - reserved for an optional, separately leakage-controlled secondary text experiment (not run here; see Section 28).
+
+
+======================================================================
+CELL 27
+======================================================================
+Header duplikat di CSV:
+            column  identical_duplicate
+ initiator_country                 True
+initiator_category                 True
+  -> duplikasi di hulu; yang dipakai adalah kolom asli, bukan turunan .1
+
+Kolom turunan .1 yang akan dikeluarkan dari FEATURES: ['initiator_country.1', 'initiator_category.1']
+
+
+======================================================================
+CELL 29
+======================================================================
+eligibility
+administrative         [offline_conflict_name, inclusion_criterion, i...
+derived                [has_disruption, number_attributions, number_p...
+early                  [receiver_regions, receiver_category, receiver...
+post_hoc               [mitre_impact, user_interaction, functional_im...
+potentially_delayed    [zero_days, cyber_conflict_issue, offline_conf...
+
+
+======================================================================
+CELL 31
+======================================================================
+CORE (early): ['receiver_regions', 'receiver_category', 'receiver_subcategory', 'source_disclosure']
+CONDITIONAL (potentially delayed): ['zero_days', 'cyber_conflict_issue', 'offline_conflict_issue', 'offline_conflict_intensity', 'initiator_category', 'mitre_initial_access']
+
+All other candidate columns are excluded from the primary structured model (post_hoc / derived / administrative / leakage / text / redundant).
+
+
+======================================================================
+CELL 33
+======================================================================
+receiver_category_partial_missing: 73 baris
+receiver_subcategory_partial_missing: 727 baris
+Top region tags: [('NATO', 1644), ('EUROPE', 1161), ('ASIA', 1044), ('NORTHAM', 932), ('EU', 719), ('SCO', 487), ('MEA', 432), ('WESTEU', 423), ('EASTEU', 389), ('SCS', 389), ('MENA', 383), ('NEA', 278), ('NORTHEU', 272), ('CSTO', 258), ('SASIA', 238)]
+Baris tanpa tag wilayah (region_untagged=1): 317
+
+
+======================================================================
+CELL 35
+======================================================================
+=== VERIFIKASI: intensitas konflik kini bergradasi ===
+offline_conflict_level
+MISSING_NOT_REPORTED    2537
+HIIK 5                   374
+HIIK 2                   225
+HIIK 3                   207
+HIIK 1                    39
+HIIK 4                    32
+receiver_category: 11 kategori frequent (min_frequency=10, dari TRAIN saja)
+receiver_subcategory: 25 kategori frequent (min_frequency=10, dari TRAIN saja)
+cyber_conflict_issue: 11 kategori frequent (min_frequency=10, dari TRAIN saja)
+offline_conflict_issue: 12 kategori frequent (min_frequency=10, dari TRAIN saja)
+
+Disimpan: category_vocab.json (59 kategori)
+OK: vocabulary reproducible saat di-fit ulang dari TRAIN.
+
+TOP_K_REGIONS (dari TRAIN saja, n=1545):
+['ASIA', 'NATO', 'EUROPE', 'NORTHAM', 'MEA', 'SCO', 'EU', 'MENA', 'SCS', 'NEA', 'SASIA', 'EASTEU']
+
+Fitur kategorikal : 68
+Fitur biner       : 16
+Total fitur       : 84
+
+Biner: ['region_ASIA', 'region_NATO', 'region_EUROPE', 'region_NORTHAM', 'region_MEA', 'region_SCO', 'region_EU', 'region_MENA', 'region_SCS', 'region_NEA', 'region_SASIA', 'region_EASTEU', 'region_untagged', 'receiver_category_partial_missing', 'receiver_subcategory_partial_missing', 'date_precision_year_only']
+
+
+======================================================================
+CELL 37
+======================================================================
+OK: dedup_multival("A;B") == dedup_multival("B;A") == A;B
+receiver_category: 30 dari 40 pasangan muncul dalam dua urutan -> sebelumnya menghasilkan nilai pertama berbeda
+receiver_subcategory: 57 dari 112 pasangan muncul dalam dua urutan -> sebelumnya menghasilkan nilai pertama berbeda
+
+=== S3.3: PRESISI TANGGAL ===
+date_precision
+day          2694
+year_only     628
+unparsed       92
+
+=== S3.4: REGION TANPA TAG ===
+region_untagged     0    1
+period                    
+2022              302   52
+2023              665   58
+2024              641   59
+TRAIN(<=2021)    1414  131
+UNDATED            75   17
+
+=== S3 VERIFIKASI ===
+OK: gradasi intensitas, region_untagged, date_precision_year_only tersedia.
+
+
+======================================================================
+CELL 39
+======================================================================
+Dropping 93 rows (target tidak diketahui atau start_date tidak terbaca)
+
+=== KOMPOSISI LABEL: baris dibuang vs dipakai ===
+                   label  dropped_pct  kept_pct  gap_pp
+              Disruption         12.9      44.1    31.1
+              Data theft         47.3      36.6   -10.7
+   Hijacking with Misuse         67.7      52.3   -15.4
+Hijacking without Misuse         23.7      10.3   -13.3
+              Ransomware         10.8      14.8     4.1
+     Data theft & Doxing         12.9      12.1    -0.8
+
+Baris dibuang tanpa tanggal sama sekali: 92
+Baris dibuang karena target tidak diketahui: 3
+
+Modeling dataset shape: (3321, 182)
+TRAIN (<=2021): 1545
+VALIDATION (2022): 354
+ADAPTATION/TEST (2023): 723
+FINAL UNTOUCHED TEST (2024): 699
+Date range in data: 2000-01-01 to  2024-12-19
+
+X shape: (3321, 84)  Y shape: (3321, 6)
+Target classes (mlb di-fit HANYA pada TRAIN, year<=2021): ['Data theft', 'Data theft & Doxing', 'Disruption', 'Hijacking with Misuse', 'Hijacking without Misuse', 'Ransomware']
+OK: seluruh label VAL/TEST(2023)/FINAL(2024) tercakup vocabulary TRAIN.
+OK: tidak ada kolom leakage di FEATURES.
+
+
+======================================================================
+CELL 41
+======================================================================
+Train-set label prevalence:
+Data theft                  0.436
+Data theft & Doxing         0.128
+Disruption                  0.392
+Hijacking with Misuse       0.339
+Hijacking without Misuse    0.072
+Ransomware                  0.016
+dtype: float64
+
+Majority rule per label (1 = always predict present): {'Data theft': np.int64(0), 'Data theft & Doxing': np.int64(0), 'Disruption': np.int64(0), 'Hijacking with Misuse': np.int64(0), 'Hijacking without Misuse': np.int64(0), 'Ransomware': np.int64(0)}
+
+Majority-baseline performance:
+      split  macro_f1  micro_f1  weighted_f1  hamming
+  VAL(2022)       0.0       0.0          0.0   0.2707
+ TEST(2023)       0.0       0.0          0.0   0.3488
+FINAL(2024)       0.0       0.0          0.0   0.3410
+
+
+======================================================================
+CELL 44
+======================================================================
+Label dengan prevalensi TRAIN tertinggi: 'Data theft' (0.436)
+
+Baseline prevalensi (prediksi label terbanyak TRAIN secara konstan):
+      split  macro_f1  micro_f1  weighted_f1  hamming
+  VAL(2022)    0.0763    0.2260       0.0835   0.3385
+ TEST(2023)    0.0786    0.1995       0.0695   0.4126
+FINAL(2024)    0.0784    0.2020       0.0707   0.4051
+
+=== DUA BASELINE BERDAMPINGAN ===
+       baseline       split  macro_f1  micro_f1
+  majority_rule   VAL(2022)    0.0000    0.0000
+  majority_rule  TEST(2023)    0.0000    0.0000
+  majority_rule FINAL(2024)    0.0000    0.0000
+prevalence_top1   VAL(2022)    0.0763    0.2260
+prevalence_top1  TEST(2023)    0.0786    0.1995
+prevalence_top1 FINAL(2024)    0.0784    0.2020
+
+Perubahan Macro F1 baseline prevalensi antar periode (model identik, hanya distribusi target berubah):
+split
+VAL(2022)      0.0763
+TEST(2023)     0.0786
+FINAL(2024)    0.0784
+
+
+======================================================================
+CELL 46
+======================================================================
+Random 80/20 split holdout Macro F1 (LogReg, reference only): 0.5814
+
+
+======================================================================
+CELL 48
+======================================================================
+Models used for comparison: ['LogReg_OVR', 'RandomForest', 'ExtraTrees', 'HistGB']
+NOTE: XGBoost and/or LightGBM were not detected -- install requirements.txt for the complete 6-model comparison (LogReg, RandomForest, ExtraTrees, HistGB, XGBoost, LightGBM).
+       model       split  macro_f1  micro_f1  weighted_f1  hamming  precision_macro  recall_macro
+  LogReg_OVR   VAL(2022)    0.5192    0.5525       0.5652   0.3150           0.4222        0.7174
+  LogReg_OVR  TEST(2023)    0.4943    0.5652       0.6097   0.3781           0.4252        0.6741
+  LogReg_OVR FINAL(2024)    0.4227    0.5080       0.5498   0.4037           0.3729        0.5524
+RandomForest   VAL(2022)    0.4147    0.5340       0.5045   0.2613           0.4756        0.4341
+RandomForest  TEST(2023)    0.4322    0.5929       0.5838   0.2842           0.4430        0.4303
+RandomForest FINAL(2024)    0.3971    0.5481       0.5431   0.3102           0.4132        0.3976
+  ExtraTrees   VAL(2022)    0.3383    0.4958       0.4472   0.2547           0.4623        0.3367
+  ExtraTrees  TEST(2023)    0.3630    0.5775       0.5374   0.2628           0.4630        0.3317
+  ExtraTrees FINAL(2024)    0.3421    0.5311       0.5001   0.2876           0.4414        0.3137
+      HistGB   VAL(2022)    0.3879    0.5115       0.4811   0.2599           0.4465        0.3853
+      HistGB  TEST(2023)    0.4171    0.5870       0.5642   0.2692           0.4960        0.3877
+      HistGB FINAL(2024)    0.3750    0.5392       0.5222   0.2902           0.4506        0.3449
+
+Best model by VAL(2022) Macro F1 (selected using VALIDATION only, never 2024): LogReg_OVR
+OK: 4 model aktif sesuai narasi.
+
+
+======================================================================
+CELL 50
+======================================================================
+   0.3477      0.4131     0.5000
+Data theft & Doxing            0.1985      0.2560     0.4796
+Disruption                     0.5298      0.6733     0.6190
+Hijacking with Misuse          0.7780      0.7878     0.6634
+Hijacking without Misuse       0.2436      0.3092     0.4935
+Ransomware                     0.4389      0.5267     0.3594
+
+=== PREVALENSI PER PERIODE (%%) ===
+split                     FINAL(2024)  TEST(2023)  VAL(2022)
+label                                                       
+Data theft                       30.8        30.8       29.7
+Data theft & Doxing               8.4        12.2       16.4
+Disruption                       48.6        53.1       37.6
+Hijacking with Misuse            74.4        72.2       48.6
+Hijacking without Misuse         10.9        11.3       20.6
+Ransomware                       31.5        29.6        9.6
+
+=== PERUBAHAN F1 2022 -> 2024 vs PERUBAHAN PREVALENSI ===
+                          f1_2022  f1_2024  prev_2022  prev_2024  delta_f1  delta_prev_pp
+label                                                                                    
+Data theft                 0.5000   0.3477     0.2966     0.3076   -0.1523         1.0972
+Data theft & Doxing        0.4796   0.1985     0.1638     0.0844   -0.2811        -7.9436
+Disruption                 0.6190   0.5298     0.3757     0.4864   -0.0893        11.0703
+Hijacking with Misuse      0.6634   0.7780     0.4859     0.7439    0.1146        25.8044
+Hijacking without Misuse   0.4935   0.2436     0.2062     0.1087   -0.2499        -9.7488
+Ransomware                 0.3594   0.4389     0.0960     0.3147    0.0796        21.8690
+
+Label dengan kenaikan prevalensi terbesar cenderung memperoleh delta_f1 positif semata-mata karena kelasnya lebih mudah ditebak, bukan karena model membaik.
+
+
+======================================================================
+CELL 51
+======================================================================
+
+
+======================================================================
+CELL 53
+======================================================================
+Walk-forward validation using best model (LogReg_OVR), restricted to test_year <= 2023:
+ test_year  n_train  n_test  macro_f1  micro_f1
+      2011      158     140    0.4384    0.7173
+      2012      298     119    0.4193    0.6558
+      2013      417     147    0.4712    0.7376
+      2014      564     107    0.4485    0.7003
+      2015      671     131    0.4676    0.7282
+      2016      802     166    0.4861    0.7077
+      2017      968     135    0.4659    0.6918
+      2018     1103     120    0.5619    0.7459
+      2019     1223      91    0.4753    0.6474
+      2020     1314      71    0.4190    0.6250
+      2021     1385     160    0.4966    0.5568
+      2022     1545     354    0.5192    0.5525
+      2023     1899     723    0.5338    0.6027
+
+
+======================================================================
+CELL 56
+======================================================================
+pair                                       TRAIN(<=2021) vs VAL(2022)  ...  TRAIN(<=2021) vs FINAL(2024)
+feature                                                                ...                              
+cyber_conflict_issue__Autonomy                                 0.0016  ...                        0.0075
+cyber_conflict_issue__Cyber-specific                           0.0142  ...                        0.0154
+cyber_conflict_issue__INFREQUENT                               0.0006  ...                        0.1133
+cyber_conflict_issue__International power                      0.0412  ...                        0.0330
+cyber_conflict_issue__MISSING_UNKNOWN                          0.0033  ...                        0.0532
+...                                                               ...  ...                           ...
+receiver_subcategory__Telecommunications                       0.0022  ...                        0.0001
+receiver_subcategory__Terrorist                                0.0049  ...                        0.0049
+receiver_subcategory__Transportation                           0.0038  ...                        0.0012
+source_disclosure_p                                            0.0268  ...                        0.1754
+zero_days_p                                                    0.0061  ...                        0.0567
+
+[69 rows x 4 columns]
+
+
+======================================================================
+CELL 59
+======================================================================
+split         VAL(2022)  TEST(2023)  ...  drop_2024  rel_drop_2024_pct
+model                                ...                              
+ExtraTrees       0.3383      0.3630  ...    -0.0038            -1.1268
+HistGB           0.3879      0.4171  ...     0.0129             3.3345
+LogReg_OVR       0.5192      0.4943  ...     0.0964            18.5713
+RandomForest     0.4147      0.4322  ...     0.0176             4.2422
+
+[4 rows x 7 columns]
+
+
+======================================================================
+CELL 61
+======================================================================
+rop_komposisi  drop_kualitas
+  LogReg_OVR  TEST(2023)        0.5192        0.4943               0.4424      0.0248          0.0768        -0.0520
+  LogReg_OVR FINAL(2024)        0.5192        0.4227               0.3856      0.0964          0.1336        -0.0371
+RandomForest  TEST(2023)        0.4147        0.4322               0.3783     -0.0175          0.0365        -0.0540
+RandomForest FINAL(2024)        0.4147        0.3971               0.3455      0.0176          0.0692        -0.0516
+  ExtraTrees  TEST(2023)        0.3383        0.3630               0.3161     -0.0247          0.0222        -0.0469
+  ExtraTrees FINAL(2024)        0.3383        0.3421               0.3003     -0.0038          0.0380        -0.0418
+      HistGB  TEST(2023)        0.3879        0.4171               0.3644     -0.0292          0.0235        -0.0528
+      HistGB FINAL(2024)        0.3879        0.3750               0.3234      0.0129          0.0645        -0.0516
+
+Cek aditivitas (maks |error|): 0.00e+00
+Cek bahwa komponen kualitas tidak nol: maks |raw - reweighted| = 0.0540
+
+Rata-rata kontribusi komponen:
+             drop_komposisi  drop_kualitas  pct_komposisi  pct_kualitas
+split                                                                  
+FINAL(2024)          0.0763        -0.0455        62.6331       37.3669
+TEST(2023)           0.0397        -0.0514        43.6018       56.3982
+
+=== VERDICT H1 (dihitung dari data, bukan narasi) ===
+Semua model turun monoton VAL>2023>2024 : False
+Rata-rata drop_kualitas FINAL(2024)    : -0.0455
+Rata-rata drop_komposisi FINAL(2024)   : +0.0763
+
+H1 didukung? False
+Kriteria: semua model turun monoton DAN komponen kualitas > 0.
+Jika FALSE: penurunan yang teramati seluruhnya dijelaskan oleh perubahan komposisi label, bukan oleh degradasi model.
+
+
+======================================================================
+CELL 63
+======================================================================
+=== DEKOMPOSISI MISSINGNESS: delta Macro F1 saat fitur dibuang ===
+                   feature  n_cols_dropped  missing_2024_pct  delta_VAL(2022)  delta_TEST(2023)  delta_FINAL(2024)
+      cyber_conflict_issue              12              82.6           0.0037            0.0027             0.0112
+    offline_conflict_issue              13              85.9          -0.0220           -0.0468            -0.0293
+offline_conflict_intensity               1              88.3          -0.0042            0.0047             0.0049
+        initiator_category               1              59.0          -0.0083           -0.0106            -0.0095
+      mitre_initial_access               1              86.1           0.0076            0.0035             0.0053
+                 zero_days               1              14.1          -0.0011            0.0014             0.0034
+
+Model penuh: {'VAL(2022)': 0.5192, 'TEST(2023)': 0.4943, 'FINAL(2024)': 0.4227}
+
+Fitur paling banyak hilang di 2024: offline_conflict_intensity (88.3%)
+Delta FINAL(2024) bila dibuang: +0.0049
+Penurunan bersifat mekanis (pembuangan memulihkan skor)? True
+
+
+======================================================================
+CELL 65
+======================================================================
+Fold walk-forward yang dipakai: [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]
+Pasangan fold: 12  (tahun 2011..2023)
+
+=== H2: ASOSIASI SHIFT vs DROP (n=12) ===
+Spearman rho      = 0.6154
+p (Spearman)      = 0.0332
+p (permutation)   = 0.0376   [10.000 permutasi]
+Bootstrap 95% CI  = [0.0441, 0.8714]
+Efek minimum terdeteksi (alpha=.05, power=.8): |rho| = 0.732
+
+H2 didukung? True
+Kriteria: CI tidak memuat 0 DAN p_permutation < 0.05 DAN rho > 0.
+
+
+======================================================================
+CELL 68
+======================================================================
+Adaptation experiment uses: LogReg_OVR
+
+2023 total 723 | presisi-hari 644 | presisi-tahun 79
+
+=== VERIFIKASI: proporsi placeholder di kepala slice ===
+            varian  fraction   k  pct_placeholder
+  A (presisi-hari)       0.0   0              0.0
+  A (presisi-hari)       0.0   6              0.0
+  A (presisi-hari)       0.0  32              0.0
+  A (presisi-hari)       0.1  64              0.0
+  A (presisi-hari)       0.2 129              0.0
+B (semua, penalti)       0.0   0              0.0
+B (semua, penalti)       0.0   7              0.0
+B (semua, penalti)       0.0  36              0.0
+B (semua, penalti)       0.1  72              0.0
+B (semua, penalti)       0.2 145              0.0
+OK: varian A nol placeholder.
+
+
+======================================================================
+CELL 69
+======================================================================
+         0.4249
+        no_adaptation      0.20        0                   0.4940               0.4227
+   chronological_full      0.20      129                   0.5459               0.4742
+chronological_recency      0.20      129                   0.5686               0.4845
+    random_slice_full      0.20      129                   0.5629               0.4563
+      slice_2022_full      0.20      129                   0.5003               0.4219
+
+=== H3: KRONOLOGIS VS BASELINE (remaining 2023 Macro F1) ===
+strategy  chronological_full  chronological_recency  no_adaptation  random_slice_full  slice_2022_full
+fraction                                                                                              
+0.00                     NaN                    NaN         0.4919                NaN              NaN
+0.01                  0.5041                 0.5070         0.4932             0.4934           0.4971
+0.05                  0.5402                 0.5412         0.4972             0.5342           0.4971
+0.10                  0.5433                 0.5654         0.4923             0.5273           0.4958
+0.20                  0.5459                 0.5686         0.4940             0.5629           0.5003
+
+ fraction  kronologis_>_acak  kronologis_>_2022  recency_>_full
+     0.01               True               True            True
+     0.05               True               True            True
+     0.10               True               True            True
+     0.20              False               True            True
+
+H3 terpenuhi di SEMUA fraksi?
+kronologis_>_acak    False
+kronologis_>_2022     True
+recency_>_full        True
+Jika ada False: klaim "adaptasi kronologis memulihkan performa" harus dibatasi ke fraksi yang lulus, atau dinyatakan tidak didukung.
+
+
+======================================================================
+CELL 71
+======================================================================
+=== VARIABILITAS AKIBAT KOMPOSISI SLICE (20 slice acak per fraksi) ===
+ fraction   k  n_slices  median    min    max    std
+     0.05  32        20  0.5287 0.5008 0.5506 0.0144
+     0.10  64        20  0.5409 0.5060 0.5595 0.0148
+     0.20 129        20  0.5556 0.5377 0.5791 0.0114
+
+Rentang ini adalah ketidakpastian yang harus dikutip bersama setiap angka adaptasi.
+
+=== POSISI SLICE KRONOLOGIS TERHADAP DISTRIBUSI SLICE ACAK ===
+  frac=0.05: kronologis=0.5402 | acak [0.5008, 0.5506] | DALAM rentang noise
+  frac=0.10: kronologis=0.5433 | acak [0.5060, 0.5595] | DALAM rentang noise
+  frac=0.20: kronologis=0.5459 | acak [0.5377, 0.5791] | DALAM rentang noise
+
+
+======================================================================
+CELL 72
+======================================================================
+
+
+======================================================================
+CELL 75
+======================================================================
+                      label  brier_score
+0                Data theft       0.2199
+1       Data theft & Doxing       0.2103
+2                Disruption       0.2236
+3     Hijacking with Misuse       0.2905
+4  Hijacking without Misuse       0.2292
+5                Ransomware       0.1963
+
+
+======================================================================
+CELL 78
+======================================================================
+Using permutation importance (SHAP unavailable or failed).
+
+Importance method used: permutation importance (Macro F1 drop)
+OK: metode importance sesuai narasi.
+Top 8 feature importances per period:
+
+--- TRAIN(<=2021) ---
+cyber_conflict_issue__Autonomy               0.0007
+cyber_conflict_issue__Cyber-specific         0.0015
+cyber_conflict_issue__INFREQUENT             0.0008
+cyber_conflict_issue__International power   -0.0001
+cyber_conflict_issue__MISSING_UNKNOWN        0.0197
+cyber_conflict_issue__National power         0.0033
+cyber_conflict_issue__Other                  0.0069
+cyber_conflict_issue__Resources              0.0012
+Name: TRAIN(<=2021), dtype: float64
+
+--- VAL(2022) ---
+cyber_conflict_issue__Autonomy               0.0003
+cyber_conflict_issue__Cyber-specific        -0.0017
+cyber_conflict_issue__INFREQUENT             0.0003
+cyber_conflict_issue__International power   -0.0031
+cyber_conflict_issue__MISSING_UNKNOWN        0.0130
+cyber_conflict_issue__National power         0.0009
+cyber_conflict_issue__Other                 -0.0011
+cyber_conflict_issue__Resources              0.0035
+Name: VAL(2022), dtype: float64
+
+--- TEST(2023) ---
+cyber_conflict_issue__Autonomy               0.0001
+cyber_conflict_issue__Cyber-specific        -0.0004
+cyber_conflict_issue__INFREQUENT             0.0016
+cyber_conflict_issue__International power   -0.0029
+cyber_conflict_issue__MISSING_UNKNOWN        0.0176
+cyber_conflict_issue__National power        -0.0002
+cyber_conflict_issue__Other                  0.0011
+cyber_conflict_issue__Resources             -0.0009
+Name: TEST(2023), dtype: float64
+
+
+======================================================================
+CELL 79
+======================================================================
+
+
+======================================================================
+CELL 80
+======================================================================
+ TERGABUNG PER FITUR ASAL ===
+                                      TRAIN(<=2021)  VAL(2022)  TEST(2023)
+REGIONS                                      0.0750     0.0230     -0.0038
+cyber_conflict_issue                         0.0756     0.0528      0.0176
+date_precision_year_only                     0.0101     0.0031      0.0050
+initiator_category_p                         0.0429     0.0324      0.0196
+mitre_initial_access_p                       0.0165    -0.0061      0.0015
+offline_conflict_issue                       0.0357     0.0532      0.0300
+offline_conflict_level                       0.0186     0.0259      0.0085
+receiver_category                            0.0398     0.0241     -0.0066
+receiver_category_partial_missing            0.0001     0.0004      0.0005
+receiver_subcategory                         0.0645     0.0279     -0.0049
+receiver_subcategory_partial_missing         0.0101     0.0087     -0.0051
+source_disclosure_p                          0.1538     0.0626      0.0289
+zero_days_p                                  0.0030     0.0004      0.0020
+
+Ambang H4 (ditetapkan sebelum melihat hasil): Spearman rho >= 0.7 dan top-8 overlap >= 0.5
+
+=== H4: STABILITAS PERINGKAT FITUR ===
+                       pair  spearman  kendall  p_value  top8_overlap  jaccard_top8  lulus_H4
+ TRAIN(<=2021) vs VAL(2022)    0.7857   0.6154   0.0015         1.000        1.0000      True
+    VAL(2022) vs TEST(2023)    0.5714   0.4103   0.0413         0.625        0.4545     False
+TRAIN(<=2021) vs TEST(2023)    0.2527   0.2308   0.4048         0.625        0.4545     False
+
+H4 lulus di semua pasangan? False
+Pasangan yang gagal:
+                       pair  spearman  top8_overlap
+    VAL(2022) vs TEST(2023)  0.571429         0.625
+TRAIN(<=2021) vs TEST(2023)  0.252747         0.625
+
+
+======================================================================
+CELL 83
+======================================================================
+y label (TEST 2023 only) ---
+                      label  n_pos  ...  fp_rate  fn_rate
+0                Data theft    223  ...    0.376    0.520
+1       Data theft & Doxing     88  ...    0.376    0.455
+2                Disruption    384  ...    0.448    0.292
+3     Hijacking with Misuse    522  ...    0.572    0.207
+4  Hijacking without Misuse     82  ...    0.401    0.244
+5                Ransomware    214  ...    0.475    0.238
+
+[6 rows x 6 columns]
+
+--- Mean FP/FN per incident, by year ---
+      fp_total  fn_total
+year                    
+2023      1.65     0.618
+
+--- Mean FP/FN by receiver_category (top 8 by frequency) ---
+                                                    fp_total  fn_total
+receiver_category_first                                               
+Critical infrastructure                                1.564     0.693
+State institutions / political system                  1.842     0.550
+Corporate Targets (corporate targets only coded...     1.521     0.548
+Education                                              2.381     0.476
+Media                                                  0.923     0.308
+MISSING_NOT_REPORTED                                   1.750     0.333
+Social groups                                          1.000     0.889
+End user(s) / specially protected groups               1.625     0.375
+
+--- Mean FP/FN by top region tags ---
+    region    n  mean_fp  mean_fn
+0     ASIA  119    1.353    0.622
+1     NATO  438    1.854    0.628
+2   EUROPE  271    1.679    0.542
+3  NORTHAM  259    1.792    0.722
+4      MEA   47    1.128    0.638
+5      SCO   56    1.339    0.661
+
+--- Mean FP/FN by MITRE-initial-access availability ---
+           fp_total  fn_total
+has_mitre                    
+False         1.627     0.653
+True          1.735     0.490
+
+
+======================================================================
+CELL 84
+======================================================================
+
+
+======================================================================
+CELL 87
+======================================================================
+Paired folds (test years): [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]
+LogReg_OVR mean walk-forward Macro F1: 0.4771
+ExtraTrees mean walk-forward Macro F1: 0.3637
+Wilcoxon statistic=0.0000, p-value=0.0002, mean diff=0.1135, rank-biserial r=1.0000
+
+
+======================================================================
+CELL 90
+======================================================================
+--- (a) multi-label vs single-label ---
+             setting       split  macro_f1  balanced_accuracy
+single_label_primary   VAL(2022)    0.3246             0.3516
+         multi_label   VAL(2022)    0.5192                NaN
+single_label_primary  TEST(2023)    0.2959             0.3506
+         multi_label  TEST(2023)    0.4943                NaN
+single_label_primary FINAL(2024)    0.2429             0.2775
+         multi_label FINAL(2024)    0.4227                NaN
+
+
+======================================================================
+CELL 91
+======================================================================
+CORE_ONLY_CAT (feature asal early): 38 kolom
+--- (b) core-only vs core+conditional features ---
+              setting       split  macro_f1
+            core_only   VAL(2022)    0.4162
+core_plus_conditional   VAL(2022)    0.5192
+            core_only  TEST(2023)    0.3905
+core_plus_conditional  TEST(2023)    0.4943
+            core_only FINAL(2024)    0.3652
+core_plus_conditional FINAL(2024)    0.4227
+
+
+======================================================================
+CELL 92
+======================================================================
+--- (c) all years vs. post-2010 training data ---
+        setting       split  n_train  macro_f1
+all_years_train   VAL(2022)     1545    0.5192
+post_2010_train   VAL(2022)     1387    0.5268
+all_years_train  TEST(2023)     1545    0.4943
+post_2010_train  TEST(2023)     1387    0.4976
+all_years_train FINAL(2024)     1545    0.4227
+post_2010_train FINAL(2024)     1387    0.4204
+
+--- (d) random split vs temporal split ---
+                            setting  macro_f1
+random_split_20pct_holdout (Sec.15)    0.5814
+           temporal_split_VAL(2022)    0.5192
+
+
+======================================================================
+CELL 95
+======================================================================
+--- Final untouched 2024 test performance, all 4 models (no adaptation) ---
+              macro_f1  micro_f1  ...  precision_macro  recall_macro
+model                             ...                               
+LogReg_OVR      0.4227    0.5080  ...           0.3729        0.5524
+RandomForest    0.3971    0.5481  ...           0.4132        0.3976
+ExtraTrees      0.3421    0.5311  ...           0.4414        0.3137
+HistGB          0.3750    0.5392  ...           0.4506        0.3449
+
+[4 rows x 6 columns]
+
+Best model (LogReg_OVR), no adaptation, FINAL(2024) Macro F1: 0.4227
+
+Strategi/fraksi adaptasi terbaik DIPILIH berdasarkan performa pada sisa data 2023 (remaining_2023_macro_f1), BUKAN berdasarkan FINAL(2024):
+  -> strategy=chronological_recency, fraction=20%, remaining_2023_macro_f1=0.5686
+
+Setelah strategi tersebut dibekukan, performanya pada FINAL(2024) yang untouched dilaporkan (bukan dipakai untuk memilih):
+  -> FINAL(2024) Macro F1 = 0.4845
+Improvement from adaptation (dilaporkan, bukan kriteria pemilihan): +0.0618 Macro F1 points
+
+
+======================================================================
+CELL 96
+======================================================================
+
+
+======================================================================
+CELL 98
+======================================================================
+Feature importance FINAL(2024) (permutation importance (Macro F1 drop)), top 8:
+initiator_category_p                                    0.0177
+offline_conflict_issue__MISSING_NOT_REPORTED            0.0107
+cyber_conflict_issue__MISSING_UNKNOWN                   0.0103
+receiver_subcategory__Civil service / administration    0.0086
+source_disclosure_p                                     0.0071
+receiver_subcategory__Health                            0.0064
+offline_conflict_level                                  0.0052
+region_EASTEU                                           0.0051
+dtype: float64
+
+Stabilitas fitur TEST(2023) vs FINAL(2024) (dihitung sekali, setelah freeze):
+  Spearman rho = 0.1827 (p=0.0963)
+  Top-8 overlap = 0.75 (6/8 fitur sama)
+
+
+======================================================================
+CELL 99
+======================================================================
+--- Error rates by label (FINAL 2024 only) ---
+                      label  n_pos  ...  fp_rate  fn_rate
+0                Data theft    215  ...    0.469    0.567
+1       Data theft & Doxing     59  ...    0.277    0.559
+2                Disruption    340  ...    0.429    0.476
+3     Hijacking with Misuse    520  ...    0.693    0.212
+4  Hijacking without Misuse     76  ...    0.376    0.434
+5                Ransomware    220  ...    0.461    0.436
+
+[6 rows x 6 columns]
+
+--- Mean FP/FN by receiver_category, FINAL(2024) (top 8 by frequency) ---
+                                                    fp_total  fn_total
+receiver_category_first                                               
+Critical infrastructure                                1.456     0.855
+State institutions / political system                  1.872     0.739
+Corporate Targets (corporate targets only coded...     1.534     0.914
+Education                                              2.405     0.500
+Media                                                  1.125     0.688
+Social groups                                          1.000     0.600
+MISSING_NOT_REPORTED                                   1.889     0.222
+International / supranational organization             2.000     0.714
+
+--- Mean FP/FN by MITRE-initial-access availability, FINAL(2024) ---
+           fp_total  fn_total
+has_mitre                    
+False         1.585     0.855
+True          1.887     0.423
+
+
+======================================================================
+CELL 104
+======================================================================
+            hasil
+ RULE        Macro F1 model terbaik pada VAL(2022)                                 0.5192
+ RULE       Macro F1 baseline prevalensi VAL(2022)                                 0.0763
+ RULE         Macro F1 FINAL(2024), tanpa adaptasi                                 0.4227
+   H1                    Semua model turun monoton                                  False
+   H1          Rata-rata drop_kualitas FINAL(2024)                                -0.0455
+   H1         Rata-rata drop_komposisi FINAL(2024)                                 0.0763
+   H2                   Spearman rho shift vs drop                                 0.6154
+   H2                          p-value permutation                                 0.0376
+   H2                           Bootstrap CI bawah                                 0.0441
+   H2                            Bootstrap CI atas                                 0.8714
+   H2                    Effect minimum terdeteksi                                 0.7324
+   H2                                  H2 didukung                                   True
+   H3 Slice kronologis > slice acak (semua fraksi)                                  False
+   H3 Slice kronologis > slice 2022 (semua fraksi)                                   True
+   H4                      H4 lulus semua pasangan                                  False
+   H4                 Spearman TRAIN vs TEST(2023)                                 0.2527
+  CFG                    Jumlah model dibandingkan                                      4
+  CFG                            Metode importance permutation importance (Macro F1 drop)
+  CFG                                 Jumlah fitur                                     84
+
+19 klaim terdaftar. Setiap angka di Bagian 27-29 harus muncul di sini.
+
+
+======================================================================
+CELL 105
+======================================================================
+T']
+Final feature list (BIN, top-16 region tags): ['region_ASIA', 'region_NATO', 'region_EUROPE', 'region_NORTHAM', 'region_MEA', 'region_SCO', 'region_EU', 'region_MENA', 'region_SCS', 'region_NEA', 'region_SASIA', 'region_EASTEU', 'region_untagged', 'receiver_category_partial_missing', 'receiver_subcategory_partial_missing', 'date_precision_year_only']
+Target classes (MultiLabelBinarizer): ['Data theft', 'Data theft & Doxing', 'Disruption', 'Hijacking with Misuse', 'Hijacking without Misuse', 'Ransomware']
+
+Excluded leakage columns (41): ['added_to_db', 'attributing_actor', 'attributing_company', 'attributing_country', 'attribution_basis', 'attribution_date', 'attribution_id', 'attribution_legal_reference', 'attribution_legal_reference_subcode', 'attribution_source_url', 'attribution_type', 'casualties', 'data_theft', 'disruption', 'evidence_for_sanctions_indicator', 'hijacking', 'il_breach_indicator', 'il_breach_indicator_subcode', 'impact_indicator_label', 'impact_indicator_score', 'incident_id', 'legal_response_date', 'legal_response_responding_actor', 'legal_response_responding_country', 'legal_response_subtype', 'legal_response_type', 'physical_effects_spatial', 'physical_effects_temporal', 'political_response_date', 'political_response_responding_actor', 'political_response_responding_country', 'political_response_subtype', 'political_response_type', 'response_indicator', 'settled_initiator', 'source_url', 'state_responsibility_actor', 'target_multiplier', 'unweighted_intensity', 'updated_at', 'weighted_intensity']
+
+Split definition:
+  TRAIN      : year <= 2021   (n=1545)
+  VALIDATION : year == 2022   (n=354)
+  ADAPT/TEST : year == 2023   (n=723)
+  FINAL TEST : year == 2024   (n=699, touched only in Section 26)
+
+Best model selected on VAL(2022) only: LogReg_OVR
+
+
+======================================================================
+SEMUA SEL YANG DIJALANKAN LULUS

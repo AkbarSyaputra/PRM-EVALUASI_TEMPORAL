@@ -1,0 +1,3 @@
+split,n,n_duplikat,pct_duplikat,macro_f1_semua,macro_f1_berduplikat,macro_f1_tanpa_duplikat
+TEST(2023),723,0,0.0,0.469,,
+FINAL(2024),699,0,0.0,0.3924,,
