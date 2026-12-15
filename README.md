@@ -10,12 +10,18 @@ dari waktu ke waktu benar-benar degradasi model, atau sekadar perubahan bentuk d
 
 **Sumber otoritas semua angka di README ini: output sel di
 `notebook/EuRepoC_Temporal_Robustness_Research_8model_v3_executed.ipynb`**
-(137 sel / 66 sel kode, eksekusi penuh 2026-12-13, 0 error, seed 42).
+**(145 sel / 73 sel kode — run 2026-12-14 mengeksekusi 64 sel, 4 sel lain
+(129–131, 137) dari run 2026-12-13 (deterministik, seed 42); sel 136 (Claim
+Registry) memuat 64 klaim dengan output diverifikasi code==output; sel 140–144
+(19.8, respons tinjauan eksternal: CI bootstrap, ablasi initiator_category,
+leakage grup fuzzy, bounding baris dibuang, CI slope M5) = kode baru menunggu
+eksekusi run berikutnya; 0 error)**.
 
 Temuan pokok:
 
-- **H1 resmi (rolling-origin) terpenuhi**: slope +0,0328/tahun (SESOI 0,02), CI 95%
-  block bootstrap [+0,0125; +0,0544] — performa menurun seiring jarak temporal.
+- **H1 rolling-origin (eksploratif setelah M5) tetap terpenuhi**: slope +0,0328/tahun
+  (SESOI 0,02), CI 95% block bootstrap [+0,0125; +0,0544] — performa menurun seiring
+  jarak temporal.
 - **Metrik mentah menyembunyikan degradasi (temuan F-1)**: kualitas like-for-like
   memburuk di **16/16 pasangan model×periode** (rata-rata +0,0696 di FINAL(2024)),
   tetapi pergeseran komposisi label menutupi −0,0428 → skor mentah tidak monoton
@@ -27,17 +33,32 @@ Temuan pokok:
 - **Model utama: LightGBM** — dipilih di VAL(2022) saja dengan PR-AUC makro 0,4746
   (seleksi bebas-threshold; LogReg_OVR unggul hanya di Macro F1@0,5, artefak
   `class_weight`).
+- **H1 (estimand primer M5, tahun uji tetap 2023) terpenuhi**: slope AUROC makro
+  vs horizon −0,0317 (LightGBM) / −0,0183 (LogReg) / −0,0182 (XGBoost), ukuran latih
+  disubsampel sama (konfound ukuran latih dihilangkan); H1 rolling-origin
+  (+0,0328/tahun, CI [+0,0125; +0,0544]) diturunkan menjadi eksploratif.
+- **Missingness membawa sinyal, bukan sekadar noise (19.5/19.6)**: membuang semua
+  sentinel `MISSING_*` + `date_precision` menurunkan AUROC makro −0,022/−0,046/−0,024
+  (VAL/TEST/FINAL); counterfactual pola missing 2024 di data 2022 menurunkan AUROC
+  0,749 → 0,724 (delta −0,025) — proses pelaporan menjelaskan sebagian, bukan
+  seluruh, penurunan.
+- **Adaptasi murah (19.7) memindahkan threshold, bukan peringkat**: retune threshold
+  holdout menaikkan F1@0,5 FINAL 0,392 → 0,466 (+0,074); rekalibrasi isotonic justru
+  menurunkan F1 (0,291); semua varian rank-invariant → AUROC makro tidak berubah (~0,622).
+- **Drop satu fitur (19.2)**: membuang `cyber_conflict_issue` memulihkan 50,9% drop
+  FINAL LightGBM (delta +0,0234; ketidakpastian sampling → CI bootstrap di sel 19.8);
+  fitur lain <25%.
 
 ## Isi repo
 
 ```
 ├─ notebook/
-│  ├─ EuRepoC_Temporal_Robustness_Research_8model_v3_executed.ipynb  ← NOTEBOOK UTAMA (eksekusi penuh)
+│  ├─ EuRepoC_Temporal_Robustness_Research_8model_v3_executed.ipynb  ← NOTEBOOK UTAMA (run final)
 │  ├─ EuRepoC_Appendix_Modul_BCD.ipynb         lampiran: Modul B/C/D + H4 (eksekusi penuh)
 │  ├─ requirements.txt                         versi terkunci (xgboost 3.2.0, lightgbm 4.7.0)
 │  ├─ _rerun_executed.py / _rerun_appendix.py  skrip eksekusi (nbclient, sel demi sel)
 │  ├─ dataset/eurepoc_global_dataset_1_3.csv   satu-satunya input
-│  ├─ out/                                     hasil run 2026-12-13: tables/ (39 CSV),
+│  ├─ out/                                     hasil run 2026-12-14: tables/ (44 CSV),
 │  │                                            figures/, run_last.log
 │  └─ archive/                                 SEMUA yang basi: notebook v1/v2/6model,
 │                                             log lama, artefak opt_*, hasil_untuk_laporan_v2
@@ -50,7 +71,7 @@ Temuan pokok:
 
 **Aturan konsistensi:** jika angka di `docs/` (data_presentasi, RESUMEN_8MODEL_V2,
 laporan kemajuan, deck) berbeda dengan README/notebook, **menang notebook
-`v3_executed`** — dokumen tersebut ditulis sebelum run final 2026-12-13.
+`v3_executed`** — dokumen tersebut ditulis sebelum run final 2026-12-14.
 
 ## Menjalankan notebook
 
@@ -107,7 +128,7 @@ tersimpan sebagai output di dalam notebook itu sendiri.
 
 | hipotesis | verdict | angka kunci (registry) |
 |---|---|---|
-| **H1** (rolling-origin, amendmen Wilcoxon n=3 → unit episode) | ✅ **terpenuhi** | slope +0,0328/tahun ≥ SESOI 0,02; CI 95% [+0,0125; +0,0544] |
+| **H1** — estimand primer M5 (tahun uji tetap 2023, ukuran latih subsampel sama) | ✅ **terpenuhi** | slope AUROC makro vs horizon −0,0317 (LightGBM) / −0,0183 (LogReg) / −0,0182 (XGBoost); H1 rolling-origin (+0,0328/tahun, CI [+0,0125; +0,0544]) = eksploratif |
 | **F-1** (temuan masking, bukan hipotesis) | ✅ terbukti | kualitas like-for-like +0,0696 di 16/16 pasangan FINAL(2024); komposisi −0,0428; mentah monoton turun? **False** |
 | **B-1** baseline all-ones | ⚠️ model di bawahnya di 2024 | all-ones 0,409/0,480/**0,4681**; semua model < 0,4681 di FINAL(2024) |
 | **H2** — shift distribusi berasosiasi dengan penurunan | ❌ **tidak didukung** | ρ = 0,4685; p-perm = 0,124; CI [−0,269; +0,846]; efek minimum terdeteksi 0,732 |
@@ -133,7 +154,7 @@ Roster 8 model (di-assert `EXPECTED_N_MODELS`): `LogReg_OVR`, `RandomForest`,
 
 ## Batasan lingkungan eksekusi
 
-- Run final 2026-12-13 (perbaikan M1 holdout seragam): Python 3.11.9, pandas 3.1.1, scikit-learn 1.9.1,
+- Run final 2026-12-14 (pasca-patch reviewer: M5 estimand, 19.5–19.7, 19.2, registry 64 klaim): Python 3.11.9, pandas 3.1.1, scikit-learn 1.9.1,
   `xgboost` 3.2.0, `lightgbm` 4.7.0, `catboost` 1.2.10; **`shap` tidak terpasang** →
   importance seluruh periode = permutation importance (Macro F1 drop), metode yang
   di-assert `EXPECTED_IMPORTANCE_METHOD`.

@@ -1,21 +1,21 @@
-pair,view,AUC,AUC_sd,shift_detected
-TRAIN(<=2021) vs VAL(2022),isi (values),0.8978,0.0866,True
-TRAIN(<=2021) vs VAL(2022),isi tanpa sentinel MISSING_,0.8827,0.0774,True
-TRAIN(<=2021) vs VAL(2022),mask (observability),0.6579,0.0689,True
-TRAIN(<=2021) vs VAL(2022),gabungan (isi+mask),0.898,0.0869,True
-VAL(2022) vs TEST(2023),isi (values),0.7592,0.0761,True
-VAL(2022) vs TEST(2023),isi tanpa sentinel MISSING_,0.7521,0.0687,True
-VAL(2022) vs TEST(2023),mask (observability),0.6831,0.0715,True
-VAL(2022) vs TEST(2023),gabungan (isi+mask),0.7593,0.0758,True
-TEST(2023) vs FINAL(2024),isi (values),0.6591,0.1041,False
-TEST(2023) vs FINAL(2024),isi tanpa sentinel MISSING_,0.6712,0.1013,False
-TEST(2023) vs FINAL(2024),mask (observability),0.5944,0.1114,False
-TEST(2023) vs FINAL(2024),gabungan (isi+mask),0.6594,0.1048,False
-TRAIN(<=2021) vs TEST(2023),isi (values),0.9517,0.0489,True
-TRAIN(<=2021) vs TEST(2023),isi tanpa sentinel MISSING_,0.9274,0.056,True
-TRAIN(<=2021) vs TEST(2023),mask (observability),0.7337,0.0634,True
-TRAIN(<=2021) vs TEST(2023),gabungan (isi+mask),0.9507,0.0495,True
-TRAIN(<=2021) vs FINAL(2024),isi (values),0.9498,0.0515,True
-TRAIN(<=2021) vs FINAL(2024),isi tanpa sentinel MISSING_,0.9308,0.0245,True
-TRAIN(<=2021) vs FINAL(2024),mask (observability),0.6652,0.0877,False
-TRAIN(<=2021) vs FINAL(2024),gabungan (isi+mask),0.9493,0.0525,True
+pair,view,AUC,AUC_sd,p_perm,shift_detected
+TRAIN(<=2021) vs VAL(2022),isi (values),0.9245,0.0089,0.009900990099009901,True
+TRAIN(<=2021) vs VAL(2022),isi tanpa sentinel MISSING_,0.9042,0.0097,0.009900990099009901,True
+TRAIN(<=2021) vs VAL(2022),mask (observability),0.7855,0.0107,0.009900990099009901,True
+TRAIN(<=2021) vs VAL(2022),gabungan (isi+mask),0.9245,0.0095,0.009900990099009901,True
+VAL(2022) vs TEST(2023),isi (values),0.7968,0.026,0.009900990099009901,True
+VAL(2022) vs TEST(2023),isi tanpa sentinel MISSING_,0.7905,0.0265,0.009900990099009901,True
+VAL(2022) vs TEST(2023),mask (observability),0.7259,0.0275,0.009900990099009901,True
+VAL(2022) vs TEST(2023),gabungan (isi+mask),0.7958,0.0234,0.009900990099009901,True
+TEST(2023) vs FINAL(2024),isi (values),0.7001,0.0087,0.009900990099009901,True
+TEST(2023) vs FINAL(2024),isi tanpa sentinel MISSING_,0.702,0.0076,0.009900990099009901,True
+TEST(2023) vs FINAL(2024),mask (observability),0.6673,0.0456,0.009900990099009901,True
+TEST(2023) vs FINAL(2024),gabungan (isi+mask),0.6997,0.0087,0.009900990099009901,True
+TRAIN(<=2021) vs TEST(2023),isi (values),0.9621,0.0051,0.009900990099009901,True
+TRAIN(<=2021) vs TEST(2023),isi tanpa sentinel MISSING_,0.937,0.0092,0.009900990099009901,True
+TRAIN(<=2021) vs TEST(2023),mask (observability),0.7852,0.0221,0.009900990099009901,True
+TRAIN(<=2021) vs TEST(2023),gabungan (isi+mask),0.9619,0.0051,0.009900990099009901,True
+TRAIN(<=2021) vs FINAL(2024),isi (values),0.9696,0.0112,0.009900990099009901,True
+TRAIN(<=2021) vs FINAL(2024),isi tanpa sentinel MISSING_,0.9456,0.0136,0.009900990099009901,True
+TRAIN(<=2021) vs FINAL(2024),mask (observability),0.8212,0.0188,0.009900990099009901,True
+TRAIN(<=2021) vs FINAL(2024),gabungan (isi+mask),0.9699,0.0109,0.009900990099009901,True

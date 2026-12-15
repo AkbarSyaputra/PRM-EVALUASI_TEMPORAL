@@ -1,0 +1,10 @@
+setting,split,macro_f1,balanced_accuracy,n_evaluated,n_unknown_primary_excluded
+single_label_primary_low_prevalence,VAL(2022),0.32390850016691136,0.3573404887198191,354,0
+single_label_primary_low_prevalence,TEST(2023),0.284939557377,0.3270307742078742,723,0
+single_label_primary_low_prevalence,FINAL(2024),0.22251344075322957,0.27129401604667835,699,0
+single_label_primary_high_prevalence_sensitivity,VAL(2022),0.2910346042645971,0.32027805033950774,354,0
+single_label_primary_high_prevalence_sensitivity,TEST(2023),0.24283027262921353,0.3482613860593633,723,0
+single_label_primary_high_prevalence_sensitivity,FINAL(2024),0.21838814090060693,0.24391612291562098,699,0
+multi_label,VAL(2022),0.5155854811851116,,354,0
+multi_label,TEST(2023),0.5041216623029277,,723,0
+multi_label,FINAL(2024),0.4251217053979639,,699,0

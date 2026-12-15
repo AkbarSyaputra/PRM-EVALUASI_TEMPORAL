@@ -1,0 +1,6 @@
+skenario,auroc_macro,f1_macro_0.5,f1_macro_tuned
+tanpa adaptasi (threshold 0.5),0.6218620488055328,0.3926005130942489,
+retune threshold (holdout 2023),0.6218620488055328,,0.46653262272407864
+rekalibrasi isotonic (holdout 2023),0.6235034362620085,0.2912662135431818,
+label-shift (prior efektif balanced=0.5),0.6196465042929439,0.37432902928889594,
+"label-shift (basis prevalensi train, SALAH untuk model balanced)",0.6216596877521448,0.40962795542126895,

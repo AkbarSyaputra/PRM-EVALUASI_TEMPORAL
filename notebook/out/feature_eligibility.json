@@ -29,6 +29,7 @@
   "inclusion_criterion_subcode": "administrative",
   "zero_days_subcode": "post_hoc",
   "initiator_subcategory": "potentially_delayed",
+  "date_precision": "administrative",
   "receiver_name": "administrative",
   "initiator_name": "post_hoc",
   "initiator_country": "post_hoc"

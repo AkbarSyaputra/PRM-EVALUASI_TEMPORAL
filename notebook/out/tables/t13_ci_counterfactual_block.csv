@@ -1,0 +1,2 @@
+skenario,delta_auroc,ci95_lo,ci95_hi,n_boot_valid,n_attempts
+counterfactual 19.6 block bootstrap,-0.05921785939302423,-0.0863877491984962,-0.029273992163824133,2000,2000

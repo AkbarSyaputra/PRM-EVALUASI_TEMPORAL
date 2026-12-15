@@ -1,0 +1,44 @@
+C:\Users\akbar\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[     7s] cell 1 ok
+[     7s] cell 4 ok
+[     7s] cell 6 ok
+[     8s] cell 10 ok
+[     9s] cell 12 ok
+[    12s] cell 13 ok
+[    13s] cell 15 ok
+[    14s] cell 17 ok
+[    15s] cell 20 ok
+[    15s] cell 22 ok
+[    18s] cell 23 ok
+[    18s] cell 26 ok
+[    18s] cell 27 ok
+[    18s] cell 29 ok
+[    18s] cell 31 ok
+[    19s] cell 33 ok
+[    20s] cell 35 ok
+[    20s] cell 37 ok
+[    20s] cell 39 ok
+[    20s] cell 41 ok
+[    22s] cell 43 ok
+[    22s] cell 45 ok
+[    23s] cell 48 ok
+[    24s] cell 50 ok
+[   141s] cell 52 ok
+[   155s] cell 54 ok
+[   267s] cell 56 ok
+[   582s] cell 58 ok
+[   584s] cell 59 ok
+[   733s] cell 61 ok
+[   792s] cell 64 ok
+[   794s] cell 66 ok
+[   796s] cell 69 ok
+[   952s] cell 71 ok
+[  1096s] cell 73 ok
+[  1108s] cell 75 ok
+[  1212s] cell 78 ok
+[  1218s] cell 79 ok
+[  1224s] cell 80 ok
+[  1226s] cell 81 ok
+[  1226s] cell 84 ok

@@ -1,0 +1,64 @@
+klaim,nilai,hasil
+RULE,Macro F1 model terbaik pada VAL(2022),0.4383
+RULE,Macro F1 baseline prevalensi VAL(2022),0.0763
+RULE,"Macro F1 FINAL(2024), tanpa adaptasi",0.3926
+H1-EXP,Rolling-origin exploratory slope rule (bukan estimand primer),True
+H1-EXP,Rolling-origin slope decline per tahun (deskriptif),0.0327
+H1-EXP,Rolling-origin block-bootstrap range per tahun uji (eksploratif; fold dependen),"[+0.0125, +0.0545]"
+H1-EXP,Batas inferensi rolling-origin,Fold/training set saling overlap; tidak dipakai sebagai uji konfirmatori.
+F-1,Temuan masking: mentah monoton turun?,False
+F-1,"Temuan masking: kualitas like-for-like menurun, rata-rata FINAL(2024)",0.0773
+F-1,"Temuan masking: komposisi menutupi penurunan, rata-rata FINAL(2024)",-0.039
+F-1,Temuan masking aktif (kualitas>0 & komposisi<0 di semua model),True
+B-1,Baseline all-ones Macro F1 FINAL(2024),0.4681
+B-1,Model terbaik FINAL(2024) di bawah all-ones?,True
+H2,Spearman rho shift vs drop (deskriptif; bukan inferensi),0.4895
+H2,Status inferensi,Tidak dilakukan: transisi tahunan/fold saling bergantung
+H3,Slice terbaru > p90 acak pada >=2/3 fraksi (5/10/20%),False
+H3,Slice terbaru > kontrol slice 2022 terbaru pada seluruh fraksi aturan,True
+CFG,Jumlah model dibandingkan,8
+CFG,Metode importance,permutation importance (Macro F1 drop)
+CFG,Jumlah fitur,84
+CFG,Vocab fitur dipilih dari TRAIN<=2021; fold dengan train_end<2021 terpapar,21 fold walk-forward terpapar
+H3,Flag seri kandidat adaptasi (gap holdout < 0.005; bukan pemenang terbukti),False
+T1,Baseline all-ones Macro F1 VAL/TEST/FINAL,0.4094/0.4802/0.4681
+T1,Seluruh model > all-ones di VAL(2022)?,False
+T1,Seluruh model > all-ones di FINAL(2024)? (eksploratif),False
+T2,Jumlah kolom T0 (T0_COLS global),54
+T2,T0 Macro F1 VAL/TEST/FINAL,0.3897/0.3455/0.3293
+T3,Roster utama,"LogReg_OVR, RandomForest, ExtraTrees, HistGB, XGBoost, LightGBM, CatBoost, LinearSVM"
+T4,"Delta pembobotan terbesar (sebelum->sesudah, abs)",0.1073
+T4,Seluruh model @tuned > @0.5 di TEST(2023)?,True
+T6,n lipatan walk-forward lolos aturan,2
+T6,Deskriptif (Wilcoxon antar-lipatan): jumlah pembanding signifikan (0.05) -- JANGAN DITAFSIRKAN INFERENSIAL,5
+T6,p minimum mungkin (2/2^n lipatan),0.000244
+T6,n episodes utama (test_year<=2023),30
+T6-EXP,"H1 rolling-origin episodes<=2023: diagnostik eksploratif, bukan bukti konfirmatori",True
+T9,Rata-rata acak 30 seed Macro F1,0.5823
+T9,Interval 95% acak 30 seed,"[0.5673, 0.5956]"
+T9,Selisih acak - temporal [CAMPUR MODEL: LogReg acak vs terpilih -- jangan dikutip],0.144
+T9,"Selisih acak - temporal, MODEL SAMA (LogReg)",0.0668
+T9,"Selisih acak - temporal, MODEL SAMA (terpilih/best_model_name)",0.1357
+T9,"Selisih acak - temporal, MODEL SAMA (XGBoost)",0.0933
+T10,Populasi model (baris),3321
+T10,Populasi 2024 (baris),699
+T5,n model dgn CI 95% Macro F1,8
+T5,n model dgn AUROC/PR-AUC,8
+19.5,AUROC makro model penuh (VAL/TEST/FINAL),0.7492/0.7023/0.6219
+19.5,AUROC makro tanpa sentinel+date_precision (VAL/TEST/FINAL),0.7266/0.6562/0.5980
+19.5,Delta AUROC ablasi sentinel (VAL/TEST/FINAL),-0.0226/-0.0462/-0.0239
+19.6,Counterfactual: VAL asli -> +pola missing 2024 (AUROC makro),0.7492 -> 0.6907
+19.6,Delta AUROC counterfactual missingness,-0.0585
+19.7,F1 makro FINAL tanpa adaptasi (threshold 0.5),0.3926
+19.7,F1 makro FINAL retune threshold (holdout 2023),0.4665
+19.7,AUROC makro FINAL rekalibrasi isotonic,0.6235
+19.7,F1 makro FINAL rekalibrasi isotonic,0.2913
+19.7,F1 makro FINAL koreksi label-shift,0.3743
+H1,"M5 primer: slope AUROC vs horizon (subsampled, selected model; empiris)",-0.0317
+H1-SENS,"M5 slope AUROC vs horizon (subsampled, LogReg_OVR; empiris)",-0.0181
+H1-SENS,"M5 slope AUROC vs horizon (subsampled, XGBoost; empiris)",-0.0214
+19.2,Delta Macro F1 FINAL drop cyber_conflict_issue (mean 5 refit),0.0226
+19.2,Rentang sensitivitas seed delta FINAL cyber_conflict_issue (5 refit; bukan CI),"[+0.0226, +0.0226]"
+19.8c,Exposure fuzzy-group termasuk giant (%),8.277
+19.8c,Exposure fuzzy-group tanpa giant (%),5.8
+19.8c,AUROC refit tanpa TRAIN member giant (VAL/TEST/FINAL),0.7475/0.6999/0.6305

@@ -1,8 +1,8 @@
 varian,model_terbaik,model_pembanding,n_lipatan,selisih_rata2,p_mentah,rank_biserial_r,p_holm,signifikan_holm_005
-aturan utama (>=10 pos/label),LightGBM,LogReg_OVR,2,-0.04630585760234179,0.5,-1.0,1.0,False
-aturan utama (>=10 pos/label),LightGBM,ExtraTrees,2,0.09147319095946821,0.5,1.0,1.0,False
-aturan utama (>=10 pos/label),LightGBM,HistGB,2,0.043804161954254545,0.5,1.0,1.0,False
-aturan utama (>=10 pos/label),LightGBM,XGBoost,2,0.011496438111838786,0.5,1.0,1.0,False
-aturan utama (>=10 pos/label),LightGBM,LinearSVM,2,0.20110542957828043,0.5,1.0,1.0,False
-aturan utama (>=10 pos/label),LightGBM,CatBoost,2,0.06994987560861399,0.5,1.0,1.0,False
-aturan utama (>=10 pos/label),LightGBM,RandomForest,2,0.00857167102910486,1.0,0.3333333333333333,1.0,False
+aturan utama (>=10 pos/label),LightGBM,LogReg_OVR,2,-0.04687410802693637,0.5,-1.0,1.0,False
+aturan utama (>=10 pos/label),LightGBM,ExtraTrees,2,0.08955273972083977,0.5,1.0,1.0,False
+aturan utama (>=10 pos/label),LightGBM,HistGB,2,-0.0048073016481637865,0.5,-1.0,1.0,False
+aturan utama (>=10 pos/label),LightGBM,XGBoost,2,-0.047999342619029745,0.5,-1.0,1.0,False
+aturan utama (>=10 pos/label),LightGBM,LinearSVM,2,0.19865776815865865,0.5,1.0,1.0,False
+aturan utama (>=10 pos/label),LightGBM,CatBoost,2,-0.026297860770625986,0.5,-1.0,1.0,False
+aturan utama (>=10 pos/label),LightGBM,RandomForest,2,0.008914018595612444,1.0,0.3333333333333333,1.0,False

@@ -1,8 +1,8 @@
 pembanding,delta_prauc,ci_lo,ci_hi
-LogReg_OVR,0.027,0.0002,0.056
-RandomForest,0.036,0.0153,0.0572
-ExtraTrees,0.0447,0.0252,0.0634
-HistGB,0.0056,-0.0061,0.0184
-XGBoost,-0.0033,-0.0191,0.0141
-CatBoost,0.0176,-0.0023,0.0375
-LinearSVM,0.0269,-0.0068,0.0575
+LogReg_OVR,0.0277,0.0009,0.0564
+RandomForest,0.033,0.0131,0.0556
+ExtraTrees,0.0413,0.0203,0.0631
+HistGB,0.0045,-0.0062,0.0141
+XGBoost,-0.001,-0.0184,0.0136
+CatBoost,0.0177,-0.0001,0.0325
+LinearSVM,0.0249,-0.0079,0.0551

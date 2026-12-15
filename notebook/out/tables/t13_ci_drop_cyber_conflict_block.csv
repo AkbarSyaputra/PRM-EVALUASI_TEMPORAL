@@ -1,0 +1,2 @@
+skenario,delta_f1_050,ci95_lo,ci95_hi,n_boot_valid,n_attempts
+drop cyber_conflict_issue FINAL block bootstrap,0.022837927685785405,-0.0017643143755335059,0.0483712663662966,2000,2000
